@@ -1235,5 +1235,53 @@ $("#faqList").addEventListener("click",function(e){
   b.setAttribute("aria-expanded",open?"true":"false");
 });
 </script>
+
+<script>
+(function(){
+  if(!('speechSynthesis' in window))return;
+  var btn=document.createElement('button');
+  btn.id='listenBtn';
+  btn.textContent='🎧 استمع للدرس';
+  btn.style.cssText='position:fixed;bottom:22px;left:22px;z-index:9999;background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(0,0,0,.28)';
+  document.body.appendChild(btn);
+  var speaking=false;
+  function contentText(){
+    var overlay=document.getElementById('lessonOverlay');
+    if(overlay&&(overlay.classList.contains('open')||overlay.style.display==='block'||getComputedStyle(overlay).display!=='none')&&overlay.innerText.trim().length>80){
+      return overlay.innerText;
+    }
+    var reader=document.getElementById('readerCard');
+    var readerSec=document.getElementById('reader');
+    if(reader&&readerSec&&readerSec.classList.contains('open')&&reader.innerText.trim().length>80){
+      return reader.innerText;
+    }
+    return '';
+  }
+  function updateLabel(){
+    btn.textContent=speaking?'⏹️ إيقاف الاستماع':(contentText()?'🎧 استمع للدرس':'🎧 افتح درسًا ثم استمع');
+  }
+  setInterval(updateLabel,1200);updateLabel();
+  btn.onclick=function(){
+    if(speaking){speechSynthesis.cancel();speaking=false;updateLabel();return;}
+    var text=contentText();
+    if(!text){
+      alert('افتح أي درس أو موضوع أولًا، ثم اضغط زر الاستماع وسنقرأه لك بصوت واضح.');
+      return;
+    }
+    text=text.replace(/\s+/g,' ').slice(0,6000);
+    var chunks=text.match(/[^.。!؟?]+[.。!؟?]?/g)||[text];
+    speechSynthesis.cancel();
+    speaking=true;updateLabel();
+    var voices=speechSynthesis.getVoices();
+    var arVoice=voices.find(function(v){return v.lang&&v.lang.indexOf('ar')===0;});
+    chunks.forEach(function(c,i){
+      var u=new SpeechSynthesisUtterance(c.trim());
+      u.lang='ar-SA';u.rate=0.92;if(arVoice)u.voice=arVoice;
+      if(i===chunks.length-1)u.onend=function(){speaking=false;updateLabel();};
+      speechSynthesis.speak(u);
+    });
+  };
+})();
+</script>
 </body>
 </html>
