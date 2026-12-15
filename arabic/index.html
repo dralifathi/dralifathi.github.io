@@ -298,6 +298,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
       </div>
     </div>
     <nav aria-label="أقسام المنصة">
+      <a href="#easy">ابدأ بسهولة</a>
       <a href="#stages">المراحل</a>
       <a href="#tracks">مسارات المهارات</a>
       <a href="#placement">اختبار المستوى</a>
@@ -359,7 +360,75 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
   </div>
 
   <!-- stages -->
-  <section id="stages"><div class="wrap">
+  
+<section id="easy"><div class="wrap">
+  <div class="sec-head">
+    <span class="kicker">ابدأ بسهولة</span>
+    <h2>اختر مرحلتك، ثم صفك، ثم درسك 🧭</h2>
+    <p>ثلاث خطوات بسيطة فقط: اضغط المرحلة، ثم الصف، وستظهر دروسه كلها جاهزة للفتح مباشرة.</p>
+  </div>
+  <div id="easyStages" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px"></div>
+  <div id="easyGrades" style="display:none;margin-top:22px"></div>
+  <div id="easyLessons" style="display:none;margin-top:22px"></div>
+</div></section>
+<script>
+window.addEventListener('load',function(){
+  var STAGES=[
+    {id:'foundation',icon:'🌱',name:'مرحلة التأسيس',desc:'الحروف والحركات والقراءة الأولى',grades:[1]},
+    {id:'primary',icon:'🎒',name:'المرحلة الابتدائية',desc:'من الصف الأول إلى السادس',grades:[1,2,3,4,5,6]},
+    {id:'middle',icon:'📘',name:'المرحلة المتوسطة / الإعدادية',desc:'من الصف السابع إلى التاسع',grades:[7,8,9]},
+    {id:'secondary',icon:'🎓',name:'المرحلة الثانوية',desc:'من الصف العاشر إلى الثاني عشر',grades:[10,11,12]}
+  ];
+  var GN={1:'الصف الأول',2:'الصف الثاني',3:'الصف الثالث',4:'الصف الرابع',5:'الصف الخامس',6:'الصف السادس',7:'الصف السابع',8:'الصف الثامن',9:'الصف التاسع',10:'الصف العاشر',11:'الصف الحادي عشر',12:'الصف الثاني عشر'};
+  var stagesEl=document.getElementById('easyStages'),gradesEl=document.getElementById('easyGrades'),lessonsEl=document.getElementById('easyLessons');
+  STAGES.forEach(function(st){
+    var b=document.createElement('button');
+    b.style.cssText='background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:22px;padding:26px 20px;cursor:pointer;font-family:inherit;text-align:center;box-shadow:0 12px 28px rgba(0,0,0,.16)';
+    b.innerHTML='<div style="font-size:40px">'+st.icon+'</div><div style="font-size:21px;font-weight:900;margin:8px 0">'+st.name+'</div><div style="color:#d7ecf5;line-height:1.8">'+st.desc+'</div>';
+    b.onclick=function(){showGrades(st);};
+    stagesEl.appendChild(b);
+  });
+  function showGrades(st){
+    lessonsEl.style.display='none';
+    gradesEl.style.display='block';
+    gradesEl.innerHTML='<h3 style="margin:0 0 14px">'+st.icon+' '+st.name+' — اختر الصف:</h3>';
+    var row=document.createElement('div');
+    row.style.cssText='display:flex;flex-wrap:wrap;gap:12px';
+    st.grades.forEach(function(g){
+      var b=document.createElement('button');
+      b.textContent=GN[g]+(st.id==='primary'||st.id==='middle'||st.id==='secondary'?' الابتدائي'.replace('الابتدائي',g<=6?'الابتدائي':g<=9?'':'الثانوي'):'');
+      if(g<=6)b.textContent=GN[g]+' الابتدائي';
+      else if(g<=9)b.textContent=GN[g];
+      else b.textContent=GN[g]+' الثانوي';
+      b.style.cssText='background:#fff;border:2px solid #0e5a6e;color:#0a2540;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit';
+      b.onclick=function(){showLessons(g,b.textContent);};
+      row.appendChild(b);
+    });
+    gradesEl.appendChild(row);
+    gradesEl.scrollIntoView({behavior:'smooth',block:'center'});
+    if(st.grades.length===1)showLessons(st.grades[0],GN[st.grades[0]]);
+  }
+  function showLessons(g,label){
+    var items=(typeof CURRICULUM!=='undefined'&&CURRICULUM[g])?CURRICULUM[g]:[];
+    lessonsEl.style.display='block';
+    lessonsEl.innerHTML='<h3 style="margin:0 0 6px">📚 دروس '+label+'</h3><p style="line-height:1.9;margin:0 0 16px">اضغط أي درس لفتحه مباشرة بالشرح والتدريبات:</p>';
+    var grid=document.createElement('div');
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px';
+    items.forEach(function(it){
+      var title=it[1];
+      var lesson=(typeof LESSONS!=='undefined')?LESSONS.find(function(l){return l.title===title;}):null;
+      var b=document.createElement('button');
+      b.style.cssText='background:#fff;border:1px solid var(--line,#e3e8ea);border-radius:18px;padding:18px;text-align:right;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.05)';
+      b.innerHTML='<b style="font-size:17px;line-height:1.8">'+title+'</b><br><span style="color:#0d7a4a;font-weight:bold">درس جاهز — افتح الآن ←</span>';
+      if(lesson)b.setAttribute('data-open-lesson',lesson.id);
+      grid.appendChild(b);
+    });
+    lessonsEl.appendChild(grid);
+    lessonsEl.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+});
+</script>
+<section id="stages"><div class="wrap">
     <div class="sec-head">
       <span class="kicker">المراحل الدراسية</span>
       <h2>اختر مرحلتك وابدأ</h2>
