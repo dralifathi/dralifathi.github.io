@@ -289,6 +289,7 @@ footer .disclaimer{margin-top:26px;border-top:1px solid rgba(255,255,255,.2);pad
       <a href="#therapies">العلاجات</a>
       <a href="#tools">أدوات عملية</a>
       <a href="#exercises">تمارين تدريبية</a>
+      <a href="#more-tools">أدوات عملية جديدة</a>
       <a href="#help">متى تطلب المساعدة؟</a>
       <a href="#faq">أسئلة شائعة</a>
       <a class="nav-cta" href="#crisis">محتاج مساعدة دلوقتي؟</a>
@@ -636,6 +637,140 @@ footer .disclaimer{margin-top:26px;border-top:1px solid rgba(255,255,255,.2);pad
       timer=setInterval(function(){left--;if(left<=0){clearInterval(timer);timer=null;btn.textContent='ابدأ المؤقّت';out.textContent='أحسنت ✓';}else show();},1000);
     });
   });
+})();
+</script>
+
+<section id="more-tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">أدوات عملية جديدة</span>
+      <h2>أدوات عملية تفيدك كل يوم 🛠️</h2>
+      <p>أدوات تفاعلية بسيطة: تابع مزاجك، سمِّ مشاعرك، ابنِ خطة أمانك، وابدأ تحدي سبعة أيام للعناية بنفسك. كل ما تكتبه يبقى على جهازك فقط.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px">
+
+      <div style="background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+        <h3>🌡️ مقياس مزاجي اليوم</h3>
+        <p style="line-height:1.9">حرّك المؤشر لوصف مزاجك الآن من ١ (منخفض جدًا) إلى ١٠ (رائع)، وسنقترح عليك خطوة مناسبة.</p>
+        <input type="range" id="moodRange" min="1" max="10" value="5" style="width:100%">
+        <p style="text-align:center;font-size:22px"><b id="moodVal">٥</b> / ١٠</p>
+        <p id="moodTip" style="line-height:1.9;font-weight:bold;color:#0d5c63"></p>
+      </div>
+
+      <div style="background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+        <h3>🎡 عجلة المشاعر: سمِّ شعورك</h3>
+        <p style="line-height:1.9">تسمية الشعور بدقة أول خطوة لتهدئته. اختر الأقرب لما تشعر به الآن:</p>
+        <div id="feelBtns" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+        <p id="feelTip" style="line-height:1.9;font-weight:bold;color:#0d5c63"></p>
+      </div>
+
+      <div style="background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+        <h3>📅 تحدي العناية بالنفس: ٧ أيام</h3>
+        <p style="line-height:1.9">علّم على كل يوم تنجزه، واجمع نجومك:</p>
+        <div id="challengeList"></div>
+        <p id="challengeMsg" style="font-weight:bold;color:#c98a2d"></p>
+      </div>
+
+      <div style="background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+        <h3>🧰 صندوق التهدئة الخاص بي</h3>
+        <p style="line-height:1.9">اختر ما يهدّئك عادة، وسنجمعه لك في قائمة ترجع لها وقت التوتر:</p>
+        <div id="calmList"></div>
+        <p id="calmOut" style="line-height:1.9;font-weight:bold;color:#0d5c63"></p>
+      </div>
+
+      <div style="background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+        <h3>🛡️ خطة أماني الشخصية</h3>
+        <p style="line-height:1.9">اكتب من تتصل به وما الذي يساعدك عند اشتداد الضيق، واحفظها على جهازك:</p>
+        <textarea id="safetyText" rows="4" style="width:100%;border-radius:14px;border:1px solid var(--line,#d8e2e6);padding:12px;font-family:inherit" placeholder="مثال: أتصل بأخي...، أخرج للمشي...، أتنفس ببطء..."></textarea>
+        <button id="safetySave" class="btn btn-primary" style="margin-top:10px">احفظ خطتي</button>
+        <p id="safetyMsg" style="font-weight:bold;color:#0d5c63"></p>
+        <p style="line-height:1.8;font-size:14px">عند خطر فوري: مصر 16328 — السعودية 937 — أو طوارئ بلدك.</p>
+      </div>
+
+      <div style="background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)">
+        <h3>💌 رسالة إلى نفسي</h3>
+        <p style="line-height:1.9">اكتب جملة داعمة لنفسك اليوم، وستظهر لك كلما فتحت المنصة:</p>
+        <textarea id="selfMsg" rows="3" style="width:100%;border-radius:14px;border:1px solid var(--line,#d8e2e6);padding:12px;font-family:inherit" placeholder="مثال: أنا أبذل جهدي، وخطوة صغيرة اليوم تكفي..."></textarea>
+        <button id="selfSave" class="btn btn-primary" style="margin-top:10px">احفظ رسالتي</button>
+        <p id="selfOut" style="line-height:1.9;font-weight:bold;color:#c98a2d"></p>
+      </div>
+
+    </div>
+    <p style="margin-top:20px;line-height:1.9">إعداد: دكتور علي فتحي — أدوات دعم عام، ولا تغني عن مختص عند استمرار الأعراض أو اشتدادها.</p>
+  </div>
+</section>
+<script>
+(function(){
+var ar=function(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});};
+// mood
+var range=document.getElementById('moodRange'),val=document.getElementById('moodVal'),tip=document.getElementById('moodTip');
+function mood(){
+  var v=+range.value;val.textContent=ar(v);
+  tip.textContent=v<=3?'يوم ثقيل، كن رفيقًا بنفسك: ماء، راحة، تمرين تنفس، وحديث مع شخص تثق فيه. ولو استمر الانخفاض أسابيع، فكّر في مختص.':
+    v<=6?'مزاج متوسط: حركة خفيفة ونشاط صغير ممتع قد يرفعانه. جرّب تمرين التنشيط السلوكي في مكتبة التمارين.':
+    'مزاج طيب، الحمد لله! شارك طاقتك مع من تحب، ودوّن ما ساعدك اليوم لتكرره.';
+}
+range.addEventListener('input',mood);mood();
+// feelings
+var FEEL=[["قلق","تنفس ببطء بزفير أطول، وجرّب التأريض ٥-٤-٣-٢-١. القلق موجة تمر."],
+["حزين","اسمح لنفسك بالحزن، واخرج لضوء النهار قليلًا، وتحدث مع قريب."],
+["غاضب","توقف وتنفس وعدّ إلى ١٠ قبل أي رد. الغضب رسالة عن حاجة غير ملباة."],
+["متعب","جسمك يطلب راحة: نوم كافٍ، ماء، وفاصل حقيقي من الشاشات."],
+["وحيد","رسالة قصيرة لصديق قد تفتح بابًا. الوحدة شعور لا حقيقة ثابتة."],
+["متحمس","طاقة جميلة! وجّهها لخطوة واحدة مهمة اليوم."],
+["هادئ","استمتع بالهدوء ودوّن ما أوصلك إليه."],
+["مضغوط","قسّم الحمل: أولوية واحدة الآن، والباقي لاحقًا."]];
+var fb=document.getElementById('feelBtns');
+FEEL.forEach(function(f){
+  var b=document.createElement('button');b.textContent=f[0];
+  b.style.cssText='padding:9px 18px;border-radius:999px;border:2px solid #d8e2e6;background:#fff;font-weight:bold;cursor:pointer;font-family:inherit';
+  b.onclick=function(){document.getElementById('feelTip').textContent=f[1];};
+  fb.appendChild(b);
+});
+// challenge
+var DAYS=["اليوم ١: مشي ١٥ دقيقة","اليوم ٢: نوم في موعد ثابت","اليوم ٣: مكالمة شخص عزيز","اليوم ٤: ساعة بلا هاتف","اليوم ٥: كتابة ٣ أشياء تشكر الله عليها","اليوم ٦: نشاط ممتع صغير","اليوم ٧: تمرين تنفس واسترخاء"];
+var cl=document.getElementById('challengeList'),done=0;
+try{done=JSON.parse(localStorage.getItem('drAliChallenge')||'[]');}catch(e){done=[];}
+DAYS.forEach(function(d,i){
+  var label=document.createElement('label');
+  label.style.cssText='display:block;line-height:2.1;cursor:pointer';
+  var cb=document.createElement('input');cb.type='checkbox';cb.checked=done.indexOf(i)>-1;
+  cb.onchange=function(){
+    if(cb.checked&&done.indexOf(i)<0)done.push(i);
+    if(!cb.checked)done=done.filter(function(x){return x!==i;});
+    try{localStorage.setItem('drAliChallenge',JSON.stringify(done));}catch(e){}
+    upd();
+  };
+  label.appendChild(cb);label.appendChild(document.createTextNode(' '+d));cl.appendChild(label);
+});
+function upd(){document.getElementById('challengeMsg').textContent='نجومك ⭐ '+ar(done.length)+' من ٧'+(done.length===7?' — أكملت التحدي، بطل! 🏆':'');}
+upd();
+// calm box
+var CALM=["مشي في الهواء","تمرين تنفس","دش دافئ","قراءة قرآن أو دعاء","مكالمة صديق","كوب مشروب دافئ","موسيقى أو نشيد هادئ","كتابة ما يضايقني","ترتيب مكان صغير","الجلوس في الشمس"];
+var calmEl=document.getElementById('calmList'),chosen=[];
+CALM.forEach(function(c){
+  var b=document.createElement('button');b.textContent=c;
+  b.style.cssText='margin:4px;padding:8px 16px;border-radius:999px;border:2px solid #d8e2e6;background:#fff;font-weight:bold;cursor:pointer;font-family:inherit';
+  b.onclick=function(){
+    var i=chosen.indexOf(c);
+    if(i>-1){chosen.splice(i,1);b.style.background='#fff';}
+    else{chosen.push(c);b.style.background='#e6f4f1';}
+    document.getElementById('calmOut').textContent=chosen.length?'صندوق تهدئتك: '+chosen.join('، '):'';
+  };
+  calmEl.appendChild(b);
+});
+// safety + self message
+var st=document.getElementById('safetyText'),sm=document.getElementById('selfMsg');
+try{st.value=localStorage.getItem('drAliSafety')||'';sm.value=localStorage.getItem('drAliSelf')||'';}catch(e){}
+if(sm.value)document.getElementById('selfOut').textContent='رسالتك لنفسك: «'+sm.value+'»';
+document.getElementById('safetySave').onclick=function(){
+  try{localStorage.setItem('drAliSafety',st.value);}catch(e){}
+  document.getElementById('safetyMsg').textContent='حُفظت خطتك على جهازك ✓';
+};
+document.getElementById('selfSave').onclick=function(){
+  try{localStorage.setItem('drAliSelf',sm.value);}catch(e){}
+  document.getElementById('selfOut').textContent=sm.value?'رسالتك لنفسك: «'+sm.value+'»':'';
+};
 })();
 </script>
 <section id="help">
