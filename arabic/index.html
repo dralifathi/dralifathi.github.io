@@ -434,7 +434,74 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
     <h2>العب وتعلّم العربية 🎮</h2>
     <p>ألعاب تفاعلية للأطفال وأبطال الابتدائية في الحروف والإملاء والنحو والمفردات. اختر لعبة، أجب عن الأسئلة، واجمع النجوم!</p>
   </div>
-  <div id="gameMenu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"></div>
+  
+  <div id="wheelBox" style="background:linear-gradient(135deg,#fff7e0,#fff);border:2px solid #f0d48a;border-radius:24px;padding:26px;margin-bottom:22px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.07)">
+    <h3 style="margin:0 0 6px;font-size:24px">🎡 العجلة الدوّارة التعليمية</h3>
+    <p style="line-height:1.9;margin:0 0 18px">دوّر العجلة وسيقف السهم على حرف أو مهارة، ثم أجب عن السؤال واجمع النجوم. متدرجة من الحروف إلى الكلمات إلى المهارات!</p>
+    <div style="position:relative;width:280px;height:280px;margin:0 auto">
+      <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:30px;z-index:2">▼</div>
+      <div id="wheel" style="width:280px;height:280px;border-radius:50%;border:8px solid #c98a2d;transition:transform 4s cubic-bezier(.15,.9,.25,1);background:conic-gradient(#f6c453 0 45deg,#7fc8a9 45deg 90deg,#f28b82 90deg 135deg,#8ab4f8 135deg 180deg,#f6c453 180deg 225deg,#7fc8a9 225deg 270deg,#f28b82 270deg 315deg,#8ab4f8 315deg 360deg);position:relative">
+        <span style="position:absolute;top:18px;left:50%;transform:translateX(-50%);font-weight:900;font-size:20px">حرف ب</span>
+        <span style="position:absolute;top:64px;right:22px;font-weight:900;font-size:18px">كلمة</span>
+        <span style="position:absolute;top:50%;right:14px;transform:translateY(-50%);font-weight:900;font-size:20px">حرف م</span>
+        <span style="position:absolute;bottom:64px;right:22px;font-weight:900;font-size:18px">إملاء</span>
+        <span style="position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-weight:900;font-size:20px">حرف س</span>
+        <span style="position:absolute;bottom:64px;left:22px;font-weight:900;font-size:18px">نحو</span>
+        <span style="position:absolute;top:50%;left:14px;transform:translateY(-50%);font-weight:900;font-size:20px">حرف ن</span>
+        <span style="position:absolute;top:64px;left:22px;font-weight:900;font-size:18px">معنى</span>
+      </div>
+      <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border:3px solid #c98a2d;border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:28px">⭐</div>
+    </div>
+    <button id="wheelSpin" class="btn btn-primary" style="margin-top:20px;font-size:18px;padding:12px 34px">دوّر العجلة 🎡</button>
+    <p id="wheelStars" style="font-weight:bold;color:#c98a2d"></p>
+    <p id="wheelQ" style="font-size:20px;line-height:1.9;font-weight:bold"></p>
+    <div id="wheelOpts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:640px;margin:0 auto"></div>
+    <p id="wheelFeed" style="font-weight:bold;line-height:1.8;min-height:28px"></p>
+  </div>
+<script>
+(function(){
+var SEG=[
+{label:"حرف ب",qs:[{q:"أي كلمة تبدأ بحرف الباء؟",o:["باب","قمر","شمس"],a:0},{q:"أي كلمة فيها حرف الباء في الوسط؟",o:["كتاب","نهر","علم"],a:0}]},
+{label:"كلمة",qs:[{q:"ما جمع كلمة «كتاب»؟",o:["كتب","كاتب","مكتبة"],a:0},{q:"ما جمع كلمة «طالب»؟",o:["طلب","طلاب","مطلوب"],a:1}]},
+{label:"حرف م",qs:[{q:"أي كلمة تبدأ بحرف الميم؟",o:["مدرسة","تفاح","وردة"],a:0},{q:"أي كلمة تنتهي بحرف الميم؟",o:["قلم","باب","نور"],a:0}]},
+{label:"إملاء",qs:[{q:"اختر الكتابة الصحيحة:",o:["مدرسة","مدرست","مدرسه"],a:0},{q:"اختر الكتابة الصحيحة:",o:["رأس","راس","رءس"],a:0}]},
+{label:"حرف س",qs:[{q:"أي كلمة تبدأ بحرف السين؟",o:["سمكة","بيت","قلم"],a:0},{q:"أي كلمة فيها مد بعد السين؟",o:["ساعة","سلم","سكن"],a:0}]},
+{label:"نحو",qs:[{q:"«كتب الطالب الدرس» الفاعل:",o:["الطالب","الدرس","كتب"],a:0},{q:"المبتدأ والخبر:",o:["مرفوعان","منصوبان","مجروران"],a:0}]},
+{label:"حرف ن",qs:[{q:"أي كلمة تبدأ بحرف النون؟",o:["نجمة","أسد","حليب"],a:0},{q:"أي كلمة تنتهي بحرف النون؟",o:["ليمون","باب","قمر"],a:0}]},
+{label:"معنى",qs:[{q:"ضد كلمة «كبير»:",o:["صغير","واسع","طويل"],a:0},{q:"مرادف كلمة «سعيد»:",o:["مسرور","حزين","متعب"],a:0}]}
+];
+var wheel=document.getElementById('wheel'),spin=document.getElementById('wheelSpin');
+var rot=0,stars=0,spinning=false;
+spin.onclick=function(){
+  if(spinning)return;spinning=true;
+  document.getElementById('wheelFeed').textContent='';
+  document.getElementById('wheelQ').textContent='العجلة تدور... 🎡';
+  document.getElementById('wheelOpts').innerHTML='';
+  var seg=Math.floor(Math.random()*8);
+  rot+=360*5+(360-seg*45-22);
+  wheel.style.transform='rotate('+rot+'deg)';
+  setTimeout(function(){
+    spinning=false;
+    var s=SEG[seg],q=s.qs[Math.floor(Math.random()*s.qs.length)];
+    document.getElementById('wheelQ').textContent='وقف السهم على: '+s.label+' — '+q.q;
+    var box=document.getElementById('wheelOpts');box.innerHTML='';
+    q.o.forEach(function(o,i){
+      var b=document.createElement('button');b.textContent=o;
+      b.style.cssText='padding:14px;border-radius:16px;border:2px solid #d8e2e6;background:#fff;font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit';
+      b.onclick=function(){
+        var feed=document.getElementById('wheelFeed');
+        if(i===q.a){stars++;b.style.background='#e6f7ec';b.style.borderColor='#25a35a';feed.textContent='أحسنت يا بطل! 🎉 نجمة جديدة لك';}
+        else{b.style.background='#fdecec';b.style.borderColor='#d9534f';feed.textContent='محاولة جيدة! الإجابة الصحيحة: '+q.o[q.a];}
+        document.getElementById('wheelStars').textContent='نجوم العجلة ⭐ '+stars;
+        box.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+      };
+      box.appendChild(b);
+    });
+  },4100);
+};
+})();
+</script>
+<div id="gameMenu" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px"></div>
   <div id="gameBox" style="display:none;margin-top:22px;background:var(--surface,#fff);border:1px solid var(--line,#e3e8ea);border-radius:24px;padding:26px;box-shadow:0 12px 30px rgba(0,0,0,.08)">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
       <h3 id="gameTitle" style="margin:0;font-size:22px"></h3>
@@ -475,7 +542,24 @@ var GAMES=[
 {id:"vocab",icon:"📖",title:"لعبة المفردات والمعاني",level:"كل المراحل",desc:"اختر معنى الكلمة أو ضدها",qs:[
 {q:"ضد كلمة «كبير»:",o:["واسع","صغير","طويل","ثقيل"],a:1},{q:"مرادف كلمة «سعيد»:",o:["حزين","مسرور","متعب","غاضب"],a:1},
 {q:"ضد كلمة «سريع»:",o:["قوي","بطيء","نشيط","خفيف"],a:1},{q:"مرادف كلمة «شجاع»:",o:["جبان","باسل","هادئ","ذكي"],a:1},
-{q:"ضد كلمة «قريب»:",o:["بعيد","واسع","عالٍ","سريع"],a:0},{q:"مرادف كلمة «جميل»:",o:["قبيح","حسن","كبير","جديد"],a:1}]}
+{q:"ضد كلمة «قريب»:",o:["بعيد","واسع","عالٍ","سريع"],a:0},{q:"مرادف كلمة «جميل»:",o:["قبيح","حسن","كبير","جديد"],a:1}]},
+{id:"picture",icon:"🖼️",title:"طابق الصورة والكلمة",level:"المستوى ١: حروف وكلمات",desc:"انظر إلى الصورة واختر اسمها الصحيح",qs:[
+{q:"🍎 ما اسم هذه الصورة؟",o:["تفاح","موز","عنب","برتقال"],a:0},{q:"🐘 ما اسم هذا الحيوان؟",o:["أسد","فيل","حصان","جمل"],a:1},
+{q:"🚗 ما اسم هذه الصورة؟",o:["طائرة","قطار","سيارة","سفينة"],a:2},{q:"🌙 ما اسم هذه الصورة؟",o:["شمس","نجمة","قمر","سحابة"],a:2},
+{q:"🐟 ما اسم هذا الحيوان؟",o:["طائر","سمكة","قطة","كلب"],a:1},{q:"📚 ما اسم هذه الصورة؟",o:["قلم","كتب","حقيبة","مسطرة"],a:1}]},
+{id:"syllables",icon:"👏",title:"لعبة المقاطع الصوتية",level:"المستوى ٢: كلمات",desc:"كم مقطعًا صوتيًا في الكلمة؟ صفق وعدّ",qs:[
+{q:"كلمة «بَاب» كم مقطعًا؟",o:["مقطع واحد","مقطعان","ثلاثة"],a:0},{q:"كلمة «مَدْرَسَة» كم مقطعًا؟",o:["مقطعان","ثلاثة مقاطع","أربعة"],a:1},
+{q:"كلمة «قَمَر» كم مقطعًا؟",o:["مقطع واحد","مقطعان","ثلاثة"],a:1},{q:"كلمة «عُصْفُور» كم مقطعًا؟",o:["مقطعان","ثلاثة","أربعة"],a:0},
+{q:"كلمة «كِتَاب» كم مقطعًا؟",o:["مقطعان","ثلاثة","واحد"],a:0},{q:"كلمة «حَدِيقَة» كم مقطعًا؟",o:["مقطعان","ثلاثة مقاطع","أربعة"],a:1}]},
+{id:"sentence",icon:"🧱",title:"ابنِ الجملة الصحيحة",level:"المستوى ٣: مهارات",desc:"اختر الجملة الصحيحة الترتيب والمعنى",qs:[
+{q:"اختر الجملة الصحيحة:",o:["الطالب كتب الدرس","الدرس كتب الطالب","كتب الدرس الطالبًا"],a:0},{q:"اختر الجملة الصحيحة:",o:["في الحديقة جميلة الأزهار","الأزهار جميلة في الحديقة","جميلة الحديقة في الأزهار"],a:1},
+{q:"اختر الجملة الصحيحة:",o:["شرب الماء الولد","الولد شرب الماء","الماء الولد شرب"],a:1},{q:"اختر الجملة الصحيحة:",o:["العلم نافع","نافع العلمًا","العلمًا نافعٌ"],a:0},
+{q:"اختر الجملة الصحيحة:",o:["قرأت قصة ممتعة","قصة قرأت ممتعةً أنا","ممتعة قرأت قصة"],a:0},{q:"اختر الجملة الصحيحة:",o:["الجو اليوم صافٍ","صافٍ الجو اليومًا","اليوم صافٍ الجوًا"],a:0}]},
+{id:"story",icon:"📖",title:"أكمل القصة",level:"المستوى ٣: مهارات",desc:"اختر الكلمة المناسبة لإكمال المعنى",qs:[
+{q:"استيقظ أحمد مبكرًا وذهب إلى...",o:["المدرسة","النوم","السرير"],a:0},{q:"عندما نعطش نشرب...",o:["الخبز","الماء","الهواء"],a:1},
+{q:"الطائر يطير بجناحيه في...",o:["البحر","السماء","الأرض"],a:1},{q:"في الشتاء نلبس ملابس...",o:["خفيفة","ثقيلة","قصيرة"],a:1},
+{q:"نقرأ القصص في...",o:["المكتبة","المطبخ","الحديقة فقط"],a:0},{q:"الشمس تشرق من جهة...",o:["الغرب","الشرق","الشمال"],a:1}]}
+
 ];
 var menu=document.getElementById('gameMenu'),box=document.getElementById('gameBox');
 var cur=null,idx=0,score=0,answered=false;
