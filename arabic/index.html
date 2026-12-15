@@ -284,7 +284,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
   display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .footer-in p{margin:0;color:var(--muted);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
+.lesson-video{margin:0 0 18px;background:#0a2540;border-radius:16px;overflow:hidden}.lesson-video video{width:100%;display:block;aspect-ratio:16/9;background:#000}.lesson-video .lv-cap{color:#fff;padding:10px 14px;font-weight:700;font-size:15px}</style>
 </head>
 <body>
 
@@ -1302,7 +1302,9 @@ function openLesson(id){
   $("#lessonTitle").textContent=l.title;
   $("#lessonSub").textContent=l.desc+" إعداد: دكتور علي فتحي.";
   const answered={};
+  var VIDEOS={tanween:"videos/tanween.mp4"};
   $("#lessonBody").innerHTML=
+   (VIDEOS[l.id]?'<div class="lesson-video"><video controls preload="metadata" playsinline src="'+VIDEOS[l.id]+'"></video><div class="lv-cap">🎬 شاهد فيديو الدرس أولًا، أو اقرأ الشرح المكتوب أسفله — إعداد: دكتور علي فتحي</div></div>':"")+
    l.sections.map(sec=>'<div class="lesson-sec"><h3>'+sec.h+'</h3><p>'+sec.body+'</p>'+
      (sec.examples||[]).map(ex=>'<div class="example"><div class="ex-text">'+ex.text+'</div><div class="ex-note">'+ex.note+'</div></div>').join("")+
      (sec.rule?'<div class="rule">'+sec.rule+'</div>':"")+'</div>').join("")+

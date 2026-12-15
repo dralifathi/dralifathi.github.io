@@ -274,7 +274,7 @@ footer .disclaimer{margin-top:26px;border-top:1px solid rgba(255,255,255,.2);pad
 .credit .avatar{width:108px;height:101px}
 .about .avatar{width:min(300px,80vw);height:auto;aspect-ratio:702/659;border-radius:18px}
 @media(max-width:640px){.avatar{width:46px;height:43px}.credit .avatar{width:84px;height:79px}}
-</style>
+.lesson-video{margin:0 0 18px;background:#0a2540;border-radius:16px;overflow:hidden}.lesson-video video{width:100%;display:block;aspect-ratio:16/9;background:#000}.lesson-video .lv-cap{color:#fff;padding:10px 14px;font-weight:700;font-size:15px}</style>
 </head>
 <body>
 
@@ -1076,6 +1076,7 @@ function openArticle(id){
   $("#readerCard").innerHTML=
     '<div class="reader-band" style="background:'+a.color+'"><span class="cat">'+a.cat+'</span><h2>'+a.title+'</h2><p>'+a.desc+'</p><p style="font-size:14.5px;margin-top:10px">⏱️ وقت القراءة: '+a.mins+' · إعداد: دكتور علي فتحي</p></div>'+
     '<div class="reader-body">'+
+    (a.video?'<div class="lesson-video"><video controls preload="metadata" playsinline src="'+a.video+'"></video><div class="lv-cap">🎬 شاهد فيديو الموضوع أولًا، أو اقرأ الشرح المكتوب أسفله — إعداد: دكتور علي فتحي</div></div>':"")+
     "<h3>ما هو؟</h3><p>"+a.what+"</p>"+
     "<h3>علامات شائعة</h3>"+ul(a.signs)+
     "<h3>أسباب وعوامل مساهمة</h3>"+ul(a.causes)+
