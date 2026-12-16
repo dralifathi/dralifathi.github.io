@@ -1375,7 +1375,7 @@ document.addEventListener('click',function(e){
  if(cat==='القلق والتوتر'){list=ARTICLES.filter(function(a){return ['القلق والتوتر','المزاج والاكتئاب','النوم','الوسواس والمخاوف','الحزن والفقد'].indexOf(a.cat)>-1});}
  document.getElementById('catCards').innerHTML=list.map(function(a){
    var grads=['linear-gradient(135deg,#0a2540,#0e5a6e)','linear-gradient(135deg,#843a5a,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#c98a2d)','linear-gradient(135deg,#35506e,#5b7fa6)','linear-gradient(135deg,#4a3a7a,#6d5aa8)'];
-   var bg=a.color?('linear-gradient(135deg,'+a.color+','+a.color+'cc)'):grads[Math.abs(a.id.length)%grads.length];
+   var bg=grads[Math.abs(a.id.length)%grads.length];
    return '<button data-open="'+a.id+'" style="text-align:center;background:'+bg+';color:#fff;border:0;border-radius:22px;padding:26px 22px;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(10,37,64,.16)"><div style="font-size:38px">'+(a.glyph||'🌿')+'</div><div style="font-size:20px;font-weight:900;margin:8px 0;line-height:1.7">'+a.title+'</div><div style="opacity:.92;line-height:1.8">'+a.desc+'</div><div style="margin-top:12px;font-weight:800">افتح الموضوع ←</div></button>';
  }).join('');
  var v=document.getElementById('catView');if(v.style.display!=='block'&&window.__musePush)window.__musePush('catView');v.style.display='block';v.scrollTop=0;
