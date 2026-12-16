@@ -1957,7 +1957,7 @@ function openLesson(id){
   $("#lessonTitle").textContent=l.title;
   $("#lessonSub").textContent=l.desc+" إعداد: دكتور علي فتحي.";
   const answered={};
-  var VIDEOS={tanween:"videos/tanween.mp4",letters:"videos/letters.mp4","g1-letters":"videos/letters-pictures.mp4",nominal:"videos/nominal.mp4","g2-ta-marbuta-maftuha-ha":"videos/taa-marbuta-maftuha.mp4",simile:"videos/simile.mp4","g1-short-vowels":"videos/g1-short-vowels.mp4","g1-long-vowels":"videos/g1-long-vowels.mp4","g1-sukun-shadda":"videos/g1-sukun-shadda.mp4","alif-layyina":"videos/alif-layyina.mp4","afal-khamsa":"videos/afal-khamsa.mp4"};
+  var VIDEOS={tanween:"videos/tanween.mp4",letters:"videos/letters.mp4","g1-letters":"videos/letters-pictures.mp4",nominal:"videos/nominal.mp4","g2-ta-marbuta-maftuha-ha":"videos/taa-marbuta-maftuha.mp4",simile:"videos/simile.mp4","g1-short-vowels":"videos/g1-short-vowels.mp4","g1-long-vowels":"videos/g1-long-vowels.mp4","g1-sukun-shadda":"videos/g1-sukun-shadda.mp4","alif-layyina":"videos/alif-layyina.mp4","afal-khamsa":"videos/afal-khamsa.mp4","g2-jumla-ismiyya-filiyya":"videos/g2-jumla-ismiyya-filiyya.mp4","kana-wa-akhawatuha":"videos/kana-wa-akhawatuha.mp4","inna-wa-akhawatuha":"videos/inna-wa-akhawatuha.mp4","g11-grammar-hal-tamyiz":"videos/g11-grammar-hal-tamyiz.mp4","g8-tamyeez":"videos/g8-tamyeez.mp4","g9-istithna":"videos/g9-istithna.mp4"};
   $("#lessonBody").innerHTML=
    (VIDEOS[l.id]?'<div class="lesson-video"><video controls preload="metadata" playsinline src="'+VIDEOS[l.id]+'"></video><div class="lv-cap">🎬 شاهد فيديو الدرس أولًا، أو اقرأ الشرح المكتوب أسفله — إعداد: دكتور علي فتحي</div></div>':"")+
    l.sections.map(sec=>'<div class="lesson-sec"><h3>'+sec.h+'</h3><p>'+sec.body+'</p>'+
@@ -2129,5 +2129,5 @@ document.addEventListener('click',function(e){
   host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
  });
 })();
-</script></body>
+</script><script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
 </html>
