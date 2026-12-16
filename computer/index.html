@@ -102,6 +102,149 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 </style>
 </head>
 <body>
+<script>
+/* __aliTTS: robust Arabic text-to-speech (same anti-cutting pattern as the English platform).
+   Fixes: cancel()+speak() dropping/cutting the new utterance on Android Chrome,
+   voices not loaded yet (voiceschanged), long utterances cut off, emoji confusing TTS,
+   repeated taps stacking. */
+(function(){
+ if(window.__aliTTS)return;
+ var token=0,uttRef=null,watchTimer=null,resumeTimer=null,voices=[],active=false,currentOnDone=null,currentOwner=null;
+ function refreshVoices(){try{voices=(window.speechSynthesis&&speechSynthesis.getVoices())||[]}catch(e){voices=[]}return voices}
+ function pickVoice(lang){
+  if(!voices.length)refreshVoices();
+  var want=String(lang||'ar-SA').toLowerCase(),best=null,bestScore=-999;
+  for(var i=0;i<voices.length;i++){
+   var v=voices[i],vl=String(v.lang||'').toLowerCase().replace('_','-');
+   if(vl.indexOf('ar')!==0)continue;
+   var n=0;
+   if(vl===want)n+=6;else if(vl==='ar-eg'||vl==='ar-sa')n+=3;else n+=1;
+   if(v.localService)n+=3;
+   if(/google/i.test(v.name||'')&&!v.localService)n-=2;
+   if(n>bestScore){bestScore=n;best=v}
+  }
+  return best;
+ }
+ if('speechSynthesis' in window){
+  refreshVoices();
+  try{
+   if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',refreshVoices);
+   else speechSynthesis.onvoiceschanged=refreshVoices;
+  }catch(e){}
+ }
+ function clean(t){
+  return String(t==null?'':t)
+   .replace(/https?:\/\/\S+/g,' ')
+   .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g,' ')
+   .replace(/[\uFE0F\u200D\u2600-\u27BF\u2190-\u21FF\u2300-\u23FF\u2B00-\u2BFF]/g,' ')
+   .replace(/(^|[.!؟?\n]\s*)(?:المعلم|المعلمة|الراوي|الطالب|الطالبة|المذيع|المتحدث|Speaker|Narrator|Teacher|Student)\s*[:：]\s*/g,'$1')
+   .replace(/([\d٠-٩])\s*\+\s*([\d٠-٩])/g,'$1 زائد $2')
+   .replace(/([\d٠-٩])\s*-\s*([\d٠-٩])/g,'$1 ناقص $2')
+   .replace(/([\d٠-٩])\s*[×xX]\s*([\d٠-٩])/g,'$1 في $2')
+   .replace(/([\d٠-٩])\s*[÷\/]\s*([\d٠-٩])/g,'$1 على $2')
+   .replace(/([\d٠-٩])\s*=\s*([\d٠-٩])/g,'$1 يساوي $2')
+   .replace(/([\d٠-٩])\s*%/g,'$1 بالمئة')
+   .replace(/[—–]/g,'، ').replace(/\//g,' ')
+   .replace(/[()\[\]{}<>|*_#`~^]/g,' ')
+   .replace(/\s+/g,' ').trim();
+ }
+ function chunk(t){
+  var out=[],sents=clean(t).match(/[^.!؟?؛;\n]+[.!؟?؛;]?/g)||[];
+  sents.forEach(function(sent){
+   sent=sent.trim();
+   while(sent.length>110){
+    var cut=sent.lastIndexOf('، ',110);
+    if(cut<40)cut=sent.lastIndexOf(', ',110);
+    if(cut<40)cut=sent.lastIndexOf(' ',110);
+    if(cut<40){out.push(sent.slice(0,110));sent=sent.slice(110).trim();continue}
+    out.push(sent.slice(0,cut+1).trim());sent=sent.slice(cut+1).trim();
+   }
+   if(sent)out.push(sent);
+  });
+  return out.filter(function(x){return /[\u0600-\u06FFA-Za-z0-9]/.test(x)});
+ }
+ function clearTimers(){
+  if(watchTimer){clearTimeout(watchTimer);watchTimer=null}
+  if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null}
+ }
+ function finish(my){
+  if(my!==token)return;
+  active=false;uttRef=null;clearTimers();
+  var cb=currentOnDone;currentOnDone=null;currentOwner=null;
+  if(cb)try{cb()}catch(e){}
+ }
+ function stop(){
+  token++;active=false;uttRef=null;clearTimers();
+  var cb=currentOnDone;currentOnDone=null;currentOwner=null;
+  try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+  if(cb)try{cb()}catch(e){}
+ }
+ function speak(text,opts){
+  opts=opts||{};
+  if(!('speechSynthesis' in window))return false;
+  var chunks=chunk(text);
+  var prevCb=currentOnDone,prevOwner=currentOwner;
+  var my=++token;
+  clearTimers();uttRef=null;
+  currentOnDone=opts.onDone||null;currentOwner=opts.owner||null;
+  /* a new tap replaces the old speech (no stacking); reset the old button */
+  if(prevCb&&prevOwner!==currentOwner)try{prevCb()}catch(e){}
+  if(!chunks.length){active=false;finish(my);return false}
+  active=true;
+  var busy=false;
+  try{
+   busy=!!(speechSynthesis.speaking||speechSynthesis.pending);
+   if(busy)speechSynthesis.cancel();
+  }catch(e){}
+  var i=0,lang=opts.lang||'ar-SA',rate=opts.rate||0.92;
+  function next(){
+   if(my!==token)return;
+   if(i>=chunks.length){finish(my);return}
+   var c=chunks[i++];
+   var u=new SpeechSynthesisUtterance(c);uttRef=u;
+   u.lang=lang;u.rate=rate;u.pitch=1;
+   var v=pickVoice(lang);if(v)u.voice=v;
+   var done=false,tries=0;
+   function fin(){
+    if(done||my!==token)return;done=true;
+    if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null}
+    if(watchTimer){clearTimeout(watchTimer);watchTimer=null}
+    setTimeout(next,200);
+   }
+   u.onend=fin;u.onerror=fin;
+   try{speechSynthesis.speak(u)}catch(e){fin();return}
+   /* Chrome sometimes freezes long speech in a paused state */
+   resumeTimer=setInterval(function(){try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}},4000);
+   /* safety net if onend never fires */
+   var est=Math.max(3500,c.split(/\s+/).length*850+2500);
+   (function watchdog(){
+    watchTimer=setTimeout(function(){
+     if(my!==token||done)return;
+     var speakingNow=false;
+     try{speakingNow=!!(speechSynthesis.speaking||speechSynthesis.pending)}catch(e){}
+     if(speakingNow&&tries<2){tries++;watchdog();return}
+     if(speakingNow){
+      done=true;clearTimers();
+      try{speechSynthesis.cancel()}catch(e){}
+      setTimeout(next,140);
+      return;
+     }
+     fin();
+    },est);
+   })();
+  }
+  /* after cancel() Android Chrome needs a beat, otherwise the new utterance is
+     dropped/cut; when idle speak immediately so iOS keeps the tap permission */
+  if(busy)setTimeout(next,140);else next();
+  return true;
+ }
+ window.__aliTTS={speak:speak,stop:stop,clean:clean,chunk:chunk,pickVoice:pickVoice,
+  isActive:function(){return active}};
+ window.__aliSpeak=speak;
+ window.__aliStopSpeak=stop;
+})();
+</script>
+
 <span class="sym" style="top:12%;inset-inline-start:4%;font-size:90px">💻</span>
 <span class="sym" style="top:55%;inset-inline-end:3%;font-size:80px;animation-delay:2s">⌨️</span>
 <span class="sym" style="bottom:8%;inset-inline-start:6%;font-size:70px;animation-delay:4s">🖱️</span>
@@ -186,15 +329,12 @@ function doneSet(){try{return JSON.parse(localStorage.getItem("pcDone")||"[]")}c
 function markDone(id){var d=doneSet();if(d.indexOf(id)<0){d.push(id);try{localStorage.setItem("pcDone",JSON.stringify(d))}catch(e){}}updateProgress()}
 function updateProgress(){var d=doneSet().length,t=LESSONS.length;$("progressBar").style.width=Math.round(d/t*100)+"%";
  $("progressText").textContent=d?("⭐ أنجزت "+d+" من "+t+" درسًا — أكمل، أنت تتقدم!"):("ابدأ أول درس واجمع النجوم ⭐ ("+t+" درسًا كاملًا)")}
-function speak(text){try{var u=new SpeechSynthesisUtterance(text);u.lang="ar-EG";u.rate=.92;
- var vs=speechSynthesis.getVoices().filter(function(v){return /^ar[-_]/i.test(v.lang)});
- if(vs.length)u.voice=vs[0];
- speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function speak(text){try{if(window.__aliSpeak)window.__aliSpeak(text,{lang:'ar-EG',rate:0.92})}catch(e){}}
 var stack=[];
 function show(id){$(id).style.display="block";$(id).scrollTop=0}
 function hide(id){$(id).style.display="none"}
 function openView(id){stack.push(id);show(id);history.pushState({v:id},"")}
-window.addEventListener("popstate",function(){var id=stack.pop();if(id)hide(id);try{speechSynthesis.cancel()}catch(e){}});
+window.addEventListener("popstate",function(){var id=stack.pop();if(id)hide(id);try{window.__aliStopSpeak&&window.__aliStopSpeak()}catch(e){}});
 document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){history.back()})});
 (function(){var html="";
  STAGES.forEach(function(s){var n=LESSONS.filter(function(l){return l.stage===s.id}).length;
