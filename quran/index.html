@@ -107,6 +107,15 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 .kids-stars{text-align:center;font-size:44px;margin:10px 0;display:none}
 .kids-progress{height:14px;background:#e8e0cd;border-radius:999px;overflow:hidden;margin:14px 0}
 .kids-progress i{display:block;height:100%;background:linear-gradient(90deg,#1d7a4a,#f2c14e);width:0;transition:width .4s}
+.kids-tools{background:#fff;border:2px solid #e8e0cd;border-radius:22px;padding:16px;margin:18px 0;box-shadow:0 10px 26px rgba(10,37,64,.07)}
+.kids-search{width:100%;box-sizing:border-box;border:2px solid #d8cfae;border-radius:999px;padding:14px 20px;font-size:18px;font-weight:800;font-family:inherit;color:#0a2540;background:#fffdf4;outline:none}
+.kids-search:focus{border-color:#1d7a4a}
+.kids-juz{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.kids-juz button{border:2px solid #d8cfae;background:#fff;border-radius:999px;padding:8px 15px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;color:#0a2540}
+.kids-juz button.sel{background:#14532d;color:#fff;border-color:#14532d}
+.kids-count{text-align:center;font-weight:900;color:#0d5c63;margin:12px 0 0}
+.kids-empty{grid-column:1/-1;text-align:center;background:#fff;border:2px dashed #d8cfae;border-radius:20px;padding:28px;font-weight:900;color:#425466;line-height:2}
+.kids-retry{background:#f2c14e;color:#5b3a00;border:0;border-radius:999px;padding:12px 28px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:14px}
 </style>
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0a2540"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="دكتور علي فتحي"></head>
 <body>
@@ -246,7 +255,12 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 <section class="view" id="kidsView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
 <h2 style="color:#0a2540">🧒 القرآن للأطفال — هيا نحفظ معًا</h2>
-<p style="line-height:2;font-weight:700;color:#425466">اختر سورة قصيرة، وستظهر الآية على السبورة بخط كبير ملوّن، والمؤشر يمشي مع الكلمات أثناء التلاوة. ردّد وراء القارئ، وكرّر الآية مرة أو ثلاثًا أو خمسًا حتى تحفظها، واجمع النجوم ⭐</p>
+<p style="line-height:2;font-weight:700;color:#425466">القرآن الكريم كاملًا للحفظ على السبورة: اختر أي سورة من السور الـ١١٤ أو آية الكرسي، وستظهر الآية بخط كبير ملوّن، والمؤشر يمشي مع الكلمات أثناء التلاوة بصوت الشيخ الحصري. ردّد وراء القارئ، وكرّر الآية مرة أو ثلاثًا أو خمسًا حتى تحفظها، واجمع النجوم ⭐</p>
+<div class="kids-tools">
+<input class="kids-search" id="kidsSearch" type="search" placeholder="🔎 ابحث باسم السورة أو رقمها… مثال: البقرة أو ٣٦">
+<div class="kids-juz" id="kidsJuz"></div>
+<p class="kids-count" id="kidsCount"></p>
+</div>
 <div class="grid" id="kidsGrid"></div>
 <p style="text-align:center;font-weight:900;color:#0d5c63;margin-top:24px">إعداد: دكتور علي فتحي</p>
 </div></section>
@@ -338,7 +352,7 @@ var CATS=[
  {id:'tafsir',name:'التفسير',icon:'📚',grad:'linear-gradient(135deg,#6b2d5b,#9b4d8a)',desc:'ابحث عن أي آية أو اختر سورة واقرأ تفسيرها آية آية بالتفسير الميسر'},
  {id:'tajweed',name:'أحكام التجويد',icon:'📏',grad:'linear-gradient(135deg,#243447,#3d5a80)',desc:'شرح مبسط لأحكام النون والميم والمدود والقلقلة والمخارج والوقف بأمثلة من الآيات'},
  {id:'adhkar',name:'الأذكار',icon:'🤲',grad:'linear-gradient(135deg,#9a6414,#c98a2d)',desc:'أذكار الصباح والمساء والنوم والسفر والطعام والرقية وأسماء الله الحسنى وسبحة إلكترونية، مع عدّاد لكل ذكر'},
- {id:'kids',name:'القرآن للأطفال',icon:'🧒',grad:'linear-gradient(135deg,#e8a13a,#d9534f)',desc:'تحفيظ قصار السور وآية الكرسي على سبورة كبيرة: المؤشر يمشي مع الكلمات، وردّد وراء القارئ واجمع النجوم'},
+ {id:'kids',name:'القرآن للأطفال',icon:'🧒',grad:'linear-gradient(135deg,#e8a13a,#d9534f)',desc:'القرآن الكريم كاملًا للحفظ على سبورة كبيرة: كل السور مرتبة بالأجزاء، المؤشر يمشي مع الكلمات، وردّد وراء الحصري واجمع النجوم'},
  {id:'sciences',name:'علوم القرآن والسيرة',icon:'🌿',grad:'linear-gradient(135deg,#0d5c63,#14532d)',desc:'فضائل السور بما ثبت، وأسباب النزول، وقصص الأنبياء، والسيرة النبوية، وأحاديث مشهورة بشرح مبسط، وأدعية قرآنية'}
 ];
 var stack=[];
@@ -830,37 +844,142 @@ document.querySelectorAll('[data-unique]').forEach(function(b){
 
 /* ===== القرآن للأطفال: سبورة وتظليل كلمة كلمة وتكرار للحفظ ===== */
 var KIDS_KURSI="ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ";
-var KIDS_LIST=[{surah:1},{surah:2,ayah:255,label:'آية الكرسي'}];
-for(var kn=93;kn<=114;kn++)KIDS_LIST.push({surah:kn});
+var AYAH_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+var JUZ_STARTS=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,60],[29,46],[33,31],[36,22],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+var SURAH_OFFSETS=[];(function(){var acc=0;AYAH_COUNTS.forEach(function(c){SURAH_OFFSETS.push(acc);acc+=c;});})();
+function globalAyah(surah,ayah){return SURAH_OFFSETS[surah-1]+ayah;}
+function juzOf(surah,ayah){
+ var g=globalAyah(surah,ayah),j=1;
+ JUZ_STARTS.forEach(function(st,i){if(g>=globalAyah(st[0],st[1]))j=i+1;});
+ return j;
+}
+function surahJuzRange(surah){return[juzOf(surah,1),juzOf(surah,AYAH_COUNTS[surah-1])];}
+var KIDS_LIST=[];
+for(var kn=1;kn<=114;kn++){
+ KIDS_LIST.push({surah:kn});
+ if(kn===2)KIDS_LIST.push({surah:2,ayah:255,label:'آية الكرسي'});
+}
 var KIDS_GRADS=['linear-gradient(135deg,#e8a13a,#d9534f)','linear-gradient(135deg,#1d7a4a,#35a05f)','linear-gradient(135deg,#3a7bd5,#1b9aaa)','linear-gradient(135deg,#7b5cc9,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#e8a13a)'];
 var kidsAudio=new Audio();kidsAudio.preload='auto';
-var kids={item:null,ayahs:[],idx:0,repTarget:1,repDone:0,playing:false,finished:false};
-function kidsAyahs(item){
- if(item.ayah===255)return[{n:255,text:KIDS_KURSI}];
- var arr=(EMBEDDED_TEXT[String(item.surah)]||[]).slice();
- return arr.map(function(t,i){
-  if(item.surah!==1&&i===0)t=t.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/,'');
-  return{n:i+1,text:t};
+var kids={item:null,ayahs:[],idx:0,repTarget:1,repDone:0,playing:false,finished:false,loading:false,loadError:false,loadToken:0};
+var kidsFilterJuz=0,kidsQuery='';
+function kidsCleanFirst(text,surah){
+ if(surah===1)return text;
+ var words=String(text||'').trim().split(/\s+/);
+ if(words.length>4){
+  var head=words.slice(0,4).map(function(w){return norm(w).replace(/ٱ/g,'ا');}).join(' ');
+  if(head==='بسم الله الرحمن الرحيم')return words.slice(4).join(' ');
+ }
+ return text;
+}
+function kidsAyahsFromList(item,list){
+ return list.map(function(t,i){
+  return{n:i+1,text:i===0?kidsCleanFirst(t,item.surah):t};
  });
 }
-var kidsGrid=document.getElementById('kidsGrid');
-KIDS_LIST.forEach(function(item,i){
- var b=document.createElement('button');b.className='card';b.style.background=KIDS_GRADS[i%KIDS_GRADS.length];
- var name=item.label||('سورة '+SURAHS[item.surah-1]);
- var count=item.ayah?1:(EMBEDDED_TEXT[String(item.surah)]||[]).length;
- b.innerHTML='<div class="ico">'+(item.ayah?'⭐':'🌈')+'</div><b>'+esc(name)+'</b><span>'+arNum(count)+' '+(count===1?'آية':'آيات')+' · هيا نحفظ</span>';
- b.onclick=function(){openKids(item);};
- kidsGrid.appendChild(b);
-});
+function kidsItemJuz(item){return item.ayah?juzOf(item.surah,item.ayah):surahJuzRange(item.surah);}
+function kidsMatches(item){
+ if(kidsFilterJuz===-1){
+  if(!(item.ayah||item.surah===1||item.surah>=93))return false;
+ }else if(kidsFilterJuz>0){
+  if(item.ayah){if(kidsItemJuz(item)!==kidsFilterJuz)return false;}
+  else{var r=surahJuzRange(item.surah);if(kidsFilterJuz<r[0]||kidsFilterJuz>r[1])return false;}
+ }
+ if(kidsQuery){
+  var name=item.label||SURAHS[item.surah-1];
+  var digits=kidsQuery.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+  if(norm(name).indexOf(norm(kidsQuery))===-1&&String(item.surah)!==digits.trim())return false;
+ }
+ return true;
+}
+function renderKidsGrid(){
+ var grid=document.getElementById('kidsGrid');grid.innerHTML='';
+ var shown=0;
+ KIDS_LIST.forEach(function(item){
+  if(!kidsMatches(item))return;
+  shown++;
+  var b=document.createElement('button');b.className='card';
+  b.style.background=KIDS_GRADS[(item.surah+(item.ayah?2:0))%KIDS_GRADS.length];
+  var name=item.label||('سورة '+SURAHS[item.surah-1]);
+  var count=item.ayah?1:AYAH_COUNTS[item.surah-1];
+  var juzLabel;
+  if(item.ayah)juzLabel='الجزء '+arNum(kidsItemJuz(item));
+  else{var r=surahJuzRange(item.surah);juzLabel=r[0]===r[1]?('الجزء '+arNum(r[0])):('الأجزاء '+arNum(r[0])+'–'+arNum(r[1]));}
+  b.innerHTML='<div class="ico">'+(item.ayah?'⭐':'🌈')+'</div><b>'+esc(name)+'</b><span>السورة رقم '+arNum(item.surah)+' · '+arNum(count)+' '+(count===1?'آية':'آيات')+' · '+juzLabel+' · هيا نحفظ</span>';
+  b.onclick=function(){openKids(item);};
+  grid.appendChild(b);
+ });
+ if(!shown)grid.innerHTML='<div class="kids-empty">لا توجد سورة مطابقة لبحثك هنا 🌿<br>جرّب اسمًا آخر أو اختر «الكل».</div>';
+ document.getElementById('kidsCount').textContent='يظهر الآن '+arNum(shown)+' من '+arNum(KIDS_LIST.length)+' بطاقة (١١٤ سورة وآية الكرسي)';
+ document.querySelectorAll('#kidsJuz button').forEach(function(b){
+  b.classList.toggle('sel',parseInt(b.getAttribute('data-juz'),10)===kidsFilterJuz);
+ });
+}
+(function buildKidsFilters(){
+ var box=document.getElementById('kidsJuz');
+ function chip(label,val){
+  var b=document.createElement('button');b.textContent=label;b.setAttribute('data-juz',val);
+  b.onclick=function(){kidsFilterJuz=val;renderKidsGrid();};
+  box.appendChild(b);
+ }
+ chip('🌈 الكل',0);
+ chip('⭐ قصار السور للبدء',-1);
+ for(var j=1;j<=30;j++)chip('الجزء '+arNum(j),j);
+ document.getElementById('kidsSearch').addEventListener('input',function(){
+  kidsQuery=this.value.trim();renderKidsGrid();
+ });
+ renderKidsGrid();
+})();
+function loadKidsText(item,token){
+ kids.loading=true;kids.loadError=false;renderKidsAyah();
+ fetchSurahText(item.surah).then(function(list){
+  if(token!==kids.loadToken||kids.item!==item)return;
+  kids.loading=false;
+  kids.ayahs=kidsAyahsFromList(item,list);
+  renderKidsAyah();
+ }).catch(function(){
+  if(token!==kids.loadToken||kids.item!==item)return;
+  kids.loading=false;kids.loadError=true;renderKidsAyah();
+ });
+}
 function openKids(item){
- kids.item=item;kids.ayahs=kidsAyahs(item);kids.idx=0;kids.repDone=0;kids.finished=false;
+ stopKids();
+ kids.item=item;kids.idx=0;kids.repDone=0;kids.finished=false;kids.loadError=false;
+ var token=++kids.loadToken;
  document.getElementById('kidsTitle').textContent='🧒 '+(item.label||('سورة '+SURAHS[item.surah-1]))+' — هيا نحفظ معًا';
  document.getElementById('kidsStars').style.display='none';
- renderKidsAyah();show('kidsLessonView');
+ if(item.ayah===255){
+  kids.loading=false;kids.ayahs=[{n:255,text:KIDS_KURSI}];
+ }else if(textCache[String(item.surah)]){
+  kids.loading=false;kids.ayahs=kidsAyahsFromList(item,textCache[String(item.surah)]);
+ }else{
+  kids.ayahs=[];
+ }
+ show('kidsLessonView');
+ if(!item.ayah&&!textCache[String(item.surah)])loadKidsText(item,token);
+ else renderKidsAyah();
 }
-function kidsWords(){return kids.ayahs[kids.idx].text.split(/\s+/).filter(Boolean);}
+function kidsWords(){if(!kids.ayahs.length||!kids.ayahs[kids.idx])return[];return kids.ayahs[kids.idx].text.split(/\s+/).filter(Boolean);}
 function renderKidsAyah(){
+ var board=document.getElementById('kidsAyah');
+ if(kids.loading||!kids.ayahs.length){
+  board.style.fontSize='';
+  if(kids.loadError){
+   board.innerHTML='تعذّر تحميل آيات السورة 🌿<br><span style="font-size:22px">تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى</span><br><button class="kids-retry" id="kidsRetry">🔄 حاول مرة أخرى</button>';
+   var rb=document.getElementById('kidsRetry');
+   if(rb)rb.onclick=function(){loadKidsText(kids.item,kids.loadToken);};
+   document.getElementById('kidsMeta').textContent='لم تُحمّل الآيات بعد';
+  }else{
+   board.textContent='جارٍ تحميل آيات السورة… 🌿';
+   document.getElementById('kidsMeta').textContent='لحظات ونبدأ الحفظ معًا';
+  }
+  document.getElementById('kidsBar').style.width='0%';
+  document.getElementById('kidsPlay').textContent='▶️ اسمع وردّد';
+  return;
+ }
  var a=kids.ayahs[kids.idx];
+ var wc=kidsWords().length;
+ board.style.fontSize=wc>45?'clamp(24px,5.5vw,34px)':(wc>25?'clamp(28px,6.5vw,42px)':(wc>12?'clamp(32px,7.5vw,50px)':''));
  document.getElementById('kidsAyah').innerHTML=kidsWords().map(function(w,i){return '<span class="kw" data-w="'+i+'">'+esc(w)+'</span>';}).join(' ')+' <span style="color:#f2c14e">﴿'+arNum(a.n)+'﴾</span>';
  document.getElementById('kidsMeta').textContent='الآية '+arNum(kids.idx+1)+' من '+arNum(kids.ayahs.length)+' · التكرار '+arNum(Math.min(kids.repDone+1,kids.repTarget))+' من '+arNum(kids.repTarget);
  document.getElementById('kidsBar').style.width=Math.round(kids.idx/kids.ayahs.length*100)+'%';
@@ -871,6 +990,7 @@ function kidsSrc(){
  return 'https://everyayah.com/data/Husary_128kbps/'+pad3(kids.item.surah)+pad3(a.n)+'.mp3';
 }
 function playKids(){
+ if(!kids.ayahs.length)return;
  try{audio.pause();}catch(e){}
  if(kidsAudio.src!==kidsSrc())kidsAudio.src=kidsSrc();
  kidsAudio.currentTime=0;
@@ -878,7 +998,7 @@ function playKids(){
 }
 function stopKids(){kidsAudio.pause();kids.playing=false;var b=document.getElementById('kidsPlay');if(b)b.textContent='▶️ اسمع وردّد';}
 kidsAudio.addEventListener('timeupdate',function(){
- if(!kidsAudio.duration||!isFinite(kidsAudio.duration))return;
+ if(!kids.ayahs.length||!kidsAudio.duration||!isFinite(kidsAudio.duration))return;
  var words=kidsWords(),weights=words.map(function(w){return Math.max(2,w.replace(/[^\u0621-\u064A]/g,'').length);});
  var total=weights.reduce(function(x,y){return x+y;},0),pos=kidsAudio.currentTime/kidsAudio.duration*total,acc=0,cur=words.length-1;
  for(var i=0;i<weights.length;i++){acc+=weights[i];if(pos<acc){cur=i;break;}}
@@ -887,6 +1007,7 @@ kidsAudio.addEventListener('timeupdate',function(){
  });
 });
 kidsAudio.addEventListener('ended',function(){
+ if(!kids.ayahs.length)return;
  kids.playing=false;kids.repDone++;
  document.querySelectorAll('#kidsAyah .kw').forEach(function(el){el.classList.remove('on');el.classList.add('done');});
  if(kids.repDone<kids.repTarget){renderKidsAyah();setTimeout(playKids,700);return;}
@@ -904,9 +1025,9 @@ document.getElementById('kidsPlay').onclick=function(){
  else if(kids.finished){kids.finished=false;kids.idx=0;kids.repDone=0;document.getElementById('kidsStars').style.display='none';renderKidsAyah();playKids();}
  else playKids();
 };
-document.getElementById('kidsRepeat').onclick=function(){kids.repDone=0;playKids();};
-document.getElementById('kidsNext').onclick=function(){stopKids();kids.repDone=0;if(kids.idx<kids.ayahs.length-1)kids.idx++;renderKidsAyah();};
-document.getElementById('kidsPrev').onclick=function(){stopKids();kids.repDone=0;if(kids.idx>0)kids.idx--;renderKidsAyah();};
+document.getElementById('kidsRepeat').onclick=function(){if(!kids.ayahs.length)return;kids.repDone=0;playKids();};
+document.getElementById('kidsNext').onclick=function(){if(!kids.ayahs.length)return;stopKids();kids.repDone=0;if(kids.idx<kids.ayahs.length-1)kids.idx++;renderKidsAyah();};
+document.getElementById('kidsPrev').onclick=function(){if(!kids.ayahs.length)return;stopKids();kids.repDone=0;if(kids.idx>0)kids.idx--;renderKidsAyah();};
 document.querySelectorAll('[data-rep]').forEach(function(b){
  b.onclick=function(){
   kids.repTarget=parseInt(b.getAttribute('data-rep'),10);kids.repDone=0;
@@ -934,14 +1055,21 @@ search.addEventListener('input',function(){
    ba.onclick=function(){openAdhkar(i);};results.appendChild(ba);
   }
  });
- if(q.indexOf('اطفال')>-1||q.indexOf('تحفيظ')>-1||q.indexOf('حفظ')>-1){var bk=document.createElement('button');bk.textContent='🧒 القرآن للأطفال — تحفيظ قصار السور على السبورة';bk.onclick=function(){openCat('kids');};results.appendChild(bk);}
- KIDS_LIST.forEach(function(item){
-  var nm=item.label||('سورة '+SURAHS[item.surah-1]);
-  if(norm(nm).indexOf(q)>-1&&(q.indexOf('اطفال')>-1||q.indexOf('حفظ')>-1||item.label)){
-   var bkk=document.createElement('button');bkk.textContent='🧒 '+nm+' — احفظها في القرآن للأطفال';
-   bkk.onclick=function(){openKids(item);};results.appendChild(bkk);
-  }
- });
+ if(q.indexOf('اطفال')>-1||q.indexOf('تحفيظ')>-1||q.indexOf('حفظ')>-1){var bk=document.createElement('button');bk.textContent='🧒 القرآن للأطفال — القرآن كاملًا للحفظ على السبورة';bk.onclick=function(){openCat('kids');};results.appendChild(bk);}
+ var kidsTerm=q.replace(/اطفال|تحفيظ|حفظ|القران|قران|سوره|سورة/g,'').replace(/\s+/g,' ').trim();
+ if(kidsTerm.length>=2&&(q.indexOf('اطفال')>-1||q.indexOf('تحفيظ')>-1||q.indexOf('حفظ')>-1)){
+  KIDS_LIST.forEach(function(item){
+   var nm=item.label||('سورة '+SURAHS[item.surah-1]);
+   if(norm(nm).indexOf(kidsTerm)>-1){
+    var bkk=document.createElement('button');bkk.textContent='🧒 '+nm+' — احفظها في القرآن للأطفال';
+    bkk.onclick=function(){openKids(item);};results.appendChild(bkk);
+   }
+  });
+ }
+ if(q.indexOf('كرسي')>-1){
+  var bkc=document.createElement('button');bkc.textContent='🧒 آية الكرسي — احفظها في القرآن للأطفال';
+  bkc.onclick=function(){openKids({surah:2,ayah:255,label:'آية الكرسي'});};results.appendChild(bkc);
+ }
  if(norm('علوم القرآن والسيرة').indexOf(q)>-1||q.indexOf('علوم')>-1){
   var bs=document.createElement('button');bs.textContent='🌿 علوم القرآن والسيرة — فضائل وأسباب نزول وقصص وسيرة وأحاديث';
   bs.onclick=function(){openCat('sciences');};results.appendChild(bs);
@@ -973,11 +1101,22 @@ var TAFSIR_EDITION='ar.muyassar';
 var tafsirCache={};
 function fetchSurahText(n){
  if(textCache[String(n)])return Promise.resolve(textCache[String(n)]);
+ try{
+  var saved=sessionStorage.getItem('quranText:'+n);
+  if(saved){
+   var parsed=JSON.parse(saved);
+   if(Array.isArray(parsed)&&parsed.length===AYAH_COUNTS[n-1]){
+    textCache[String(n)]=parsed;return Promise.resolve(parsed);
+   }
+  }
+ }catch(e){}
  return fetch('https://api.alquran.cloud/v1/surah/'+n+'/quran-uthmani')
-  .then(function(r){return r.json();})
+  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
   .then(function(d){
    var list=d.data.ayahs.map(function(a){return a.text.replace(/^\uFEFF/,'').trim();});
-   textCache[String(n)]=list;return list;
+   textCache[String(n)]=list;
+   try{sessionStorage.setItem('quranText:'+n,JSON.stringify(list));}catch(e){}
+   return list;
   });
 }
 function fetchTafsirSurah(n){
