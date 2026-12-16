@@ -285,7 +285,20 @@ footer .disclaimer{margin-top:26px;border-top:1px solid rgba(255,255,255,.2);pad
 .top-search .ts-item b{display:block;font-size:16px}
 .top-search .ts-item span{font-size:13.5px;color:#5b6b7f}
 .top-search .ts-empty{padding:14px 16px;color:#5b6b7f}section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:100%}</style>
-</head>
+<style id="muse-cleanup-css">
+#easy{display:none!important}
+#library{display:none!important}
+#therapies{display:none!important}
+#tools{display:none!important}
+#exercises{display:none!important}
+#more-tools{display:none!important}
+#help{display:none!important}
+#faq{display:none!important}
+#uniqueHost section{display:block!important}
+#gamesHost section,#lettersHost section{display:block!important}
+.muse-quick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 16px 26px}
+.muse-quick button{background:#fff;border:2px solid #0d5c63;color:#0a2540;border-radius:999px;padding:12px 22px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
+</style></head>
 <body>
 
 <header>
@@ -1402,9 +1415,33 @@ document.getElementById('catBack').addEventListener('click',function(){
  window.__musePush=push;
  window.addEventListener('popstate',function(){
    var name=stack.pop();
-   if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
+   if(name==='uniqueHost'){var uh=document.getElementById('uniqueHost');if(uh)uh.style.display='none';document.body.style.overflow='';}else if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
    else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+ });
+})();
+</script><script id="muse-cleanup">
+(function(){
+ document.querySelectorAll('main > section:not([id])').forEach(function(x){x.style.display='none';});
+ var bar=document.createElement('div');bar.className='muse-quick';bar.innerHTML='<button type="button" data-unique="therapies">💬 أنواع العلاج النفسي</button><button type="button" data-unique="tools">🌿 أدوات تهدئة</button><button type="button" data-unique="exercises">🏋️ تمارين تدريبية</button><button type="button" data-unique="more-tools">🛠️ أدوات عملية يومية</button><button type="button" data-unique="help">🤝 متى تطلب المساعدة؟</button><button type="button" data-unique="faq">❓ أسئلة شائعة</button>';
+ var anchor=document.getElementById('main-cats');
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(bar,anchor.nextSibling);
+ // trim nav to non-duplicate links
+ document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
+   if(['#main-cats'].indexOf(a.getAttribute('href'))<0)a.style.display='none';
+ });
+ bar.addEventListener('click',function(e){
+  var b=e.target.closest('[data-unique]');if(!b)return;
+  var sec=document.getElementById(b.getAttribute('data-unique'));if(!sec)return;
+  var host=document.getElementById('uniqueHost');
+  if(!host){host=document.createElement('section');host.id='uniqueHost';
+   host.style.cssText='display:none;position:fixed;inset:0;z-index:296;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
+   host.innerHTML='<div class="wrap"><button id="uniqueBack" style="position:sticky;top:12px;z-index:310;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;margin-bottom:16px">→ العودة للرئيسية</button><div id="uniqueSlot"></div></div>';
+   document.body.appendChild(host);
+   document.getElementById('uniqueBack').onclick=function(){host.style.display='none';document.body.style.overflow='';};}
+  document.getElementById('uniqueSlot').appendChild(sec);
+  if(window.__musePush)window.__musePush('uniqueHost');
+  host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
  });
 })();
 </script></body>
