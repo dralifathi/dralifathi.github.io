@@ -430,8 +430,9 @@ window.addEventListener('load',function(){
       var title=it[1];
       var lesson=(typeof LESSONS!=='undefined')?LESSONS.find(function(l){return l.title===title;}):null;
       var b=document.createElement('button');
-      b.style.cssText='background:#fff;border:1px solid var(--line,#e3e8ea);border-radius:18px;padding:18px;text-align:right;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.05)';
-      b.innerHTML='<b style="font-size:17px;line-height:1.8">'+title+'</b><br><span style="color:#0d7a4a;font-weight:bold">درس جاهز — افتح الآن ←</span>';
+      var grads=['linear-gradient(135deg,#0a2540,#0e5a6e)','linear-gradient(135deg,#843a5a,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#c98a2d)','linear-gradient(135deg,#35506e,#5b7fa6)','linear-gradient(135deg,#4a3a7a,#6d5aa8)'];
+      b.style.cssText='background:'+grads[title.length%grads.length]+';color:#fff;border:0;border-radius:22px;padding:24px 20px;text-align:center;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(10,37,64,.16)';
+      b.innerHTML='<div style="font-size:32px">📖</div><b style="font-size:18px;line-height:1.8">'+title+'</b><br><span style="font-weight:800">درس جاهز — افتح الآن ←</span>';
       if(lesson)b.setAttribute('data-open-lesson',lesson.id);
       grid.appendChild(b);
     });
