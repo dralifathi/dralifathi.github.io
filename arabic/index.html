@@ -2027,8 +2027,12 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
  });
 })();
-</script><script>document.getElementById('stageBack').addEventListener('click',function(){document.getElementById('stageView').style.display='none';document.body.style.overflow='';var e=document.getElementById('easy');if(e)e.scrollIntoView({behavior:'instant'});});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){document.getElementById('gradeView').style.display='none';});</script></body>
+</script><script>document.getElementById('stageBack').addEventListener('click',function(){document.getElementById('stageView').style.display='none';document.body.style.overflow='';var e=document.getElementById('easy');if(e)e.scrollIntoView({behavior:'instant'});});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){document.getElementById('gradeView').style.display='none';});</script><script>
+document.addEventListener('click',function(e){
+ if(e.target.closest('#fgMenu button,#sgGameGrid button')){if(window.__musePush)window.__musePush('gameInner');}
+});
+</script></body>
 </html>
