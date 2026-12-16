@@ -347,7 +347,7 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
 <script>
 window.addEventListener('load',function(){
   var STAGES=[
-    {id:'foundation',icon:'🌱',name:'مرحلة التأسيس',desc:'الحروف والحركات والقراءة الأولى',grades:[1]},
+    {id:'foundation',icon:'🌱',name:'مرحلة التأسيس',desc:'الحروف والحركات والقراءة الأولى',grades:[]},
     {id:'primary',icon:'🎒',name:'المرحلة الابتدائية',desc:'من الصف الأول إلى السادس',grades:[1,2,3,4,5,6]},
     {id:'middle',icon:'📘',name:'المرحلة المتوسطة / الإعدادية',desc:'من الصف السابع إلى التاسع',grades:[7,8,9]},
     {id:'secondary',icon:'🎓',name:'المرحلة الثانوية',desc:'من الصف العاشر إلى الثاني عشر',grades:[10,11,12]}
@@ -378,7 +378,7 @@ window.addEventListener('load',function(){
       b.onclick=function(){showLessons(g,b.textContent);};
       row.appendChild(b);
     });
-    if(st.grades.length===1)showLessons(st.grades[0],GN[st.grades[0]]+' الابتدائي');
+    if(st.id==='foundation')showLessons(1,'مرحلة التأسيس');
   }
   function showLessons(g,label){
     var items=(typeof CURRICULUM!=='undefined'&&CURRICULUM[g])?CURRICULUM[g]:[];
