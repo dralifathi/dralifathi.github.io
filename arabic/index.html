@@ -1148,11 +1148,18 @@ spin.onclick=function(){
       var b=document.createElement('button');b.textContent=o;
       b.style.cssText='padding:14px;border-radius:16px;border:2px solid #d8e2e6;background:#fff;font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit';
       b.onclick=function(){
+        if(b.disabled)return;
         var feed=document.getElementById('wheelFeed');
-        if(i===q.a){stars++;b.style.background='#e6f7ec';b.style.borderColor='#25a35a';feed.textContent='أحسنت يا بطل! 🎉 نجمة جديدة لك';}
-        else{b.style.background='#fdecec';b.style.borderColor='#d9534f';feed.textContent='محاولة جيدة! الإجابة الصحيحة: '+q.o[q.a];}
+        if(i===q.a){
+          stars++;b.style.background='#e6f7ec';b.style.borderColor='#25a35a';
+          feed.textContent='أحسنت يا بطل! 🎉 نجمة جديدة لك ⏭️ السؤال اللي بعده...';
+          box.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+          setTimeout(function(){spin.click();},1500);
+        }else{
+          b.style.background='#fdecec';b.style.borderColor='#d9534f';b.disabled=true;
+          feed.textContent='قريب! حاول مرة أخرى 💪';
+        }
         document.getElementById('wheelStars').textContent='نجوم العجلة ⭐ '+stars;
-        box.querySelectorAll('button').forEach(function(x){x.disabled=true;});
       };
       box.appendChild(b);
     });
@@ -1229,7 +1236,9 @@ GAMES.forEach(function(g){
   var b=document.createElement('button');b.className='btn btn-primary';b.textContent='العب الآن ▶';
   b.onclick=function(){start(g)};d.appendChild(b);menu.appendChild(d);
 });
-function start(g){cur=g;idx=0;score=0;box.style.display='block';box.scrollIntoView({behavior:'instant'});show();}
+function start(g){cur=g;idx=0;score=0;menu.style.display='none';var wb=document.getElementById('wheelBox');if(wb)wb.style.display='none';box.style.display='block';if(window.__musePush)window.__musePush('generalGame');box.scrollIntoView({behavior:'instant'});show();}
+function exitGame(){box.style.display='none';menu.style.display='grid';var wb=document.getElementById('wheelBox');if(wb)wb.style.display='';menu.scrollIntoView({behavior:'instant'});}
+window.__exitGeneralGame=exitGame;
 function show(){
   answered=false;var q=cur.qs[idx];
   document.getElementById('gameTitle').textContent=cur.icon+' '+cur.title;
@@ -1242,13 +1251,18 @@ function show(){
     var b=document.createElement('button');b.textContent=o;
     b.style.cssText='padding:16px;border-radius:16px;border:2px solid var(--line,#d8e2e6);background:#fff;font-size:19px;font-weight:bold;cursor:pointer;font-family:inherit';
     b.onclick=function(){
-      if(answered)return;answered=true;
+      if(answered||b.disabled)return;
       var feed=document.getElementById('gameFeed');
-      if(i===q.a){score++;b.style.background='#e6f7ec';b.style.borderColor='#25a35a';feed.textContent='أحسنت يا بطل! 🎉 إجابة صحيحة';}
-      else{b.style.background='#fdecec';b.style.borderColor='#d9534f';feed.textContent='محاولة جيدة! الإجابة الصحيحة: '+q.o[q.a];}
-      document.getElementById('gameScore').textContent='السؤال '+(idx+1)+' من '+cur.qs.length+' • النجوم ⭐ '+score;
-      var nx=document.getElementById('gameNext');nx.style.display='inline-block';
-      nx.textContent=idx===cur.qs.length-1?'عرض النتيجة 🏆':'السؤال التالي ←';
+      if(i===q.a){
+        answered=true;score++;b.style.background='#e6f7ec';b.style.borderColor='#25a35a';
+        feed.textContent='أحسنت يا بطل! 🎉 إجابة صحيحة ⏭️ '+(idx===cur.qs.length-1?'النتيجة دلوقتي...':'السؤال اللي بعده...');
+        opts.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+        document.getElementById('gameScore').textContent='السؤال '+(idx+1)+' من '+cur.qs.length+' • النجوم ⭐ '+score;
+        setTimeout(function(){document.getElementById('gameNext').click();},1500);
+      }else{
+        b.style.background='#fdecec';b.style.borderColor='#d9534f';b.disabled=true;
+        feed.textContent='قريب! حاول مرة أخرى 💪';
+      }
     };
     opts.appendChild(b);
   });
@@ -1262,7 +1276,10 @@ document.getElementById('gameNext').onclick=function(){
     this.style.display='none';
   }
 };
-document.getElementById('gameExit').onclick=function(){box.style.display='none';menu.scrollIntoView({behavior:'instant'});};
+document.getElementById('gameExit').onclick=function(){
+  if(window.history&&window.history.state&&window.history.state.museStep==='generalGame'){window.history.back();}
+  else{exitGame();}
+};
 })();
 </script>
 
@@ -1866,10 +1883,13 @@ function renderPlacementQ(){
     fb.className="feedback show "+(correct?"good":"bad");
     fb.textContent=(correct?"إجابة صحيحة. ":"إجابة غير صحيحة. ")+item.why;
     const last=placement.i===PLACEMENT.length-1;
+    fb.textContent+=" ⏭️ "+(last?"النتيجة دلوقتي...":"السؤال اللي بعده...");
     $("#placementNav").innerHTML='<button class="btn btn-primary" id="placementNext">'+(last?"عرض النتيجة والتوصية":"السؤال التالي")+'</button>';
-    $("#placementNext").addEventListener("click",()=>{
-      if(last)renderPlacementResult();else{placement.i++;renderPlacementQ();}
-    });
+    let advanced=false;
+    const advance=()=>{if(advanced)return;advanced=true;
+      if(last)renderPlacementResult();else{placement.i++;renderPlacementQ();}};
+    $("#placementNext").addEventListener("click",advance);
+    setTimeout(advance,1700);
   }));
 }
 function renderPlacementResult(){
@@ -1932,6 +1952,11 @@ function openLesson(id){
     const fb=document.getElementById("fb-"+qi);
     fb.className="feedback show "+(correct?"good":"bad");
     fb.textContent=(correct?"أحسنت! ":"ليست الإجابة الصحيحة. ")+item.why;
+    setTimeout(()=>{
+      const qs=document.querySelectorAll("#lessonBody .quiz-q");
+      const target=qi+1<qs.length?qs[qi+1]:document.getElementById("lessonScore");
+      if(target&&target.scrollIntoView)target.scrollIntoView({behavior:"smooth",block:"start"});
+    },1000);
     if(Object.keys(answered).length===l.quiz.length){
       const score=Object.values(answered).filter(Boolean).length;
       progress.done[l.id]=true;progress.scores[l.id]=score;
@@ -2028,7 +2053,7 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){document.getElementById('stageView').style.display='none';document.body.style.overflow='';var e=document.getElementById('easy');if(e)e.scrollIntoView({behavior:'instant'});});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){document.getElementById('gradeView').style.display='none';});</script><script>
