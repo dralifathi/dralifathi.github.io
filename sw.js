@@ -1,5 +1,5 @@
-const CACHE = 'dr-ali-platforms-v2';
-const CORE = ['/', '/arabic/', '/psychology/', '/islamic/', '/quran/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
+const CACHE = 'dr-ali-platforms-v3';
+const CORE = ['/', '/arabic/', '/psychology/', '/islamic/', '/quran/', '/english/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
