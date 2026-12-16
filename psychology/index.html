@@ -1469,7 +1469,7 @@ document.getElementById('catBack').addEventListener('click',function(){
  av.addEventListener('click',function(){
   var m=document.getElementById('bioModal');
   var ph=document.getElementById('bioPhoto');
-  if(!ph.querySelector('img')){var i=document.createElement('img');i.src=av.src;i.style.cssText='width:100%;height:100%;object-fit:cover';ph.appendChild(i);}
+  if(!ph.querySelector('img')){var i=av.cloneNode();i.removeAttribute('class');i.style.cssText='width:100%;height:100%;object-fit:cover;display:block';ph.appendChild(i);}
   m.style.display='block';
   if(window.__musePush)window.__musePush('bioModal');
  });
