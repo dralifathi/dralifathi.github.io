@@ -359,6 +359,35 @@ body.arabic-open #subjects{display:none!important}
 .subj-opt.ok{background:#e2f5e8;border-color:#14804a;color:#14804a}
 .subj-opt.bad{background:#fdecea;border-color:#c2502a;color:#c2502a;opacity:.75}
 .subj-listen{background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;padding:14px 30px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;margin:8px 0 4px}
+/* ركن الأطفال */
+.kids-hero{background:linear-gradient(135deg,#ff8a5c,#ff5c8a 55%,#7a5cff);color:#fff;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 14px 34px rgba(10,37,64,.18);margin-bottom:22px}
+.kids-hero .k-ico{font-size:64px;display:block}
+.kids-hero h2{margin:6px 0;font-size:clamp(28px,6vw,40px)}
+.kids-hero p{margin:0;font-size:18px;font-weight:800;line-height:1.9}
+.kids-story{font-size:clamp(21px,4.6vw,27px);line-height:2.3;color:#243447;font-weight:700}
+.kids-story p{margin:0 0 14px}
+.kids-moral{background:#fff7e0;border:3px dashed #f2a541;border-radius:18px;padding:16px 18px;margin:18px 0;font-size:20px;font-weight:900;color:#7a4a00;text-align:center;line-height:1.9}
+.kids-song{font-size:clamp(22px,5vw,30px);line-height:2.2;text-align:center;font-weight:900;color:#0a2540}
+.kids-song div{margin:2px 0}
+.kids-points{font-size:21px;line-height:2.1;font-weight:800;color:#243447;padding-inline-start:26px}
+.kids-points li{margin:8px 0}
+.kids-big-emoji{font-size:clamp(44px,11vw,72px);text-align:center;line-height:1.5;word-break:break-word}
+.kids-q{font-size:clamp(22px,5vw,28px);font-weight:900;color:#0a2540;text-align:center;line-height:1.9}
+.kids-feed{min-height:46px;font-size:21px;font-weight:900;text-align:center;line-height:1.8}
+.kids-color-opt{display:block;width:100%;height:74px;border:4px solid #0a2540;border-radius:20px;cursor:pointer;margin:12px 0;font-family:inherit;font-size:20px;font-weight:900;color:#0a2540;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.kids-color-opt.ok{outline:5px solid #14804a}
+.kids-color-opt.bad{opacity:.35}
+.kids-shape-opt{font-size:56px!important;padding:8px!important}
+.kids-memory{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:520px;margin:18px auto}
+.kids-mem-card{aspect-ratio:1/1;border:0;border-radius:20px;background:linear-gradient(135deg,#ff8a5c,#ff5c8a);color:#fff;font-size:clamp(30px,8vw,46px);cursor:pointer;font-family:inherit;box-shadow:0 10px 24px rgba(10,37,64,.18)}
+.kids-mem-card.open{background:#fff;border:3px solid #ff5c8a}
+.kids-mem-card.done{background:#e2f5e8;border:3px solid #14804a;cursor:default}
+.kids-palette{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+.kids-swatch{width:58px;height:58px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 14px rgba(10,37,64,.3);cursor:pointer;padding:0}
+.kids-swatch.sel{border-color:#0a2540;transform:scale(1.15)}
+.kids-canvas{background:#fff;border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(10,37,64,.12);text-align:center}
+.kids-canvas svg{width:min(92vw,480px);height:auto;touch-action:manipulation}
+.kids-canvas .paint{cursor:pointer}
 </style></head>
 <body>
 
@@ -385,7 +414,7 @@ body.arabic-open #subjects{display:none!important}
   </div>
 </header>
 <div class="top-search" role="search">
-  <div class="ts-box"><span aria-hidden="true">🔎</span><input id="topSearch" type="search" placeholder="ابحث عن درس في أي مادة… مثال: تنوين، كسور، خلية" aria-label="بحث سريع في المنصة"></div>
+  <div class="ts-box"><span aria-hidden="true">🔎</span><input id="topSearch" type="search" placeholder="ابحث عن درس أو قصة أطفال… مثال: تنوين، كسور، الأرنب" aria-label="بحث سريع في المنصة"></div>
   <div class="ts-results" id="topSearchResults"></div>
 </div>
 <div id="dr-ali-top-contact" dir="rtl" style="background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;padding:14px 18px;text-align:center">
@@ -433,6 +462,10 @@ body.arabic-open #subjects{display:none!important}
     <button type="button" class="subject-card" data-open-subject="social" style="background:linear-gradient(135deg,#9a5a14,#c98a2d)">
       <span class="s-ico">🌍</span><b>الدراسات الاجتماعية</b>
       <span>تاريخ وجغرافيا من الأول حتى الثالث الثانوي: 24 درسًا وتدريبات</span>
+    </button>
+    <button type="button" class="subject-card" id="kidsCard" style="background:linear-gradient(135deg,#ff8a5c,#ff5c8a 55%,#7a5cff)">
+      <span class="s-ico">🧒🎈</span><b>ركن الأطفال</b>
+      <span>قصص وأناشيد وألعاب تعليمية وتلوين وآداب جميلة للأطفال</span>
     </button>
   </div>
 </div></section>
@@ -1482,6 +1515,21 @@ document.getElementById('gameExit').onclick=function(){
  <button type="button" class="subj-back" data-subj-back>→ العودة للدروس</button>
  <div id="subjectLessonBody"></div>
 </div></section>
+<section id="kidsView" class="subj-view" style="z-index:190"><div class="wrap">
+ <button type="button" class="subj-back" data-kids-back>→ العودة للمواد التعليمية</button>
+ <div class="kids-hero"><span class="k-ico">🧒🎈</span><h2>ركن الأطفال</h2><p>قصص وأناشيد وألعاب وتلوين وآداب جميلة، اختر ما تحب والعب وتعلّم! 🌈</p></div>
+ <div id="kidsSections" class="subj-square-grid"></div>
+ <p style="text-align:center;font-weight:900;color:#0a2540;margin-top:24px">إعداد: دكتور علي فتحي</p>
+</div></section>
+<section id="kidsSectionView" class="subj-view" style="z-index:192"><div class="wrap">
+ <button type="button" class="subj-back" data-kids-back>→ العودة لركن الأطفال</button>
+ <div class="sec-head"><span class="kicker">ركن الأطفال</span><h2 id="kidsSectionTitle"></h2><p id="kidsSectionDesc"></p></div>
+ <div id="kidsItems" class="subj-square-grid"></div>
+</div></section>
+<section id="kidsItemView" class="subj-view" style="z-index:310"><div class="wrap">
+ <button type="button" class="subj-back" data-kids-back>→ العودة للقائمة</button>
+ <div id="kidsItemBody"></div>
+</div></section>
 <!-- lesson overlay -->
 <div class="overlay" id="lessonOverlay" role="dialog" aria-modal="true" aria-labelledby="lessonTitle">
   <div class="sheet">
@@ -2162,10 +2210,13 @@ document.addEventListener("click",e=>{
   var SN={math:'الرياضيات',science:'العلوم',physics:'الفيزياء',chemistry:'الكيمياء',biology:'الأحياء',social:'الدراسات الاجتماعية'};
   var GN2={1:'الأول الابتدائي',2:'الثاني الابتدائي',3:'الثالث الابتدائي',4:'الرابع الابتدائي',5:'الخامس الابتدائي',6:'السادس الابتدائي',7:'الأول الإعدادي',8:'الثاني الإعدادي',9:'الثالث الإعدادي',10:'الأول الثانوي',11:'الثاني الثانوي',12:'الثالث الثانوي'};
   var shits=(window.__subjectLessons||[]).filter(function(l){return norm(l.title+' '+l.desc+' '+SN[l.subject]).indexOf(q)>-1}).slice(0,6);
-  box.innerHTML=(hits.length||shits.length)?hits.map(function(l){
+   var khits=(window.__kidsItems||[]).filter(function(l){return norm(l.title+' '+l.desc+' ركن الأطفال').indexOf(q)>-1}).slice(0,4);
+  box.innerHTML=(hits.length||shits.length||khits.length)?hits.map(function(l){
     return '<button class="ts-item" data-open-lesson="'+l.id+'"><b>'+l.title+'</b><span>اللغة العربية — '+l.desc+'</span></button>'}).join('')
     +shits.map(function(l){
     return '<button class="ts-item" data-open-subject-lesson="'+l.id+'"><b>'+l.title+'</b><span>'+SN[l.subject]+' — الصف '+GN2[l.grade]+' — '+l.desc+'</span></button>'}).join('')
+    +khits.map(function(l){
+    return '<button class="ts-item" data-open-kids-item="'+l.type+':'+l.id+'"><b>'+l.icon+' '+l.title+'</b><span>ركن الأطفال — '+l.desc+'</span></button>'}).join('')
     :'<div class="ts-empty">لا توجد نتائج مطابقة، جرّب كلمة أخرى.</div>';
   box.className='ts-results open';
  });
@@ -2181,7 +2232,7 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='uniqueHost'){var uh=document.getElementById('uniqueHost');if(uh)uh.style.display='none';document.body.style.overflow='';}else if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='arabicHome'){if(window.__closeArabicHome)window.__closeArabicHome();}else if(name==='subjectView'||name==='subjectStageView'||name==='subjectGradeView'||name==='subjectLessonView'){var sv=document.getElementById(name);if(sv)sv.style.display='none';if(name==='subjectLessonView'&&window.speechSynthesis)speechSynthesis.cancel();document.body.style.overflow=stack.length?'hidden':'';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='arabicHome'){if(window.__closeArabicHome)window.__closeArabicHome();}else if(name==='subjectView'||name==='subjectStageView'||name==='subjectGradeView'||name==='subjectLessonView'||name==='kidsView'||name==='kidsSectionView'||name==='kidsItemView'){var sv=document.getElementById(name);if(sv)sv.style.display='none';if((name==='subjectLessonView'||name==='kidsItemView')&&window.speechSynthesis)speechSynthesis.cancel();document.body.style.overflow=stack.length?'hidden':'';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){if(window.history&&history.state&&history.state.museStep==='stageView')history.back();else{document.getElementById('stageView').style.display='none';document.body.style.overflow='';}});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){if(window.history&&history.state&&history.state.museStep==='gradeView')history.back();else document.getElementById('gradeView').style.display='none';});</script><script>
@@ -2501,6 +2552,314 @@ document.addEventListener('click',function(e){
    var t=e.target.closest('[data-open-subject-lesson]');
    if(t)openLesson(t.getAttribute('data-open-subject-lesson'));
  });
+})();
+</script>
+<script id="kids-main">
+(function(){
+'use strict';
+var STORIES=[
+{id:'rabbit-carrot',icon:'🐰',title:'الأرنب الصغير والجزرة الكبيرة',moral:'المشاركة تجعل الفرح أكبر، والطعام مع الأصدقاء ألذّ.',text:['في صَباحٍ جَميل، خَرَجَ الأرنبُ الصَّغيرُ «نُطّوط» يَبْحَثُ عن طَعامِه في الحَقْلِ الأخْضَر.','وَجَدَ نُطّوط جَزَرَةً كَبيرَةً بُرْتُقالِيَّة، فَفَرِحَ وقال: «سآكُلُها وَحْدي كُلَّها!»','في الطَّريق قابَلَ صَديقَتَه السُّلَحْفاةَ «لولو»، وكانت جائِعَةً وتَمْشي بِبُطْء. فَكَّرَ نُطّوط قَليلًا، ثُمَّ قَسَمَ الجَزَرَةَ نِصْفَيْنِ وأعْطاها نِصْفًا.','أكَلَ الصَّديقانِ مَعًا وهُما يَضْحَكان، وقال نُطّوط: «ما ألَذَّ الطَّعامَ حينَ نَتَقاسَمُه مَعَ مَنْ نُحِبّ!»'],q:{q:'ماذا فعل نطّوط بالجزرة الكبيرة؟',opts:['أكلها وحده كلها','قسمها مع صديقته لولو','خبّأها في الحقل'],ans:1}},
+{id:'turtle-duck',icon:'🦆',title:'السُّلحفاة والبطّة الصغيرة',moral:'لا نسخر من أحد، فكلُّ واحدٍ منّا يستطيع أن يساعد غيره.',text:['كانَتِ البَطَّةُ الصَّغيرَةُ «بَطّوطة» تَخافُ مِنَ الماء، وكانتِ الحَيَواناتُ تَضْحَكُ عَلَيْها وتَقول: «بَطَّةٌ لا تَسْبَح!»','حَزِنَتْ بَطّوطة وبَكَتْ عِنْدَ حافَّةِ البُحَيْرَة. جاءَتِ السُّلَحْفاةُ العَجوزُ وقالَتْ بِحَنان: «لا تَحْزَني، سأُعَلِّمُكِ السِّباحَةَ خُطْوَةً خُطْوَة».','كُلَّ يَوْمٍ كانَتْ بَطّوطة تَنْزِلُ إلى الماءِ قَليلًا، والسُّلَحْفاةُ بِجانِبِها تُشَجِّعُها: «أحْسَنْتِ! أنْتِ شُجاعَة».','وبَعْدَ أيّام، سَبَحَتْ بَطّوطة وَحْدَها بِفَرَح، وشَكَرَتِ السُّلَحْفاةَ وقالَتْ: «الكَلِمَةُ الطَّيِّبَةُ تَصْنَعُ الأبْطال».'],q:{q:'من علّم البطّة الصغيرة السباحة؟',opts:['السلحفاة العجوز','الأرنب','السمكة'],ans:0}},
+{id:'bird-fly',icon:'🐦',title:'العصفور الذي تعلّم الطيران',moral:'المحاولة مرة بعد مرة تجعلنا ننجح، فلا تستسلم أبدًا.',text:['وُلِدَ العُصْفورُ الصَّغيرُ «زَقْزوق» في عُشٍّ فَوْقَ شَجَرَةٍ عالِيَة، وكان يَنْظُرُ إلى السَّماءِ ويَحْلُمُ أنْ يَطير.','حاوَلَ أوَّلَ مَرَّةٍ فَسَقَطَ عَلى العُشْبِ الطَّرِيّ، فَخافَ وقال: «لَنْ أسْتَطيعَ أبَدًا». قالَتْ لَهُ أُمُّه: «كُلُّ طائِرٍ تَعَلَّمَ بِالمُحاوَلَة، جَرِّبْ مَرَّةً أُخْرى».','رَفْرَفَ زَقْزوق بِجَناحَيْهِ كُلَّ يَوْمٍ قَليلًا، يَقَعُ ويَقوم، يَقَعُ ويَقوم، ولا يَسْتَسْلِم.','وفي صَباحٍ مُشْمِس، طارَ زَقْزوق فَوْقَ الشَّجَرَةِ وهُوَ يُغَرِّدُ بِفَرَح: «نَجَحْتُ! نَجَحْتُ!»'],q:{q:'كيف تعلّم زقزوق الطيران؟',opts:['نام في العش','حاول مرة بعد مرة ولم يستسلم','ركب على ظهر أمه'],ans:1}},
+{id:'ant',icon:'🐜',title:'النملة المجتهدة',moral:'من يعمل بجدٍّ في وقته، يجد ما يحتاجه في وقت الحاجة.',text:['في فَصْلِ الصَّيْف، كانَتِ النَّمْلَةُ الصَّغيرَةُ «نَمّولة» تَخْرُجُ كُلَّ صَباحٍ تَجْمَعُ حَبّاتِ القَمْحِ وتَحْمِلُها إلى بَيْتِها تَحْتَ الأرْض.','قالَ لَها الجُنْدُبُ وهُوَ يَلْعَبُ ويُغَنّي: «تَعالَيْ العَبي مَعي، فَالشَّمْسُ جَميلَة!» قالَتْ نَمّولة: «سألْعَبُ بَعْدَ أنْ أُكْمِلَ عَمَلي».','جاءَ الشِّتاءُ بِالبَرْدِ والمَطَر، فَلَمْ يَجِدِ الجُنْدُبُ طَعامًا، فَذَهَبَ إلى بَيْتِ النَّمْلَةِ يَطْلُبُ المُساعَدَة.','أعْطَتْهُ نَمّولة حَبّاتٍ مِنْ قَمْحِها وقالَتْ: «تَعَلَّمْ أنْ تَعْمَلَ في الصَّيْفِ لِتَجِدَ في الشِّتاء». شَكَرَها الجُنْدُبُ ووَعَدَ أنْ يَجْتَهِدَ مِثْلَها.'],q:{q:'لماذا جمعت النملة القمح في الصيف؟',opts:['لتلعب به','لتجد طعامًا في الشتاء','لتبنيه بيتًا'],ans:1}},
+{id:'cat-clean',icon:'🐱',title:'القطّ ويداه النظيفتان',moral:'نغسل أيدينا بالماء والصابون قبل الأكل وبعده لنبقى أصحّاء.',text:['كانَ القِطُّ الصَّغيرُ «مِشْمِش» يُحِبُّ اللَّعِبَ في الحَديقَة، يَجْري بَيْنَ الأزْهارِ ويُطارِدُ الفَراشات.','نادَتْهُ أُمُّهُ: «تَعالَ يا مِشْمِش، الطَّعامُ جاهِز!» جَرى مِشْمِش إلى المائِدَةِ بِأيْدٍ مُتَّسِخَةٍ بِالتُّراب.','قالَتْ أُمُّهُ بِحَنان: «قَبْلَ الأكْلِ نَغْسِلُ أيْدِيَنا بِالماءِ والصّابون، حَتّى لا تَدْخُلَ الجَراثيمُ إلى بُطونِنا ونَمْرَض».','غَسَلَ مِشْمِش يَدَيْهِ جَيِّدًا حَتّى صارَتا نَظيفَتَيْنِ تَلْمَعان، ثُمَّ أكَلَ بِشَهِيَّةٍ وقال: «النَّظافَةُ تَجْعَلُ الطَّعامَ ألَذّ!»'],q:{q:'ماذا نفعل قبل الأكل؟',opts:['نلعب في الحديقة','نغسل أيدينا بالماء والصابون','ننام قليلًا'],ans:1}},
+{id:'tree',icon:'🌳',title:'الشجرة الصغيرة',moral:'نعتني بالنبات ونسقيه الماء، فيكبر ويعطينا الظل والثمار.',text:['زَرَعَ الطِّفْلُ «سَليم» بَذْرَةً صَغيرَةً في حَديقَةِ بَيْتِه، وسَقاها بِالماءِ كُلَّ صَباحٍ قَبْلَ أنْ يَذْهَبَ إلى المَدْرَسَة.','بَعْدَ أيّام، خَرَجَ مِنَ التُّرْبَةِ غُصْنٌ أخْضَرُ صَغير، فَفَرِحَ سَليم وقال: «أهْلًا بِكِ يا شَجَرَتي الصَّغيرَة!»','كَبُرَتِ الشَّجَرَةُ يَوْمًا بَعْدَ يَوْم، وصارَتْ لَها أَوْراقٌ كَثيرَةٌ تُلَوِّحُ لِلْعَصافير، وتَبْني فيها أعْشاشَها.','وبَعْدَ سَنَوات، صارَتِ الشَّجَرَةُ كَبيرَةً تُعْطي الظِّلَّ والتُّفّاحَ الأحْمَرَ اللَّذيذ، وكانَ سَليم يَجْلِسُ تَحْتَها ويَقول: «مَنْ يَزْرَعِ الخَيْرَ يَحْصُدِ الخَيْر».'],q:{q:'ماذا كان يفعل سليم كل صباح؟',opts:['يسقي البذرة بالماء','يقطع الأوراق','ينام تحت الشجرة'],ans:0}},
+{id:'hen',icon:'🐔',title:'الدجاجة الأمينة',moral:'الأمانة أن نقول الحقيقة دائمًا، حتى لو كان ذلك صعبًا.',text:['كانَتِ الدَّجاجَةُ «فَرْفورة» تَبيضُ كُلَّ يَوْمٍ بَيْضَةً واحِدَة، وكانَ صاحِبُ المَزْرَعَةِ يَجْمَعُ البَيْضَ ويَشْكُرُها.','في يَوْمٍ مِنَ الأيّام، كَسَرَتْ فَرْفورة البَيْضَةَ بِخَطَأٍ وهِيَ تَتَحَرَّكُ في العُشّ، فَخافَتْ وقالَتْ: «هَلْ أُخْفي ما حَدَث؟»','ثُمَّ تَذَكَّرَتْ أنَّ الأمانَةَ أنْ نَقولَ الحَقيقَة، فَذَهَبَتْ إلى صاحِبِ المَزْرَعَةِ وقالَتْ: «أنا آسِفَة، كَسَرْتُ البَيْضَةَ بِغَيْرِ قَصْد».','ابْتَسَمَ صاحِبُ المَزْرَعَةِ وقال: «شُكْرًا لِصِدْقِكِ يا فَرْفورة، الصّادِقُ مَحْبوبٌ عِنْدَ الجَميع».'],q:{q:'ماذا فعلت فرفورة بعد كسر البيضة؟',opts:['أخفت ما حدث','قالت الحقيقة واعتذرت','هربت من المزرعة'],ans:1}},
+{id:'fish-sea',icon:'🐠',title:'السمكة الملوّنة والبحر النظيف',moral:'نحافظ على نظافة البحر والأنهار، فهي بيت الأسماك والكائنات.',text:['عاشَتِ السَّمَكَةُ المُلَوَّنَةُ «لَولو» في بَحْرٍ أزْرَقَ صافي، تَلْعَبُ بَيْنَ الشِّعابِ المَرْجانِيَّةِ مَعَ أصْدِقائِها.','في يَوْمٍ مِنَ الأيّام، رَأتْ أكْياسًا بِلاسْتيكِيَّةً تَطْفو في الماء، فَحَزِنَتْ وقالَتْ: «هَذا بَيْتُنا، لِماذا يُلَوِّثُهُ النّاس؟»','جاءَ أطْفالُ المَدْرَسَةِ القَريبَةِ في رِحْلَةٍ إلى الشّاطِئ، فَجَمَعوا الأكْياسَ والقُمامَةَ ووَضَعوها في سَلّاتِ النِّفايات.','عادَ البَحْرُ نَظيفًا صافيًا، وقَفَزَتْ لَولو فَوْقَ الماءِ بِفَرَحٍ وقالَتْ: «شُكْرًا يا أطْفال، البَحْرُ النَّظيفُ بَيْتٌ سَعيد!»'],q:{q:'ماذا فعل أطفال المدرسة عند الشاطئ؟',opts:['رموا الأكياس في البحر','جمعوا القمامة في السلّات','سبحوا مع السمكة'],ans:1}},
+{id:'elephant-mouse',icon:'🐘',title:'الفيل والفأر الصغير',moral:'لا تحتقر أحدًا لصغر حجمه، فالصغير قد يساعد الكبير.',text:['كانَ الفيلُ الكَبيرُ «فِلفِل» يَضْحَكُ مِنَ الفَأْرِ الصَّغيرِ ويَقول: «أنْتَ صَغيرٌ جِدًّا، لا تَسْتَطيعُ أنْ تُساعِدَ أحَدًا!»','في يَوْمٍ مِنَ الأيّام، وَقَعَ الفيلُ في حُفْرَةٍ كَبيرَةٍ وارْتَبَطَتْ رِجْلُهُ بِحَبْلٍ قَوِيّ، فَصاحَ: «النَّجْدَة! النَّجْدَة!»','جاءَ الفَأْرُ الصَّغيرُ مُسْرِعًا، وقَرَضَ الحَبْلَ بِأسْنانِهِ الحادَّةِ حَتّى انْقَطَع، وخَرَجَ الفيلُ سالِمًا.','قالَ الفيلُ بِخَجَل: «سامِحْني يا صَديقي، تَعَلَّمْتُ أنَّ الصَّغيرَ قَدْ يُساعِدُ الكَبير، وأنَّ الصَّداقَةَ لا تُقاسُ بِالحَجْم».'],q:{q:'كيف ساعد الفأر الصغير الفيل؟',opts:['حمله على ظهره','قرض الحبل بأسنانه','حفر حفرة أخرى'],ans:1}},
+{id:'bee-flower',icon:'🐝',title:'النحلة والزهرة',moral:'التعاون يجعل العمل أسهل وأجمل، وكلٌّ منّا له دور مهم.',text:['طارَتِ النَّحْلَةُ «زَنّونة» بَيْنَ الأزْهارِ تَبْحَثُ عَنِ الرَّحيقِ الحُلْوِ لِتَصْنَعَ مِنْهُ العَسَل.','قالَتْ لَها الزَّهْرَةُ الحَمْراء: «خُذي رَحيقي يا زَنّونة، وساعِديني أنْ تَحْمِلي لَقاحي إلى زَهْرَةٍ أُخْرى لِتَنْبُتَ أزْهارٌ جَديدَة».','طارَتْ زَنّونة مِنْ زَهْرَةٍ إلى زَهْرَة، تَأْخُذُ الرَّحيقَ وتَحْمِلُ اللَّقاح، فَامْتَلَأَتِ الحَديقَةُ بِالأزْهارِ المُلَوَّنَة.','وفي المَساءِ عادَتْ إلى خَلِيَّتِها بِالعَسَلِ اللَّذيذ، وقالَتْ: «حينَ نَتَعاوَن، نَصْنَعُ العَسَلَ والأزْهارَ مَعًا».'],q:{q:'ماذا تصنع النحلة من الرحيق؟',opts:['الحليب','العسل','الخبز'],ans:1}},
+{id:'book',icon:'📕',title:'الطفل والكتاب الممزّق',moral:'نحافظ على كتبنا وأدواتنا، وإذا أخطأنا نعترف ونصلح خطأنا.',text:['كانَ الطِّفْلُ «يوسُف» يُحِبُّ كِتابَ القِصَصِ المُلَوَّن، يَقْرَأُ فيهِ كُلَّ لَيْلَةٍ قَبْلَ النَّوْم.','في يَوْمٍ مِنَ الأيّام، شَدَّ يوسُف صَفْحَةً بِقُوَّةٍ فَتَمَزَّقَتْ، فَخافَ وخَبَّأَ الكِتابَ تَحْتَ الوِسادَة.','في المَساءِ سَأَلَتْهُ أُمُّهُ عَنِ الكِتاب، فَقالَ الحَقيقَةَ وهُوَ حَزين: «أنا مَزَّقْتُ الصَّفْحَةَ بِخَطَأٍ يا أُمّي، وأنا آسِف».','ابْتَسَمَتْ أُمُّهُ وقالَتْ: «أنا فَخورَةٌ بِصِدْقِكَ». ثُمَّ ألْصَقا الصَّفْحَةَ مَعًا بِالشَّريطِ اللّاصِق، وعادَ الكِتابُ جَميلًا كَما كان.'],q:{q:'ماذا فعل يوسف بعد تمزّق الصفحة؟',opts:['خبّأ الكتاب دائمًا','قال الحقيقة وأصلحها مع أمه','رمى الكتاب'],ans:1}},
+{id:'moon-stars',icon:'🌙',title:'القمر والنجوم وسليم',moral:'النوم المبكر يجعلنا نستيقظ نشيطين ونلعب ونتعلم بسعادة.',text:['في اللَّيْلِ، نَظَرَ الطِّفْلُ «سَليم» مِنَ النّافِذَةِ فَرَأى القَمَرَ مُبْتَسِمًا والنُّجومَ تَلْمَعُ كَالمَصابيحِ الصَّغيرَة.','قالَ سَليم: «أُريدُ أنْ أبْقى مُسْتَيْقِظًا لِألْعَبَ مَعَ النُّجوم!» قالَتْ أُمُّهُ: «النُّجومُ تَسْهَرُ لِتُضيءَ اللَّيْل، أمّا أنْتَ فَتَنامُ لِيَكْبُرَ جِسْمُكَ ويَقْوى عَقْلُكَ».','غَسَلَ سَليم أسْنانَهُ، وقَرَأَ قِصَّةً قَصيرَة، ثُمَّ نامَ في سَريرِهِ وهُوَ يَبْتَسِم.','وفي الصَّباحِ اسْتَيْقَظَ نَشيطًا سَعيدًا، وقال: «صَباحُ الخَيْرِ يا شَمْس، أنا جاهِزٌ لِلَّعِبِ والتَّعَلُّم!»'],q:{q:'لماذا ينام الأطفال مبكرًا؟',opts:['ليكبر الجسم ويقوى العقل','لتلعب النجوم وحدها','لأن القمر يطلب ذلك'],ans:0}}
+];
+var SONGS=[
+{id:'song-letters',icon:'🔤',title:'نشيد الحروف',lines:['أ ب ت ث ج ح خْ','د ذ ر ز س ش ص ضْ','ط ظ ع غ ف ق ك لْ','م ن هـ و ي، حروفٌ تلمعْ','حروفُ لغتي أجملُ لغةْ','أقرأُ أكتبُ، أنا أتعلّمْ']},
+{id:'song-numbers',icon:'🔢',title:'نشيد الأرقام',lines:['واحدٌ اثنانِ ثلاثةْ','أربعةٌ خمسةٌ ستّةْ','سبعةٌ ثمانيةٌ تسعةْ','وعشرةٌ، أكملتُ العدَّ!','أعدُّ النجومَ والأزهارْ','أعدُّ الألعابَ والأطيارْ']},
+{id:'song-colors',icon:'🌈',title:'نشيد الألوان',lines:['أحمرُ مثلُ التُّفاحْ','أصفرُ مثلُ الشمسِ صباحْ','أخضرُ مثلُ العُشبِ الجميلْ','أزرقُ مثلُ البحرِ الطويلْ','ألواني كثيرةٌ تلمعْ','قوسُ قُزَحٍ في السماءِ يطلعْ']},
+{id:'song-clean',icon:'🧼',title:'نشيد النظافة',lines:['أغسلُ يديَّ بالماءِ والصابونْ','قبلَ الأكلِ وبعدَ اللعبِ أكونْ','أفرشُ أسناني صباحًا ومساءْ','وأرتّبُ غرفتي، ما أجملَ النقاءْ!','نظيفي جسمي وثوبي جميلْ','صحّتي قويةٌ وعُمري طويلْ']},
+{id:'song-prayer',icon:'🕌',title:'نشيد الصلاة',lines:['صلاتي نورٌ في قلبي','أصلّي وأدعو ربّي','الفجرُ والظهرُ والعصرْ','والمغربُ والعشاءُ في الليلْ','أتوضّأُ بالماءِ الطاهرْ','وأقفُ بخشوعٍ شاكرْ']},
+{id:'song-mother',icon:'💐',title:'نشيد الأم',lines:['أمّي أمّي يا حبيبتي','أنتِ نورٌ في حياتي','تُطعميني وتُعلّميني','وبحنانِكِ تحضنيني','أُحبُّكِ يا أمّي كثيرًا','وأدعو لكِ خيرًا وفيرًا']},
+{id:'song-school',icon:'🎒',title:'نشيد المدرسة',lines:['مدرستي بيتي الثاني','فيها أتعلّمُ وأبني','أقرأُ أكتبُ وأحسبْ','وألعبُ مع أصحابي وأفرحْ','معلّمي يُعلّمني بحبّْ','أحترمُهُ من كلِّ القلبْ']},
+{id:'song-seasons',icon:'🍂',title:'نشيد الفصول',lines:['الربيعُ أزهارٌ وورودْ','والصيفُ شمسٌ وبحرٌ ودودْ','الخريفُ أوراقٌ تتساقطْ','والشتاءُ مطرٌ وبردٌ قارسْ','أربعةُ فصولٍ في العامْ','لكلِّ فصلٍ طعمٌ وغرامْ']}
+];
+var MANNERS=[
+{id:'manners-food',icon:'🍽️',title:'آداب الأكل',points:['أقول «بسم الله» قبل أن آكل.','آكل بيدي اليمنى ومما يليني.','لا أتكلم وفمي مليء بالطعام.','أقول «الحمد لله» بعد أن أنتهي.','لا أرمي الطعام، وأحافظ على النعمة.']},
+{id:'manners-sleep',icon:'🌙',title:'آداب النوم',points:['أنام مبكرًا لأستيقظ نشيطًا.','أفرش أسناني قبل النوم.','أقول دعاء النوم: «باسمك اللهم أموت وأحيا».','أنام على جنبي الأيمن.','أقول عند الاستيقاظ: «الحمد لله الذي أحيانا».']},
+{id:'manners-school',icon:'🎒',title:'آداب المدرسة',points:['أصل إلى مدرستي في الوقت.','أستمع إلى معلّمي ولا أقاطعه.','أرفع يدي قبل أن أتكلم.','أحافظ على كتبي وأدواتي.','ألعب مع أصحابي بلطف ولا أؤذي أحدًا.']},
+{id:'manners-mosque',icon:'🕌',title:'آداب المسجد',points:['أدخل المسجد بقدمي اليمنى.','أكون هادئًا ولا أجري ولا أصرخ.','أصلي ركعتين تحية المسجد.','أحافظ على نظافة المسجد.','أخرج بقدمي اليسرى وأدعو الله.']},
+{id:'manners-elders',icon:'👴',title:'احترام الكبير',points:['أسلّم على الكبار وأبتسم لهم.','أستمع إليهم ولا أقاطع كلامهم.','أساعد جدّي وجدّتي وأمي وأبي.','أقف احترامًا عندما يدخل الكبير.','أقول «حاضر» بأدب عندما يطلبون مني شيئًا.']},
+{id:'manners-honesty',icon:'💎',title:'الصدق',points:['أقول الحقيقة دائمًا ولا أكذب.','إذا أخطأت أعترف وأعتذر.','لا آخذ شيئًا ليس لي.','أفي بوعدي إذا وعدت.','الصادق يحبّه الله والناس.']},
+{id:'manners-clean',icon:'🧼',title:'النظافة',points:['أغسل يديّ قبل الأكل وبعده.','أفرش أسناني مرتين كل يوم.','أستحمّ وألبس ثيابًا نظيفة.','أرمي القمامة في السلّة.','أحافظ على نظافة بيتي ومدرستي وشارعي.']},
+{id:'manners-room',icon:'🧸',title:'ترتيب الغرفة',points:['أرتّب سريري كل صباح.','أضع ألعابي في مكانها بعد اللعب.','أعلّق ملابسي في الخزانة.','أضع كتبي على الرفّ بترتيب.','الغرفة المرتبة جميلة ومريحة.']},
+{id:'manners-share',icon:'🤝',title:'مشاركة الألعاب',points:['أشارك ألعابي مع إخوتي وأصحابي.','أنتظر دوري بصبر ولا أزاحم.','لا أخطف لعبة من يد أحد.','أقول «هل تلعب معي؟» بلطف.','اللعب مع الأصدقاء أجمل من اللعب وحيدًا.']},
+{id:'manners-thanks',icon:'🙏',title:'قول شكرًا وآسف',points:['أقول «شكرًا» لمن يساعدني.','أقول «من فضلك» عندما أطلب شيئًا.','أقول «آسف» إذا أخطأت في حقّ أحد.','أقول «السلام عليكم» عند اللقاء.','الكلمة الطيبة صدقة وتجعل الناس يحبّونني.']}
+];
+var GAMES=[
+{id:'game-count',icon:'🍎',title:'عدّ الصور',desc:'عدّ الأشياء واختر الرقم الصحيح'},
+{id:'game-colors',icon:'🎨',title:'الألوان',desc:'ابحث عن اللون المطلوب'},
+{id:'game-shapes',icon:'🔺',title:'الأشكال',desc:'تعرّف على الأشكال الهندسية'},
+{id:'game-animals',icon:'🦁',title:'الحيوانات وأصواتها',desc:'من يصدر هذا الصوت؟'},
+{id:'game-memory',icon:'🧠',title:'الذاكرة بالصور',desc:'اقلب البطاقات وطابق الصور'}
+];
+var PICTURES=[
+{id:'color-fish',icon:'🐠',title:'السمكة',svg:'<polygon class="paint" points="330,190 440,110 440,270" fill="#ffffff" stroke="#0a2540" stroke-width="7" stroke-linejoin="round"/><ellipse class="paint" cx="205" cy="190" rx="165" ry="105" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><path class="paint" d="M205 120 Q260 190 205 260 Q150 190 205 120" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><circle class="paint" cx="115" cy="165" r="17" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><circle cx="115" cy="165" r="6" fill="#0a2540"/><circle class="paint" cx="80" cy="80" r="20" fill="#ffffff" stroke="#0a2540" stroke-width="5"/><circle class="paint" cx="130" cy="55" r="13" fill="#ffffff" stroke="#0a2540" stroke-width="5"/>'},
+{id:'color-butterfly',icon:'🦋',title:'الفراشة',svg:'<ellipse class="paint" cx="140" cy="130" rx="105" ry="75" fill="#ffffff" stroke="#0a2540" stroke-width="7" transform="rotate(-25 140 130)"/><ellipse class="paint" cx="340" cy="130" rx="105" ry="75" fill="#ffffff" stroke="#0a2540" stroke-width="7" transform="rotate(25 340 130)"/><ellipse class="paint" cx="150" cy="265" rx="90" ry="62" fill="#ffffff" stroke="#0a2540" stroke-width="7" transform="rotate(25 150 265)"/><ellipse class="paint" cx="330" cy="265" rx="90" ry="62" fill="#ffffff" stroke="#0a2540" stroke-width="7" transform="rotate(-25 330 265)"/><ellipse class="paint" cx="240" cy="200" rx="26" ry="105" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="240" cy="80" r="30" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="140" cy="130" r="24" fill="#ffffff" stroke="#0a2540" stroke-width="5"/><circle class="paint" cx="340" cy="130" r="24" fill="#ffffff" stroke="#0a2540" stroke-width="5"/>'},
+{id:'color-house',icon:'🏠',title:'البيت',svg:'<rect class="paint" x="370" y="70" width="45" height="95" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><polygon class="paint" points="240,45 455,190 25,190" fill="#ffffff" stroke="#0a2540" stroke-width="7" stroke-linejoin="round"/><rect class="paint" x="85" y="190" width="310" height="185" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><rect class="paint" x="205" y="265" width="70" height="110" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><circle cx="262" cy="325" r="6" fill="#0a2540"/><rect class="paint" x="115" y="225" width="55" height="55" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><rect class="paint" x="310" y="225" width="55" height="55" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><circle class="paint" cx="240" cy="140" r="26" fill="#ffffff" stroke="#0a2540" stroke-width="6"/>'},
+{id:'color-flower',icon:'🌸',title:'الزهرة',svg:'<rect class="paint" x="228" y="235" width="24" height="150" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><path class="paint" d="M240 330 Q160 300 150 240 Q225 250 240 330" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><circle class="paint" cx="240" cy="80" r="52" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="150" cy="140" r="52" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="330" cy="140" r="52" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="180" cy="225" r="52" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="300" cy="225" r="52" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="240" cy="160" r="46" fill="#ffffff" stroke="#0a2540" stroke-width="7"/>'},
+{id:'color-car',icon:'🚗',title:'السيارة',svg:'<path class="paint" d="M120 215 L165 125 Q175 105 205 105 L300 105 Q330 105 345 130 L380 215 Z" fill="#ffffff" stroke="#0a2540" stroke-width="7" stroke-linejoin="round"/><rect class="paint" x="185" y="125" width="55" height="70" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><rect class="paint" x="255" y="125" width="55" height="70" fill="#ffffff" stroke="#0a2540" stroke-width="6"/><rect class="paint" x="45" y="215" width="390" height="85" rx="28" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="130" cy="305" r="42" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="350" cy="305" r="42" fill="#ffffff" stroke="#0a2540" stroke-width="7"/><circle class="paint" cx="130" cy="305" r="16" fill="#ffffff" stroke="#0a2540" stroke-width="5"/><circle class="paint" cx="350" cy="305" r="16" fill="#ffffff" stroke="#0a2540" stroke-width="5"/><circle class="paint" cx="70" cy="250" r="14" fill="#ffffff" stroke="#0a2540" stroke-width="5"/>'},
+{id:'color-star',icon:'⭐',title:'النجمة والقمر',svg:'<path class="paint" d="M330 55 A150 150 0 1 0 330 345 A118 118 0 1 1 330 55 Z" fill="#ffffff" stroke="#0a2540" stroke-width="7" stroke-linejoin="round"/><polygon class="paint" points="355,95 380,160 448,162 395,205 413,272 355,232 297,272 315,205 262,162 330,160" fill="#ffffff" stroke="#0a2540" stroke-width="7" stroke-linejoin="round"/><circle class="paint" cx="355" cy="195" r="17" fill="#ffffff" stroke="#0a2540" stroke-width="5"/><circle class="paint" cx="95" cy="85" r="13" fill="#ffffff" stroke="#0a2540" stroke-width="5"/><circle class="paint" cx="130" cy="320" r="13" fill="#ffffff" stroke="#0a2540" stroke-width="5"/>'}
+];
+var SECTIONS=[
+{id:'stories',icon:'📖',title:'قصص أطفال',desc:'قصص قصيرة هادفة مع الاستماع وسؤال فهم',grad:'linear-gradient(135deg,#ff8a5c,#ff5c8a)',items:STORIES},
+{id:'games',icon:'🎮',title:'ألعاب تعليمية',desc:'العب وتعلّم: عدّ وألوان وأشكال وحيوانات وذاكرة',grad:'linear-gradient(135deg,#7a5cff,#4a9eff)',items:GAMES},
+{id:'songs',icon:'🎵',title:'أناشيد تعليمية',desc:'أناشيد قصيرة جميلة مع الاستماع',grad:'linear-gradient(135deg,#ff5c8a,#b5527a)',items:SONGS},
+{id:'coloring',icon:'🎨',title:'تلوين ورسم',desc:'اختر لونًا واضغط على الصورة لتلوينها',grad:'linear-gradient(135deg,#12a594,#2fa35e)',items:PICTURES},
+{id:'manners',icon:'🌟',title:'آداب وسلوكيات',desc:'آداب جميلة في الأكل والنوم والمدرسة والبيت',grad:'linear-gradient(135deg,#f2a541,#e07b2a)',items:MANNERS}
+];
+var GRADS=['linear-gradient(135deg,#ff8a5c,#ff5c8a)','linear-gradient(135deg,#7a5cff,#4a9eff)','linear-gradient(135deg,#12a594,#2fa35e)','linear-gradient(135deg,#f2a541,#e07b2a)','linear-gradient(135deg,#e05299,#843a5a)','linear-gradient(135deg,#0e5a6e,#12808a)'];
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function show(id){var v=document.getElementById(id);if(v.style.display!=='block'&&window.__musePush)window.__musePush(id);v.style.display='block';v.scrollTop=0;document.body.style.overflow='hidden';}
+function speak(text,btn,label){
+ if(!('speechSynthesis' in window)){alert('المتصفح لا يدعم الاستماع الصوتي.');return;}
+ if(btn&&btn.dataset.on==='1'){speechSynthesis.cancel();btn.dataset.on='';btn.textContent=label;return;}
+ speechSynthesis.cancel();
+ var voices=speechSynthesis.getVoices();var ar=null;
+ for(var i=0;i<voices.length;i++){if(voices[i].lang&&voices[i].lang.indexOf('ar')===0){ar=voices[i];break;}}
+ var chunks=String(text).match(/[^.。!؟?\n]+[.。!؟?]?/g)||[text];
+ if(btn){btn.dataset.on='1';btn.textContent='⏹️ إيقاف الاستماع';}
+ chunks.forEach(function(c,i){var u=new SpeechSynthesisUtterance(c.trim());u.lang='ar-SA';u.rate=0.9;if(ar)u.voice=ar;
+  if(i===chunks.length-1)u.onend=function(){if(btn){btn.dataset.on='';btn.textContent=label;}};
+  speechSynthesis.speak(u);});
+}
+function findItem(type,id){
+ var sec=null;SECTIONS.forEach(function(s){if(s.id===type)sec=s;});
+ if(!sec)return null;
+ var it=null;sec.items.forEach(function(x){if(x.id===id)it=x;});
+ return it?{sec:sec,item:it}:null;
+}
+function openKids(){
+ var box=document.getElementById('kidsSections');box.innerHTML='';
+ SECTIONS.forEach(function(s){
+  var b=document.createElement('button');b.type='button';b.className='subj-square';b.style.background=s.grad;
+  b.innerHTML='<span class="q-ico">'+s.icon+'</span><b>'+esc(s.title)+'</b><span>'+s.items.length+' — افتح الآن ←</span>';
+  b.onclick=function(){openSection(s.id);};
+  box.appendChild(b);
+ });
+ show('kidsView');
+}
+function openSection(id){
+ var sec=null;SECTIONS.forEach(function(s){if(s.id===id)sec=s;});
+ if(!sec)return;
+ document.getElementById('kidsSectionTitle').textContent=sec.icon+' '+sec.title;
+ document.getElementById('kidsSectionDesc').textContent=sec.desc;
+ var box=document.getElementById('kidsItems');box.innerHTML='';
+ sec.items.forEach(function(it,i){
+  var b=document.createElement('button');b.type='button';b.className='subj-square';b.style.background=GRADS[i%GRADS.length];
+  b.innerHTML='<span class="q-ico">'+it.icon+'</span><b>'+esc(it.title)+'</b><span>افتح الآن ←</span>';
+  b.onclick=function(){openItem(sec.id,it.id);};
+  box.appendChild(b);
+ });
+ show('kidsSectionView');
+}
+function quizHTML(q,boxId){
+ return '<h3 style="text-align:center">🎯 سؤال الفهم</h3><p class="kids-q">'+esc(q.q)+'</p>'
+  +q.opts.map(function(o,i){return '<button type="button" class="subj-opt" data-i="'+i+'">'+esc(o)+'</button>';}).join('')
+  +'<div class="kids-feed" id="'+boxId+'"></div>';
+}
+function wireQuiz(q,feedId){
+ var done=false;
+ document.querySelectorAll('#kidsItemBody .subj-opt').forEach(function(b){
+  b.onclick=function(){
+   if(done||b.disabled)return;
+   var feed=document.getElementById(feedId);
+   if(+b.dataset.i===q.ans){done=true;b.classList.add('ok');
+    document.querySelectorAll('#kidsItemBody .subj-opt').forEach(function(x){x.disabled=true;});
+    feed.style.color='#14804a';feed.textContent='أحسنت يا بطل! 🎉 إجابة صحيحة ⭐';
+   }else{b.classList.add('bad');b.disabled=true;feed.style.color='#c2502a';feed.textContent='قريب! فكّر وحاول مرة أخرى 💪';}
+  };
+ });
+}
+function headHTML(icon,title,sub){
+ return '<div class="subj-lesson-card"><div style="text-align:center"><div style="font-size:64px">'+icon+'</div>'
+  +'<h2 style="color:#0a2540;margin:6px 0;font-size:clamp(26px,6vw,38px)">'+esc(title)+'</h2>'
+  +'<p style="font-weight:900;color:#e05299;margin:0">ركن الأطفال — '+esc(sub)+' — إعداد: دكتور علي فتحي</p></div>';
+}
+function footHTML(){return '<p style="text-align:center;font-weight:900;color:#0a2540">إعداد: دكتور علي فتحي</p></div>';}
+function openItem(type,id){
+ var f=findItem(type,id);if(!f)return;
+ var it=f.item,body=document.getElementById('kidsItemBody'),html='';
+ if(type==='stories'){
+  html=headHTML(it.icon,it.title,'قصة أطفال')
+   +'<div style="text-align:center"><button type="button" class="subj-listen" id="kidsListen">🎧 استمع للقصة</button></div>'
+   +'<div class="kids-story">'+it.text.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'</div>'
+   +'<div class="kids-moral">🌟 ماذا تعلّمنا؟<br>'+esc(it.moral)+'</div>'
+   +quizHTML(it.q,'kidsFeed')+footHTML();
+  body.innerHTML=html;show('kidsItemView');
+  var lb=document.getElementById('kidsListen');
+  lb.onclick=function(){speak(it.title+'. '+it.text.join(' ')+' ماذا تعلمنا؟ '+it.moral,lb,'🎧 استمع للقصة');};
+  wireQuiz(it.q,'kidsFeed');
+ }else if(type==='songs'){
+  html=headHTML(it.icon,it.title,'نشيد تعليمي')
+   +'<div style="text-align:center"><button type="button" class="subj-listen" id="kidsListen">🎧 استمع للنشيد</button></div>'
+   +'<div class="kids-song">'+it.lines.map(function(l){return '<div>'+esc(l)+'</div>';}).join('')+'</div>'+footHTML();
+  body.innerHTML=html;show('kidsItemView');
+  var sb=document.getElementById('kidsListen');
+  sb.onclick=function(){speak(it.title+'. '+it.lines.join('. '),sb,'🎧 استمع للنشيد');};
+ }else if(type==='manners'){
+  html=headHTML(it.icon,it.title,'آداب وسلوكيات')
+   +'<div style="text-align:center"><button type="button" class="subj-listen" id="kidsListen">🎧 استمع للآداب</button></div>'
+   +'<ul class="kids-points">'+it.points.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul>'+footHTML();
+  body.innerHTML=html;show('kidsItemView');
+  var mb=document.getElementById('kidsListen');
+  mb.onclick=function(){speak(it.title+'. '+it.points.join('. '),mb,'🎧 استمع للآداب');};
+ }else if(type==='coloring'){
+  openColoring(it);
+ }else if(type==='games'){
+  openGame(it);
+ }
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+var COUNT_ITEMS=[['🍎','تفاحات'],['⭐','نجوم'],['🐥','كتاكيت'],['🎈','بالونات'],['🍓','فراولة'],['🐠','أسماك'],['🌸','زهور'],['🚗','سيارات']];
+var COLORS=[['أحمر','#e53935'],['أزرق','#1e88e5'],['أخضر','#43a047'],['أصفر','#fdd835'],['برتقالي','#fb8c00'],['وردي','#ec407a'],['بنفسجي','#8e24aa'],['بني','#6d4c41']];
+var SHAPES=[['دائرة','⭕'],['مربع','⬛'],['مثلث','🔺'],['نجمة','⭐'],['قلب','❤️'],['مستطيل','▭'],['معيّن','🔷']];
+var ANIMALS=[['🐱','القط','مواء'],['🐶','الكلب','نباح'],['🦁','الأسد','زئير'],['🐄','البقرة','خوار'],['🐑','الخروف','ثغاء'],['🦆','البطة','بطبطة'],['🐓','الديك','صياح'],['🐴','الحصان','صهيل'],['🐸','الضفدع','نقيق'],['🐝','النحلة','طنين']];
+function makeRounds(gameId){
+ var rounds=[],i;
+ if(gameId==='game-count'){
+  for(i=0;i<6;i++){var it=pick(COUNT_ITEMS),n=2+Math.floor(Math.random()*8);
+   var opts=[n];while(opts.length<3){var d=1+Math.floor(Math.random()*10);if(opts.indexOf(d)<0)opts.push(d);}
+   rounds.push({big:Array(n+1).join(it[0]+' '),q:'كم عدد '+it[1]+'؟ عدّها جيدًا',opts:shuffle(opts).map(String),ans:String(n)});}
+ }else if(gameId==='game-colors'){
+  shuffle(COLORS).slice(0,6).forEach(function(c){
+   var others=shuffle(COLORS.filter(function(x){return x[0]!==c[0];})).slice(0,2);
+   rounds.push({big:'🎨',q:'أين اللون '+c[0]+'؟',colorOpts:shuffle([c].concat(others)),ans:c[0]});});
+ }else if(gameId==='game-shapes'){
+  shuffle(SHAPES).slice(0,6).forEach(function(s){
+   var others=shuffle(SHAPES.filter(function(x){return x[0]!==s[0];})).slice(0,2);
+   rounds.push({big:s[1],q:'ما اسم هذا الشكل؟',opts:shuffle([s[0],others[0][0],others[1][0]]),ans:s[0]});});
+ }else if(gameId==='game-animals'){
+  shuffle(ANIMALS).slice(0,6).forEach(function(a){
+   var others=shuffle(ANIMALS.filter(function(x){return x[1]!==a[1];})).slice(0,2);
+   rounds.push({big:a[0],q:'ما صوت '+a[1]+'؟',opts:shuffle([a[2],others[0][2],others[1][2]]),ans:a[2]});});
+ }
+ return rounds;
+}
+function openGame(it){
+ var body=document.getElementById('kidsItemBody');
+ if(it.id==='game-memory'){openMemory(it);return;}
+ var rounds=makeRounds(it.id),idx=0,score=0;
+ function render(){
+  var r=rounds[idx];
+  var optsHtml;
+  if(r.colorOpts){
+   optsHtml=r.colorOpts.map(function(c){return '<button type="button" class="kids-color-opt" data-v="'+esc(c[0])+'" style="background:'+c[1]+'">'+esc(c[0])+'</button>';}).join('');
+  }else{
+   optsHtml=r.opts.map(function(o){return '<button type="button" class="subj-opt" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join('');
+  }
+  body.innerHTML=headHTML(it.icon,it.title,'لعبة تعليمية')
+   +'<p style="text-align:center;font-weight:900;color:#0e5a6e">السؤال '+(idx+1)+' من '+rounds.length+' · النجوم ⭐ '+score+'</p>'
+   +'<div class="kids-big-emoji">'+r.big+'</div><p class="kids-q">'+esc(r.q)+'</p>'
+   +optsHtml+'<div class="kids-feed" id="kidsFeed"></div>'+footHTML();
+  var done=false;
+  body.querySelectorAll('[data-v]').forEach(function(b){
+   b.onclick=function(){
+    if(done||b.disabled)return;
+    var feed=document.getElementById('kidsFeed');
+    if(b.dataset.v===r.ans){done=true;score++;b.classList.add('ok');
+     body.querySelectorAll('[data-v]').forEach(function(x){x.disabled=true;});
+     feed.style.color='#14804a';feed.textContent='أحسنت يا بطل! 🎉';
+     setTimeout(function(){if(idx<rounds.length-1){idx++;render();}else finish();},1300);
+    }else{b.classList.add('bad');b.disabled=true;feed.style.color='#c2502a';feed.textContent='قريب! حاول مرة أخرى 💪';}
+   };
+  });
+ }
+ function finish(){
+  body.innerHTML=headHTML(it.icon,it.title,'لعبة تعليمية')
+   +'<div style="text-align:center"><div style="font-size:70px">🏆</div>'
+   +'<p style="font-size:25px;font-weight:900;color:#0a2540">انتهت اللعبة! جمعت '+score+' من '+rounds.length+' نجوم ⭐</p>'
+   +'<button type="button" class="subj-listen" id="kidsAgain">العب مرة أخرى 🎮</button></div>'+footHTML();
+  document.getElementById('kidsAgain').onclick=function(){rounds=makeRounds(it.id);idx=0;score=0;render();};
+ }
+ render();show('kidsItemView');
+}
+function openMemory(it){
+ var body=document.getElementById('kidsItemBody');
+ var pool=['🍎','🐶','⭐','🚗','🌸','🐠','🎈','🍓'];
+ function start(){
+  var cards=shuffle(shuffle(pool).slice(0,4).reduce(function(a,e){return a.concat([e,e]);},[]));
+  var open=[],matched=0,lock=false,tries=0;
+  body.innerHTML=headHTML(it.icon,it.title,'لعبة تعليمية')
+   +'<p class="kids-q">اقلب بطاقتين وابحث عن الصورتين المتشابهتين 🧠</p>'
+   +'<p style="text-align:center;font-weight:900;color:#0e5a6e" id="kidsMemInfo">وجدت 0 من 4 أزواج</p>'
+   +'<div class="kids-memory">'+cards.map(function(c,i){return '<button type="button" class="kids-mem-card" data-i="'+i+'" data-v="'+c+'" aria-label="بطاقة">❓</button>';}).join('')+'</div>'
+   +'<div class="kids-feed" id="kidsFeed"></div>'+footHTML();
+  body.querySelectorAll('.kids-mem-card').forEach(function(b){
+   b.onclick=function(){
+    if(lock||b.classList.contains('open')||b.classList.contains('done'))return;
+    b.classList.add('open');b.textContent=b.dataset.v;open.push(b);
+    if(open.length===2){
+     tries++;
+     if(open[0].dataset.v===open[1].dataset.v){
+      open.forEach(function(x){x.classList.remove('open');x.classList.add('done');});
+      open=[];matched++;
+      document.getElementById('kidsMemInfo').textContent='وجدت '+matched+' من 4 أزواج';
+      var feed=document.getElementById('kidsFeed');feed.style.color='#14804a';feed.textContent='أحسنت! وجدت زوجًا متشابهًا 🎉';
+      if(matched===4){
+       feed.textContent='🏆 رائع يا بطل! وجدت كل الأزواج في '+tries+' محاولات ⭐';
+       var again=document.createElement('button');again.type='button';again.className='subj-listen';again.textContent='العب مرة أخرى 🎮';
+       again.onclick=start;feed.parentNode.insertBefore(again,feed.nextSibling);
+       again.style.display='block';again.style.margin='10px auto';
+      }
+     }else{
+      lock=true;
+      var pair=open.slice();open=[];
+      setTimeout(function(){pair.forEach(function(x){x.classList.remove('open');x.textContent='❓';});lock=false;},900);
+     }
+    }
+   };
+  });
+ }
+ start();show('kidsItemView');
+}
+var PALETTE=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#ec407a','#6d4c41','#00acc1','#ffffff'];
+function openColoring(it){
+ var body=document.getElementById('kidsItemBody');
+ var sel=PALETTE[0];
+ body.innerHTML=headHTML(it.icon,it.title,'تلوين ورسم')
+  +'<p class="kids-q">اختر لونًا ثم اضغط على جزء من الصورة لتلوينه 🎨</p>'
+  +'<div class="kids-palette">'+PALETTE.map(function(c,i){return '<button type="button" class="kids-swatch'+(i===0?' sel':'')+'" data-c="'+c+'" style="background:'+c+'" aria-label="لون"></button>';}).join('')+'</div>'
+  +'<div class="kids-canvas"><svg viewBox="0 0 480 400" role="img" aria-label="'+esc(it.title)+'">'+it.svg+'</svg></div>'
+  +'<div style="text-align:center"><button type="button" class="subj-listen" id="kidsReset">امسح التلوين وابدأ من جديد 🧽</button></div>'+footHTML();
+ body.querySelectorAll('.kids-swatch').forEach(function(b){
+  b.onclick=function(){sel=b.dataset.c;
+   body.querySelectorAll('.kids-swatch').forEach(function(x){x.classList.remove('sel');});
+   b.classList.add('sel');};
+ });
+ body.querySelectorAll('.kids-canvas .paint').forEach(function(el){
+  el.addEventListener('click',function(){el.setAttribute('fill',sel);});
+ });
+ document.getElementById('kidsReset').onclick=function(){openColoring(it);};
+ show('kidsItemView');
+}
+var card=document.getElementById('kidsCard');
+if(card)card.onclick=openKids;
+document.querySelectorAll('[data-kids-back]').forEach(function(b){
+ b.onclick=function(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  if(window.history&&history.state&&history.state.museStep)history.back();
+  else{var v=b.closest('.subj-view');if(v)v.style.display='none';document.body.style.overflow='';}
+ };
+});
+document.addEventListener('click',function(e){
+ var t=e.target.closest?e.target.closest('[data-open-kids-item]'):null;
+ if(!t)return;
+ var parts=t.getAttribute('data-open-kids-item').split(':');
+ openItem(parts[0],parts[1]);
+});
+window.__kidsItems=[];
+STORIES.forEach(function(s){window.__kidsItems.push({type:'stories',id:s.id,icon:s.icon,title:s.title,desc:'قصة أطفال'});});
+SONGS.forEach(function(s){window.__kidsItems.push({type:'songs',id:s.id,icon:s.icon,title:s.title,desc:'نشيد تعليمي'});});
+window.__openKids=openKids;
 })();
 </script>
 <script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><div id="bioModal" style="display:none;position:fixed;inset:0;z-index:400;background:rgba(10,37,64,.55);padding:20px;overflow-y:auto">
