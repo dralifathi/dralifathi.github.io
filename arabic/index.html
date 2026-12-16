@@ -324,7 +324,12 @@ footer{margin-top:56px;border-top:1px solid var(--line);background:var(--surface
 #curricula{display:none!important}
 #map{display:none!important}
 #uniqueHost section{display:block!important}
-#gamesHost section,#lettersHost section{display:block!important}
+#gamesHost section,#lettersHost section,#allGamesHost section{display:block!important}
+#allGamesGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.ag-card{border:0;border-radius:26px;min-height:190px;padding:22px 14px;color:#fff;cursor:pointer;font-family:inherit;text-align:center;box-shadow:0 12px 28px rgba(10,37,64,.18)}
+.ag-card .ag-ico{font-size:52px;line-height:1.2}.ag-card b{display:block;font-size:20px;line-height:1.6;margin:8px 0}.ag-card span{font-size:14.5px;opacity:.95;line-height:1.7}
+.ag-opt{border:3px solid #e3e8ea;background:#fff8e7;border-radius:24px;min-height:110px;padding:16px 10px;cursor:pointer;font-family:inherit;color:#0a2540;font-size:26px;font-weight:900}
+.ag-opt.ag-ok{background:#dff7e3;border-color:#1d9e57}.ag-opt.ag-bad{background:#ffe3e3;border-color:#e05252}
 .muse-quick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 16px 26px}
 .muse-quick button{background:#fff;border:2px solid #0d5c63;color:#0a2540;border-radius:999px;padding:12px 22px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
 </style></head>
@@ -2086,7 +2091,7 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='uniqueHost'){var uh=document.getElementById('uniqueHost');if(uh)uh.style.display='none';document.body.style.overflow='';}else if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){document.getElementById('stageView').style.display='none';document.body.style.overflow='';var e=document.getElementById('easy');if(e)e.scrollIntoView({behavior:'instant'});});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){document.getElementById('gradeView').style.display='none';});</script><script>
@@ -2129,7 +2134,160 @@ document.addEventListener('click',function(e){
   host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
  });
 })();
-</script><script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><div id="bioModal" style="display:none;position:fixed;inset:0;z-index:400;background:rgba(10,37,64,.55);padding:20px;overflow-y:auto">
+</script>
+<script id="all-games-main">
+(function(){
+ var CARDS=[
+  {t:'new',id:'tap',icon:'👆',title:'اضغط على الكلمة الصحيحة',desc:'انظر إلى الصورة واضغط اسمها',level:'تأسيس وأولى',g:'linear-gradient(135deg,#843a5a,#b5527a)'},
+  {t:'new',id:'letterpic',icon:'🔤',title:'طابق الحرف بصورته',desc:'أي صورة تبدأ بهذا الحرف؟',level:'تأسيس وأولى',g:'linear-gradient(135deg,#0a2540,#0e5a6e)'},
+  {t:'fg',id:'hear',icon:'👂',title:'اسمع واختر الحرف',desc:'أي صورة تبدأ بهذا الحرف؟',level:'تأسيس',g:'linear-gradient(135deg,#0d5c63,#12808a)'},
+  {t:'fg',id:'match',icon:'🖼️',title:'طابق الصورة والكلمة',desc:'ما اسم هذه الصورة؟',level:'تأسيس وأولى',g:'linear-gradient(135deg,#9a6414,#c98a2d)'},
+  {t:'fg',id:'complete',icon:'✏️',title:'أكمل الكلمة الناقصة',desc:'اختر الحرف الناقص',level:'أولى وتانية',g:'linear-gradient(135deg,#35506e,#5b7fa6)'},
+  {t:'fg',id:'arrange',icon:'🧩',title:'رتّب الحروف',desc:'كوّن الكلمة الصحيحة',level:'أولى وتانية',g:'linear-gradient(135deg,#4a3a7a,#6d5aa8)'},
+  {t:'fg',id:'count',icon:'🍎',title:'عدّ واختر الرقم',desc:'كم عدد الصور؟',level:'تأسيس وأولى',g:'linear-gradient(135deg,#0d7a4a,#25a35a)'},
+  {t:'fg',id:'colors',icon:'🎨',title:'الألوان والأشكال',desc:'اختر الشكل واللون المطلوب',level:'تأسيس',g:'linear-gradient(135deg,#c2502a,#e07a4a)'},
+  {t:'wheel',icon:'🎡',title:'العجلة الدوّارة التعليمية',desc:'دوّر العجلة وأجب عن السؤال',level:'تأسيس حتى تالتة',g:'linear-gradient(135deg,#9a6414,#f2c14e)'},
+  {t:'gen',i:7,icon:'👏',title:'المقاطع الصوتية',desc:'صفق وعدّ مقاطع الكلمة',level:'أولى حتى تالتة',g:'linear-gradient(135deg,#0e5a6e,#12808a)'},
+  {t:'gen',i:0,icon:'🔡',title:'الحروف والكلمات',desc:'اختر الكلمة التي تبدأ بالحرف',level:'تأسيس وابتدائي',g:'linear-gradient(135deg,#843a5a,#d16a92)'},
+  {t:'gen',i:2,icon:'✍️',title:'تحدي الإملاء الصحيح',desc:'اختر الكتابة الصحيحة للكلمة',level:'تانية وتالتة',g:'linear-gradient(135deg,#0a2540,#35506e)'},
+  {t:'gen',i:5,icon:'📖',title:'المفردات والمعاني',desc:'اختر معنى الكلمة أو ضدها',level:'كل المراحل',g:'linear-gradient(135deg,#0d5c63,#25a35a)'},
+  {t:'gen',i:8,icon:'🧱',title:'رتّب الجملة',desc:'ابنِ الجملة الصحيحة',level:'تالتة وابتدائي',g:'linear-gradient(135deg,#4a3a7a,#843a5a)'},
+  {t:'gen',i:9,icon:'📚',title:'أكمل القصة',desc:'اختر الكلمة المناسبة للمعنى',level:'تالتة وابتدائي',g:'linear-gradient(135deg,#9a6414,#c98a2d)'},
+  {t:'gen',i:4,icon:'⚖️',title:'صح أم خطأ في النحو',desc:'اختر الصواب في كل جملة',level:'ابتدائي ومتوسط',g:'linear-gradient(135deg,#35506e,#0a2540)'}
+ ];
+ var NEW={
+  tap:{title:'👆 اضغط على الكلمة الصحيحة',qs:[
+   {q:'🍎',o:['تفاحة','موزة','عنب'],a:0},{q:'🦁',o:['فيل','أسد','حصان'],a:1},
+   {q:'🚗',o:['قطار','طائرة','سيارة'],a:2},{q:'🌙',o:['قمر','شمس','نجمة'],a:0},
+   {q:'🐟',o:['طائر','سمكة','قطة'],a:1},{q:'📚',o:['قلم','حقيبة','كتب'],a:2},
+   {q:'🦆',o:['بطة','دجاجة','عصفور'],a:0},{q:'⚽',o:['كرة سلة','كرة قدم','تنس'],a:1}]},
+  letterpic:{title:'🔤 طابق الحرف بصورته',qs:[
+   {q:'حرف الألف «أ»',o:['🦆 بطة','🦁 أسد','🍎 تفاحة'],a:1},
+   {q:'حرف الباء «ب»',o:['🦆 بطة','🐘 فيل','🌙 قمر'],a:0},
+   {q:'حرف التاء «ت»',o:['🚗 سيارة','🍎 تفاحة','🐟 سمكة'],a:1},
+   {q:'حرف السين «س»',o:['🌞 شمس','🐟 سمكة','📚 كتب'],a:1},
+   {q:'حرف الميم «م»',o:['🍌 موز','🦁 أسد','🚗 سيارة'],a:0},
+   {q:'حرف القاف «ق»',o:['🦆 بطة','🌙 قمر','🍎 تفاحة'],a:1},
+   {q:'حرف العين «ع»',o:['🍇 عنب','🐘 فيل','⚽ كرة'],a:0},
+   {q:'حرف الفاء «ف»',o:['🌙 قمر','🦆 بطة','🐘 فيل'],a:2}]}
+ };
+ var host=document.createElement('section');host.id='allGamesHost';
+ host.style.cssText='display:none;position:fixed;inset:0;z-index:297;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
+ host.innerHTML='<div class="wrap"><button id="allGamesBack" style="position:sticky;top:12px;z-index:310;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;margin-bottom:16px">→ العودة</button>'
+  +'<div id="allGamesHome"><div class="sec-head"><span class="kicker">العب وتعلّم</span><h2>🎮 الألعاب التعليمية التفاعلية</h2>'
+  +'<p>ألعاب متنوعة تشمل مهارات كثيرة، وتركيز أكبر على التأسيس والصف الأول والثاني والثالث. اختر لعبة، والإجابة الصحيحة تنقلك تلقائيًا للسؤال التالي. إعداد: دكتور علي فتحي</p></div>'
+  +'<div id="allGamesGrid"></div></div><div id="allGamesSlot"></div></div>';
+ document.body.appendChild(host);
+ var home=document.getElementById('allGamesHome'),slot=document.getElementById('allGamesSlot'),grid=document.getElementById('allGamesGrid');
+ var active=false,inner=false,orig={};
+ function remember(sec){if(sec&&!orig[sec.id])orig[sec.id]={p:sec.parentNode,n:sec.nextSibling};}
+ function restoreSection(sec){
+   if(!sec)return;
+   if(sec.id==='foundation-games'){var h=sec.querySelector('.fg-head');if(h)h.style.display='';var m=document.getElementById('fgMenu');if(m)m.style.display='';var fp=document.getElementById('fgPanel');if(fp)fp.classList.remove('on');}
+   if(sec.id==='games'){var sh=sec.querySelector('.sec-head');if(sh)sh.style.display='';var gm=document.getElementById('gameMenu');if(gm)gm.style.display='grid';var wb=document.getElementById('wheelBox');if(wb)wb.style.display='';var gb=document.getElementById('gameBox');if(gb)gb.style.display='none';}
+   var o=orig[sec.id];if(o&&o.p){if(o.n&&o.n.parentNode===o.p)o.p.insertBefore(sec,o.n);else o.p.appendChild(sec);}
+ }
+ function cleanupSlot(){
+   Array.prototype.slice.call(slot.children).forEach(restoreSection);
+   slot.innerHTML='';inner=false;
+ }
+ function backToGrid(){
+   if(!active||host.style.display!=='block')return;
+   cleanupSlot();home.style.display='block';host.scrollTop=0;
+ }
+ window.__allGamesBackToGrid=backToGrid;
+ function openInner(sec){
+   remember(sec);slot.innerHTML='';slot.appendChild(sec);
+   home.style.display='none';inner=true;host.scrollTop=0;
+ }
+ CARDS.forEach(function(c){
+   var b=document.createElement('button');b.type='button';b.className='ag-card';b.style.background=c.g;
+   b.innerHTML='<span class="ag-ico">'+c.icon+'</span><b>'+c.title+'</b><span>'+c.desc+'<br>'+c.level+'</span>';
+   b.onclick=function(){
+     if(c.t==='fg'){
+       var sec=document.getElementById('foundation-games');openInner(sec);
+       var h=sec.querySelector('.fg-head');if(h)h.style.display='none';
+       var btn=sec.querySelector('[data-fg-game="'+c.id+'"]');if(btn)btn.click();
+     }else if(c.t==='wheel'){
+       var g=document.getElementById('games');openInner(g);
+       var sh=g.querySelector('.sec-head');if(sh)sh.style.display='none';
+       document.getElementById('gameMenu').style.display='none';
+       document.getElementById('wheelBox').style.display='';
+       if(window.__musePush)window.__musePush('allGamesInner');
+     }else if(c.t==='gen'){
+       var g2=document.getElementById('games');openInner(g2);
+       var sh2=g2.querySelector('.sec-head');if(sh2)sh2.style.display='none';
+       var cards=document.getElementById('gameMenu').children;
+       var play=cards[c.i]&&cards[c.i].querySelector('button');if(play)play.click();
+     }else{playNew(c.id);}
+   };
+   grid.appendChild(b);
+ });
+ function playNew(id){
+   var game=NEW[id],idx=0,score=0,answered=false;
+   home.style.display='none';inner=true;host.scrollTop=0;
+   if(window.__musePush)window.__musePush('allGamesInner');
+   function show(){
+     answered=false;var q=game.qs[idx];
+     slot.innerHTML='<div style="background:#fff;border:3px solid #ffd778;border-radius:28px;padding:26px 18px;text-align:center;box-shadow:0 16px 36px rgba(10,37,64,.12)">'
+      +'<h3 style="font-size:clamp(24px,4vw,34px);color:#0a2540;margin:0 0 6px">'+game.title+'</h3>'
+      +'<div style="font-weight:900;color:#0e5a6e">السؤال '+(idx+1)+' من '+game.qs.length+' · النجوم ⭐ '+score+'</div>'
+      +'<div style="font-size:clamp(54px,14vw,96px);font-weight:900;color:#b5527a;line-height:1.4;margin:14px 0">'+q.q+'</div>'
+      +'<div id="agOpts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;max-width:760px;margin:0 auto"></div>'
+      +'<div id="agFeed" style="min-height:44px;font-size:22px;font-weight:900;margin-top:14px"></div></div>';
+     var box=document.getElementById('agOpts');
+     q.o.forEach(function(o,i){
+       var b=document.createElement('button');b.type='button';b.className='ag-opt';b.textContent=o;
+       b.onclick=function(){
+         if(answered||b.disabled)return;
+         var feed=document.getElementById('agFeed');
+         if(i===q.a){answered=true;score++;b.classList.add('ag-ok');
+           box.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+           feed.textContent='أحسنت يا بطل! 🎉 إجابة صحيحة ⏭️ '+(idx===game.qs.length-1?'النتيجة دلوقتي...':'السؤال اللي بعده...');
+           feed.style.color='#14804a';
+           setTimeout(function(){if(idx<game.qs.length-1){idx++;show();}else{finish();}},1400);
+         }else{b.classList.add('ag-bad');b.disabled=true;feed.textContent='قريب! حاول مرة أخرى 💪';feed.style.color='#c2502a';}
+       };
+       box.appendChild(b);
+     });
+   }
+   function finish(){
+     slot.innerHTML='<div style="background:#fff;border:3px solid #ffd778;border-radius:28px;padding:34px 20px;text-align:center">'
+      +'<div style="font-size:64px">🏆</div><h3 style="font-size:30px;color:#0a2540">انتهت اللعبة!</h3>'
+      +'<p style="font-size:22px;font-weight:900">جمعت '+score+' من '+game.qs.length+' نجوم ⭐</p>'
+      +'<button id="agAgain" style="background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:14px 34px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit">العب مرة أخرى 🎮</button></div>';
+     document.getElementById('agAgain').onclick=function(){idx=0;score=0;show();};
+   }
+   show();
+ }
+ // returning from foundation/general games lands back on this grid
+ var fgClose=document.getElementById('fgClose');
+ if(fgClose)fgClose.addEventListener('click',function(){if(active&&inner)setTimeout(backToGrid,0);});
+ var origExit=window.__exitGeneralGame;
+ if(origExit)window.__exitGeneralGame=function(){origExit();if(active&&inner)backToGrid();};
+ var gameExit=document.getElementById('gameExit');
+ if(gameExit)gameExit.addEventListener('click',function(){setTimeout(function(){var gb=document.getElementById('gameBox');if(active&&inner&&gb&&gb.style.display==='none')backToGrid();},60);});
+ document.getElementById('allGamesBack').onclick=function(){
+   if(window.history&&window.history.state&&window.history.state.museStep){window.history.back();}
+   else if(inner){backToGrid();}
+   else{host.style.display='none';active=false;document.body.style.overflow='';}
+ };
+ var wrap=document.createElement('div');
+ wrap.style.cssText='max-width:1180px;margin:0 auto;padding:0 16px 30px';
+ wrap.innerHTML='<button id="allGamesBtn" type="button" style="display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:26px;padding:26px 20px;cursor:pointer;font-family:inherit;text-align:center;box-shadow:0 14px 32px rgba(132,58,90,.35)">'
+  +'<span style="font-size:44px">🎮</span><span style="display:block;font-size:26px;font-weight:900;margin:8px 0">الألعاب التعليمية التفاعلية</span>'
+  +'<span style="font-size:16px;line-height:1.8;opacity:.95">ألعاب متنوعة وكثيرة لمهارات التأسيس والصف الأول والثاني والثالث وما بعدها — العب وتعلّم واجمع النجوم ⭐</span></button>';
+ var bar=document.querySelector('.muse-quick');
+ if(bar&&bar.parentNode)bar.parentNode.insertBefore(wrap,bar.nextSibling);
+ else{var easy=document.getElementById('easy');if(easy&&easy.parentNode)easy.parentNode.insertBefore(wrap,easy.nextSibling);}
+ document.getElementById('allGamesBtn').onclick=function(){
+   cleanupSlot();active=true;home.style.display='block';
+   if(window.__musePush)window.__musePush('allGamesHost');
+   host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
+ };
+})();
+</script>
+<script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><div id="bioModal" style="display:none;position:fixed;inset:0;z-index:400;background:rgba(10,37,64,.55);padding:20px;overflow-y:auto">
 <div style="background:#fff;border-radius:28px;max-width:560px;margin:40px auto;padding:30px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)">
 <div id="bioPhoto" style="width:150px;height:150px;border-radius:50%;overflow:hidden;margin:0 auto 16px;border:5px solid #f2c14e"></div>
 <h2 style="margin:0 0 6px;color:#0a2540;font-size:28px">دكتور علي فتحي</h2>
