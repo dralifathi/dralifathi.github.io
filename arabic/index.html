@@ -387,7 +387,9 @@ window.addEventListener('load',function(){
     if(gv.style.display!=='block'&&window.__musePush)window.__musePush('gradeView');
     gv.style.display='block';gv.scrollTop=0;document.body.style.overflow='hidden';
     var lessonsEl=document.getElementById('gradeLessons');
-    lessonsEl.innerHTML='';
+    lessonsEl.innerHTML=(label==='مرحلة التأسيس'?'<button id="foundationGamesBtn" style="display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(132,58,90,.35);margin-bottom:22px">🎮 الألعاب التفاعلية التعليمية لمرحلة التأسيس</button>':'');
+    var gb=document.getElementById('foundationGamesBtn');
+    if(gb)gb.onclick=function(){document.getElementById('gradeView').style.display='none';document.getElementById('stageView').style.display='none';document.body.style.overflow='';var g=document.getElementById('foundation-games');if(g)g.scrollIntoView({behavior:'smooth'});};
     var grid=document.createElement('div');
     grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;justify-items:center';
     items.forEach(function(it){
