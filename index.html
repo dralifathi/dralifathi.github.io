@@ -20,7 +20,7 @@
   a.card h2{margin:.1em 0 .4em;font-size:1.4rem} a.card p{color:#456;line-height:1.8;margin:0}
   .gold{color:#e8c15a} footer{margin-top:26px;color:#9fc3d4}
 </style>
-</head>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0a2540"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="دكتور علي فتحي"></head>
 <body>
 
 <div id="dr-ali-top-contact" dir="rtl" style="position:fixed;top:0;right:0;left:0;background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;padding:12px 16px;text-align:center;z-index:10">
@@ -48,6 +48,20 @@
     </a>
   </div>
   
+<div id="installBar" style="max-width:900px;margin:28px auto 0;padding:0 18px;text-align:center">
+<button id="installBtn" style="display:none;background:linear-gradient(135deg,#0d5c63,#12808a);color:#fff;border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(13,92,99,.35)">📱 ثبّت تطبيق منصات دكتور علي فتحي</button>
+<p id="iosHint" style="display:none;line-height:1.9;color:#425466;font-weight:700">📱 لتثبيت التطبيق على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
+</div>
+<script>
+(function(){
+ var deferred=null,btn=document.getElementById('installBtn');
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.style.display='inline-block';});
+ btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display='none';});}});
+ var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(isIOS&&!standalone)document.getElementById('iosHint').style.display='block';
+})();
+</script>
 <section id="dr-ali-contact" dir="rtl" style="max-width:900px;margin:48px auto;padding:0 18px;font-family:inherit">
   <div style="background:linear-gradient(135deg,#0a2540,#0e5a6e);border-radius:24px;padding:30px 24px;text-align:center;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.22)">
     <h2 style="margin:0 0 8px;font-size:26px;color:#ffd778">للتواصل مع دكتور علي فتحي</h2>
@@ -68,5 +82,5 @@
 </section>
 <footer>إعداد: دكتور علي فتحي</footer>
 </main>
-<script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body>
+<script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script></body>
 </html>

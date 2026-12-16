@@ -298,7 +298,7 @@ footer .disclaimer{margin-top:26px;border-top:1px solid rgba(255,255,255,.2);pad
 #gamesHost section,#lettersHost section{display:block!important}
 .muse-quick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 16px 26px}
 .muse-quick button{background:#fff;border:2px solid #0d5c63;color:#0a2540;border-radius:999px;padding:12px 22px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit}
-</style></head>
+</style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0a2540"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="دكتور علي فتحي"></head>
 <body>
 
 <header>
@@ -1479,5 +1479,5 @@ document.getElementById('catBack').addEventListener('click',function(){
  document.getElementById('bioClose').onclick=function(){document.getElementById('bioModal').style.display='none';};
  document.getElementById('bioModal').addEventListener('click',function(e){if(e.target.id==='bioModal')e.target.style.display='none';});
 })();
-</script></body>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script></body>
 </html>
