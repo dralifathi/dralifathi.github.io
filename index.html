@@ -49,14 +49,14 @@
   </div>
   
 <div id="installBar" style="max-width:900px;margin:28px auto 0;padding:0 18px;text-align:center">
-<button id="installBtn" style="display:none;background:linear-gradient(135deg,#0d5c63,#12808a);color:#fff;border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(13,92,99,.35)">📱 ثبّت تطبيق منصات دكتور علي فتحي</button>
+<button id="installBtn" style="display:inline-block;background:linear-gradient(135deg,#0d5c63,#12808a);color:#fff;border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(13,92,99,.35)">📱 ثبّت تطبيق منصات دكتور علي فتحي</button>
 <p id="iosHint" style="display:none;line-height:1.9;color:#425466;font-weight:700">📱 لتثبيت التطبيق على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
 </div>
 <script>
 (function(){
  var deferred=null,btn=document.getElementById('installBtn');
  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.style.display='inline-block';});
- btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display='none';});}});
+ btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}else{document.getElementById('iosHint').style.display='block';document.getElementById('iosHint').textContent='📱 للتثبيت على الشاشة الرئيسية: على آيفون اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وعلى أندرويد اضغط قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';}});
  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  if(isIOS&&!standalone)document.getElementById('iosHint').style.display='block';
