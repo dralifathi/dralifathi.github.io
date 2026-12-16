@@ -105,6 +105,13 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 .kids-rep button{border:2px solid #d8cfae;background:#fff;border-radius:999px;padding:10px 22px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;color:#0a2540}
 .kids-rep button.sel{background:#14532d;color:#fff;border-color:#14532d}
 .kids-stars{text-align:center;font-size:44px;margin:10px 0;display:none}
+.kids-echo{display:none;background:linear-gradient(135deg,#fff7d6,#ffe9a8);border:3px solid #f2c14e;border-radius:24px;padding:20px 18px;margin:18px 0;text-align:center;box-shadow:0 12px 28px rgba(10,37,64,.14);animation:kidsEchoPulse 1.2s ease-in-out infinite alternate}
+@keyframes kidsEchoPulse{from{transform:scale(1)}to{transform:scale(1.015)}}
+.kids-echo-title{font-size:clamp(24px,6vw,34px);font-weight:900;color:#14532d;line-height:1.7}
+.kids-echo-bar{height:16px;background:#fff;border-radius:999px;overflow:hidden;margin:14px auto 10px;max-width:520px;border:2px solid #e8c15a}
+.kids-echo-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1d7a4a,#f2c14e)}
+.kids-echo-count{font-size:19px;font-weight:900;color:#5b3a00;margin-bottom:14px}
+.kids-echo button{border:0;border-radius:999px;padding:14px 34px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;background:#14532d;color:#fff;box-shadow:0 8px 20px rgba(10,37,64,.2)}
 .kids-progress{height:14px;background:#e8e0cd;border-radius:999px;overflow:hidden;margin:14px 0}
 .kids-progress i{display:block;height:100%;background:linear-gradient(90deg,#1d7a4a,#f2c14e);width:0;transition:width .4s}
 .kids-tools{background:#fff;border:2px solid #e8e0cd;border-radius:22px;padding:16px;margin:18px 0;box-shadow:0 10px 26px rgba(10,37,64,.07)}
@@ -257,7 +264,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 <section class="view" id="kidsView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
 <h2 style="color:#0a2540">🧒 القرآن للأطفال — هيا نحفظ معًا</h2>
-<p style="line-height:2;font-weight:700;color:#425466">القرآن الكريم كاملًا للحفظ على السبورة: اختر قصار السور للبدء أو أي جزء من الأجزاء الثلاثين، وستظهر الآية بخط كبير ملوّن، والمؤشر يمشي مع الكلمات أثناء التلاوة بصوت الشيخ الحصري. ردّد وراء القارئ، وكرّر الآية مرة أو ثلاثًا أو خمسًا حتى تحفظها، واجمع النجوم ⭐</p>
+<p style="line-height:2;font-weight:700;color:#425466">القرآن الكريم كاملًا للحفظ على السبورة: اختر قصار السور للبدء أو أي جزء من الأجزاء الثلاثين، وستظهر الآية بخط كبير ملوّن، والمؤشر يمشي مع الكلمات أثناء التلاوة بصوت الشيخ الحصري. ردّد وراء القارئ، وبعد كل آية سيسكت المشغّل ليعطيك فرصة تردّدها بنفسك، وكرّر الآية مرة أو ثلاثًا أو خمسًا حتى تحفظها، واجمع النجوم ⭐</p>
 <div class="kids-tools">
 <input class="kids-search" id="kidsSearch" type="search" placeholder="🔎 ابحث باسم السورة أو رقمها… مثال: البقرة أو ٣٦">
 <p class="kids-count" id="kidsSearchCount" style="display:none"></p>
@@ -287,6 +294,12 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 <div class="kids-meta" id="kidsMeta"></div>
 </div>
 <div class="kids-progress"><i id="kidsBar"></i></div>
+<div class="kids-echo" id="kidsEcho">
+<div class="kids-echo-title">🎤 دورك يا بطل، ردّد الآية</div>
+<div class="kids-echo-bar"><i id="kidsEchoBar"></i></div>
+<div class="kids-echo-count" id="kidsEchoCount"></div>
+<button id="kidsEchoDone">✅ أنا خلصت</button>
+</div>
 <div class="kids-stars" id="kidsStars">⭐⭐⭐<div style="font-size:22px;font-weight:900;color:#14532d">أحسنت يا بطل! أتممت السورة 🎉</div></div>
 <div class="kids-controls">
 <button id="kidsPrev" class="alt">⏮ الآية السابقة</button>
@@ -298,6 +311,7 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 <button data-rep="1" class="sel">مرة واحدة</button>
 <button data-rep="3">3 مرات</button>
 <button data-rep="5">5 مرات</button>
+<button id="kidsEchoToggle" class="sel">🎤 ردّد وراء الشيخ: يعمل</button>
 </div>
 <p style="text-align:center;font-weight:700;color:#5b6b7c">التلاوة بصوت الشيخ محمود خليل الحصري رحمه الله، آية آية من everyayah.com</p>
 <p style="text-align:center;font-weight:900;color:#0d5c63">إعداد: دكتور علي فتحي</p>
@@ -875,7 +889,7 @@ for(var kn=1;kn<=114;kn++){
 }
 var KIDS_GRADS=['linear-gradient(135deg,#e8a13a,#d9534f)','linear-gradient(135deg,#1d7a4a,#35a05f)','linear-gradient(135deg,#3a7bd5,#1b9aaa)','linear-gradient(135deg,#7b5cc9,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#e8a13a)'];
 var kidsAudio=new Audio();kidsAudio.preload='auto';
-var kids={item:null,ayahs:[],idx:0,repTarget:1,repDone:0,playing:false,finished:false,loading:false,loadError:false,loadToken:0};
+var kids={item:null,ayahs:[],idx:0,repTarget:1,repDone:0,playing:false,finished:false,loading:false,loadError:false,loadToken:0,echo:true,waiting:false,echoTimer:null,echoTick:null,echoNext:null,echoSeq:0,advanceTimer:null};
 var kidsFilterJuz=null,kidsQuery='';
 function kidsCleanFirst(text,surah){
  if(surah===1)return text;
@@ -1046,7 +1060,7 @@ function renderKidsAyah(){
  document.getElementById('kidsAyah').innerHTML=kidsWords().map(function(w,i){return '<span class="kw" data-w="'+i+'">'+esc(w)+'</span>';}).join(' ')+' <span style="color:#f2c14e">﴿'+arNum(a.n)+'﴾</span>';
  document.getElementById('kidsMeta').textContent='الآية '+arNum(kids.idx+1)+' من '+arNum(kids.ayahs.length)+' · التكرار '+arNum(Math.min(kids.repDone+1,kids.repTarget))+' من '+arNum(kids.repTarget);
  document.getElementById('kidsBar').style.width=Math.round(kids.idx/kids.ayahs.length*100)+'%';
- document.getElementById('kidsPlay').textContent=kids.playing?'⏸️ إيقاف':'▶️ اسمع وردّد';
+ document.getElementById('kidsPlay').textContent=(kids.playing||kids.waiting)?'⏸️ إيقاف':'▶️ اسمع وردّد';
 }
 function kidsSrc(){
  var a=kids.ayahs[kids.idx];
@@ -1054,12 +1068,47 @@ function kidsSrc(){
 }
 function playKids(){
  if(!kids.ayahs.length)return;
+ cancelKidsEcho();
  try{audio.pause();}catch(e){}
  if(kidsAudio.src!==kidsSrc())kidsAudio.src=kidsSrc();
  kidsAudio.currentTime=0;
  kidsAudio.play().then(function(){kids.playing=true;renderKidsAyah();}).catch(function(){kids.playing=false;renderKidsAyah();});
 }
-function stopKids(){kidsAudio.pause();kids.playing=false;var b=document.getElementById('kidsPlay');if(b)b.textContent='▶️ اسمع وردّد';}
+function cancelKidsEcho(){
+ kids.echoSeq++;kids.waiting=false;kids.echoNext=null;
+ if(kids.echoTimer){clearTimeout(kids.echoTimer);kids.echoTimer=null;}
+ if(kids.echoTick){clearInterval(kids.echoTick);kids.echoTick=null;}
+ if(kids.advanceTimer){clearTimeout(kids.advanceTimer);kids.advanceTimer=null;}
+ var panel=document.getElementById('kidsEcho');if(panel)panel.style.display='none';
+}
+function finishKidsEcho(){
+ var next=kids.echoNext;
+ cancelKidsEcho();
+ if(next)next();
+}
+function startKidsEcho(seconds,next){
+ cancelKidsEcho();
+ var seq=kids.echoSeq;
+ kids.waiting=true;kids.echoNext=next;
+ var total=Math.max(2,Math.min(180,seconds||0));
+ var panel=document.getElementById('kidsEcho');
+ var bar=document.getElementById('kidsEchoBar');
+ var count=document.getElementById('kidsEchoCount');
+ if(panel)panel.style.display='block';
+ var started=Date.now();
+ function paint(){
+  var left=Math.max(0,total-(Date.now()-started)/1000);
+  if(bar)bar.style.width=(left/total*100)+'%';
+  if(count)count.textContent='اقرأ الآية بصوتك… باقي '+arNum(Math.ceil(left))+' ثانية';
+ }
+ paint();
+ kids.echoTick=setInterval(function(){if(seq===kids.echoSeq)paint();},100);
+ kids.echoTimer=setTimeout(function(){if(seq===kids.echoSeq)finishKidsEcho();},total*1000);
+ var meta=document.getElementById('kidsMeta');
+ if(meta)meta.textContent='🎤 دورك يا بطل، ردّد الآية بنفسك';
+ var b=document.getElementById('kidsPlay');if(b)b.textContent='⏸️ إيقاف';
+}
+function stopKids(){cancelKidsEcho();kidsAudio.pause();kids.playing=false;var b=document.getElementById('kidsPlay');if(b)b.textContent='▶️ اسمع وردّد';}
 kidsAudio.addEventListener('timeupdate',function(){
  if(!kids.ayahs.length||!kidsAudio.duration||!isFinite(kidsAudio.duration))return;
  var words=kidsWords(),weights=words.map(function(w){return Math.max(2,w.replace(/[^\u0621-\u064A]/g,'').length);});
@@ -1071,20 +1120,31 @@ kidsAudio.addEventListener('timeupdate',function(){
 });
 kidsAudio.addEventListener('ended',function(){
  if(!kids.ayahs.length)return;
+ var heard=(kidsAudio.duration&&isFinite(kidsAudio.duration))?kidsAudio.duration:Math.max(3,kidsWords().length*0.8);
  kids.playing=false;kids.repDone++;
  document.querySelectorAll('#kidsAyah .kw').forEach(function(el){el.classList.remove('on');el.classList.add('done');});
- if(kids.repDone<kids.repTarget){renderKidsAyah();setTimeout(playKids,700);return;}
- kids.repDone=0;
- if(kids.idx<kids.ayahs.length-1){kids.idx++;renderKidsAyah();setTimeout(playKids,900);}
- else{
-  kids.finished=true;renderKidsAyah();
-  document.getElementById('kidsBar').style.width='100%';
-  document.getElementById('kidsStars').style.display='block';
-  if(navigator.vibrate)navigator.vibrate([80,60,80]);
+ var next;
+ if(kids.repDone<kids.repTarget){
+  next=function(){renderKidsAyah();playKids();};
+ }else{
+  kids.repDone=0;
+  if(kids.idx<kids.ayahs.length-1){
+   next=function(){kids.idx++;renderKidsAyah();playKids();};
+  }else{
+   next=function(){
+    kids.finished=true;renderKidsAyah();
+    document.getElementById('kidsBar').style.width='100%';
+    document.getElementById('kidsStars').style.display='block';
+    if(navigator.vibrate)navigator.vibrate([80,60,80]);
+   };
+  }
  }
+ renderKidsAyah();
+ if(kids.echo){startKidsEcho(heard,next);}
+ else{kids.advanceTimer=setTimeout(next,800);}
 });
 document.getElementById('kidsPlay').onclick=function(){
- if(kids.playing){stopKids();renderKidsAyah();}
+ if(kids.playing||kids.waiting){stopKids();renderKidsAyah();}
  else if(kids.finished){kids.finished=false;kids.idx=0;kids.repDone=0;document.getElementById('kidsStars').style.display='none';renderKidsAyah();playKids();}
  else playKids();
 };
@@ -1093,11 +1153,18 @@ document.getElementById('kidsNext').onclick=function(){if(!kids.ayahs.length)ret
 document.getElementById('kidsPrev').onclick=function(){if(!kids.ayahs.length)return;stopKids();kids.repDone=0;if(kids.idx>0)kids.idx--;renderKidsAyah();};
 document.querySelectorAll('[data-rep]').forEach(function(b){
  b.onclick=function(){
-  kids.repTarget=parseInt(b.getAttribute('data-rep'),10);kids.repDone=0;
+  cancelKidsEcho();kids.repTarget=parseInt(b.getAttribute('data-rep'),10);kids.repDone=0;
   document.querySelectorAll('[data-rep]').forEach(function(x){x.classList.toggle('sel',x===b);});
   renderKidsAyah();
  };
 });
+document.getElementById('kidsEchoDone').onclick=function(){if(kids.waiting)finishKidsEcho();};
+document.getElementById('kidsEchoToggle').onclick=function(){
+ kids.echo=!kids.echo;
+ this.textContent=kids.echo?'🎤 ردّد وراء الشيخ: يعمل':'🎤 ردّد وراء الشيخ: متوقف';
+ this.classList.toggle('sel',kids.echo);
+ if(!kids.echo&&kids.waiting)finishKidsEcho();
+};
 
 /* ===== Search: reciters and surahs open directly ===== */
 var search=document.getElementById('search'),results=document.getElementById('searchResults');
