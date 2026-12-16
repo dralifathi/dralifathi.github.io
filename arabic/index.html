@@ -398,7 +398,7 @@ window.addEventListener('load',function(){
     if(gv.style.display!=='block'&&window.__musePush)window.__musePush('gradeView');
     gv.style.display='block';gv.scrollTop=0;document.body.style.overflow='hidden';
     var lessonsEl=document.getElementById('gradeLessons');
-    lessonsEl.innerHTML=(label==='مرحلة التأسيس'?'<button id="foundationGamesBtn" style="display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(132,58,90,.35);margin-bottom:22px">🎮 الألعاب التفاعلية التعليمية لمرحلة التأسيس</button>':'');
+    lessonsEl.innerHTML=(label==='مرحلة التأسيس'?'<button id="foundationGamesBtn" style="display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(132,58,90,.35);margin-bottom:22px">🎮 الألعاب التفاعلية التعليمية لمرحلة التأسيس</button><button id="lettersPicBtn" style="display:block;width:100%;background:linear-gradient(135deg,#0d5c63,#12808a);color:#fff;border:0;border-radius:999px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(13,92,99,.35);margin-bottom:22px">🔤 الحروف الهجائية بالصور: أ أسد 🦁 ب بطة 🦆 ت تفاحة 🍎</button>':'');
     var gb=document.getElementById('foundationGamesBtn');
     if(gb)gb.onclick=function(){
       var g=document.getElementById('foundation-games');
@@ -2053,12 +2053,25 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){document.getElementById('stageView').style.display='none';document.body.style.overflow='';var e=document.getElementById('easy');if(e)e.scrollIntoView({behavior:'instant'});});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){document.getElementById('gradeView').style.display='none';});</script><script>
 document.addEventListener('click',function(e){
  if(e.target.closest('#fgMenu button,#sgGameGrid button')){if(window.__musePush)window.__musePush('gameInner');}
+});
+</script><script>
+document.addEventListener('click',function(e){
+ if(e.target.id==='lettersPicBtn'){
+  var sec=document.getElementById('foundation-pictures');
+  var host=document.getElementById('lettersHost');
+  if(!host){host=document.createElement('section');host.id='lettersHost';host.style.cssText='display:none;position:fixed;inset:0;z-index:295;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
+  host.innerHTML='<div class="wrap"><button id="lettersBack" style="position:sticky;top:12px;z-index:310;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;margin-bottom:16px">→ العودة لمرحلة التأسيس</button><div id="lettersSlot"></div></div>';
+  document.body.appendChild(host);document.getElementById('lettersBack').onclick=function(){host.style.display='none';};}
+  document.getElementById('lettersSlot').appendChild(sec);
+  if(window.__musePush)window.__musePush('lettersHost');
+  host.style.display='block';host.scrollTop=0;
+ }
 });
 </script></body>
 </html>
