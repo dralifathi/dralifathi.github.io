@@ -114,6 +114,8 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 .kids-juz button{border:2px solid #d8cfae;background:#fff;border-radius:999px;padding:8px 15px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;color:#0a2540}
 .kids-juz button.sel{background:#14532d;color:#fff;border-color:#14532d}
 .kids-count{text-align:center;font-weight:900;color:#0d5c63;margin:12px 0 0}
+.kids-section-title{color:#0a2540;margin:24px 0 14px}
+#kidsSearchResults{margin-top:18px}
 .kids-empty{grid-column:1/-1;text-align:center;background:#fff;border:2px dashed #d8cfae;border-radius:20px;padding:28px;font-weight:900;color:#425466;line-height:2}
 .kids-retry{background:#f2c14e;color:#5b3a00;border:0;border-radius:999px;padding:12px 28px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;margin-top:14px}
 </style>
@@ -255,18 +257,30 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:
 <section class="view" id="kidsView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
 <h2 style="color:#0a2540">🧒 القرآن للأطفال — هيا نحفظ معًا</h2>
-<p style="line-height:2;font-weight:700;color:#425466">القرآن الكريم كاملًا للحفظ على السبورة: اختر أي سورة من السور الـ١١٤ أو آية الكرسي، وستظهر الآية بخط كبير ملوّن، والمؤشر يمشي مع الكلمات أثناء التلاوة بصوت الشيخ الحصري. ردّد وراء القارئ، وكرّر الآية مرة أو ثلاثًا أو خمسًا حتى تحفظها، واجمع النجوم ⭐</p>
+<p style="line-height:2;font-weight:700;color:#425466">القرآن الكريم كاملًا للحفظ على السبورة: اختر قصار السور للبدء أو أي جزء من الأجزاء الثلاثين، وستظهر الآية بخط كبير ملوّن، والمؤشر يمشي مع الكلمات أثناء التلاوة بصوت الشيخ الحصري. ردّد وراء القارئ، وكرّر الآية مرة أو ثلاثًا أو خمسًا حتى تحفظها، واجمع النجوم ⭐</p>
 <div class="kids-tools">
 <input class="kids-search" id="kidsSearch" type="search" placeholder="🔎 ابحث باسم السورة أو رقمها… مثال: البقرة أو ٣٦">
-<div class="kids-juz" id="kidsJuz"></div>
-<p class="kids-count" id="kidsCount"></p>
+<p class="kids-count" id="kidsSearchCount" style="display:none"></p>
 </div>
+<div class="grid" id="kidsSearchResults" style="display:none"></div>
+<div id="kidsOptionsWrap">
+<h3 class="kids-section-title">اختر من أين تبدأ الحفظ</h3>
+<div class="grid" id="kidsOptions"></div>
+</div>
+<p style="text-align:center;font-weight:900;color:#0d5c63;margin-top:24px">إعداد: دكتور علي فتحي</p>
+</div></section>
+
+<section class="view" id="kidsJuzView" style="z-index:103"><div class="wrap">
+<button class="back" data-back id="kidsJuzBack">→ العودة لقائمة الأجزاء</button>
+<h2 id="kidsJuzTitle" style="color:#0a2540"></h2>
+<p id="kidsJuzDesc" style="line-height:2;font-weight:700;color:#425466"></p>
+<p class="kids-count" id="kidsCount" style="margin:0 0 16px"></p>
 <div class="grid" id="kidsGrid"></div>
 <p style="text-align:center;font-weight:900;color:#0d5c63;margin-top:24px">إعداد: دكتور علي فتحي</p>
 </div></section>
 
 <section class="view" id="kidsLessonView" style="z-index:105"><div class="wrap">
-<button class="back" data-back>→ العودة لاختيار سورة</button>
+<button class="back" data-back id="kidsLessonBack">→ العودة لاختيار سورة</button>
 <h2 id="kidsTitle" style="color:#0a2540;text-align:center"></h2>
 <div class="kids-board">
 <div class="kids-ayah" id="kidsAyah"></div>
@@ -385,7 +399,7 @@ function openCat(id){
  else if(id==='tajweed')show('tajweedView');
  else if(id==='adhkar')show('adhkarView');
  else if(id==='sciences')show('sciencesView');
- else if(id==='kids')show('kidsView');
+ else if(id==='kids'){resetKidsHome();show('kidsView');}
 }
 
 /* ===== Player + Media Session (keeps playing with screen locked) ===== */
@@ -862,7 +876,7 @@ for(var kn=1;kn<=114;kn++){
 var KIDS_GRADS=['linear-gradient(135deg,#e8a13a,#d9534f)','linear-gradient(135deg,#1d7a4a,#35a05f)','linear-gradient(135deg,#3a7bd5,#1b9aaa)','linear-gradient(135deg,#7b5cc9,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#e8a13a)'];
 var kidsAudio=new Audio();kidsAudio.preload='auto';
 var kids={item:null,ayahs:[],idx:0,repTarget:1,repDone:0,playing:false,finished:false,loading:false,loadError:false,loadToken:0};
-var kidsFilterJuz=0,kidsQuery='';
+var kidsFilterJuz=null,kidsQuery='';
 function kidsCleanFirst(text,surah){
  if(surah===1)return text;
  var words=String(text||'').trim().split(/\s+/);
@@ -878,57 +892,105 @@ function kidsAyahsFromList(item,list){
  });
 }
 function kidsItemJuz(item){return item.ayah?juzOf(item.surah,item.ayah):surahJuzRange(item.surah);}
-function kidsMatches(item){
- if(kidsFilterJuz===-1){
-  if(!(item.ayah||item.surah===1||item.surah>=93))return false;
- }else if(kidsFilterJuz>0){
-  if(item.ayah){if(kidsItemJuz(item)!==kidsFilterJuz)return false;}
-  else{var r=surahJuzRange(item.surah);if(kidsFilterJuz<r[0]||kidsFilterJuz>r[1])return false;}
- }
- if(kidsQuery){
-  var name=item.label||SURAHS[item.surah-1];
-  var digits=kidsQuery.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
-  if(norm(name).indexOf(norm(kidsQuery))===-1&&String(item.surah)!==digits.trim())return false;
+function kidsInGroup(item,group){
+ if(group===-1)return !!(item.ayah||item.surah===1||item.surah>=93);
+ if(group>0){
+  if(item.ayah)return kidsItemJuz(item)===group;
+  var r=surahJuzRange(item.surah);
+  return group>=r[0]&&group<=r[1];
  }
  return true;
+}
+function kidsMatchesQuery(item){
+ if(!kidsQuery)return true;
+ var name=item.label||SURAHS[item.surah-1];
+ var digits=kidsQuery.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});
+ return norm(name).indexOf(norm(kidsQuery))>-1||String(item.surah)===digits.trim();
+}
+function kidsGroupName(group){
+ if(group===-1)return 'قصار السور للبدء';
+ if(group===0)return 'كل السور';
+ return 'الجزء '+arNum(group);
+}
+function kidsCard(item,backLabel){
+ var b=document.createElement('button');b.className='card';
+ b.style.background=KIDS_GRADS[(item.surah+(item.ayah?2:0))%KIDS_GRADS.length];
+ var name=item.label||('سورة '+SURAHS[item.surah-1]);
+ var count=item.ayah?1:AYAH_COUNTS[item.surah-1];
+ var juzLabel;
+ if(item.ayah)juzLabel='الجزء '+arNum(kidsItemJuz(item));
+ else{var r=surahJuzRange(item.surah);juzLabel=r[0]===r[1]?('الجزء '+arNum(r[0])):('الأجزاء '+arNum(r[0])+'–'+arNum(r[1]));}
+ b.innerHTML='<div class="ico">'+(item.ayah?'⭐':'🌈')+'</div><b>'+esc(name)+'</b><span>السورة رقم '+arNum(item.surah)+' · '+arNum(count)+' '+(count===1?'آية':'آيات')+' · '+juzLabel+' · هيا نحفظ</span>';
+ b.onclick=function(){openKids(item,backLabel);};
+ return b;
 }
 function renderKidsGrid(){
  var grid=document.getElementById('kidsGrid');grid.innerHTML='';
  var shown=0;
+ var backLabel='→ العودة لسور '+kidsGroupName(kidsFilterJuz);
  KIDS_LIST.forEach(function(item){
-  if(!kidsMatches(item))return;
+  if(!kidsInGroup(item,kidsFilterJuz))return;
   shown++;
-  var b=document.createElement('button');b.className='card';
-  b.style.background=KIDS_GRADS[(item.surah+(item.ayah?2:0))%KIDS_GRADS.length];
-  var name=item.label||('سورة '+SURAHS[item.surah-1]);
-  var count=item.ayah?1:AYAH_COUNTS[item.surah-1];
-  var juzLabel;
-  if(item.ayah)juzLabel='الجزء '+arNum(kidsItemJuz(item));
-  else{var r=surahJuzRange(item.surah);juzLabel=r[0]===r[1]?('الجزء '+arNum(r[0])):('الأجزاء '+arNum(r[0])+'–'+arNum(r[1]));}
-  b.innerHTML='<div class="ico">'+(item.ayah?'⭐':'🌈')+'</div><b>'+esc(name)+'</b><span>السورة رقم '+arNum(item.surah)+' · '+arNum(count)+' '+(count===1?'آية':'آيات')+' · '+juzLabel+' · هيا نحفظ</span>';
-  b.onclick=function(){openKids(item);};
-  grid.appendChild(b);
+  grid.appendChild(kidsCard(item,backLabel));
  });
- if(!shown)grid.innerHTML='<div class="kids-empty">لا توجد سورة مطابقة لبحثك هنا 🌿<br>جرّب اسمًا آخر أو اختر «الكل».</div>';
- document.getElementById('kidsCount').textContent='يظهر الآن '+arNum(shown)+' من '+arNum(KIDS_LIST.length)+' بطاقة (١١٤ سورة وآية الكرسي)';
- document.querySelectorAll('#kidsJuz button').forEach(function(b){
-  b.classList.toggle('sel',parseInt(b.getAttribute('data-juz'),10)===kidsFilterJuz);
- });
+ document.getElementById('kidsCount').textContent='في '+kidsGroupName(kidsFilterJuz)+' '+arNum(shown)+' بطاقة للحفظ';
 }
-(function buildKidsFilters(){
- var box=document.getElementById('kidsJuz');
- function chip(label,val){
-  var b=document.createElement('button');b.textContent=label;b.setAttribute('data-juz',val);
-  b.onclick=function(){kidsFilterJuz=val;renderKidsGrid();};
+function openKidsGroup(group){
+ kidsFilterJuz=group;
+ document.getElementById('kidsJuzTitle').textContent='🧒 '+kidsGroupName(group)+' — اختر سورة';
+ document.getElementById('kidsJuzDesc').textContent=group===-1?'ابدأ بالفاتحة وآية الكرسي وقصار السور، وردّد وراء الشيخ الحصري حتى تحفظ.':(group===0?'كل سور القرآن الكريم وآية الكرسي في مكان واحد، اختر سورة وابدأ الحفظ على السبورة.':'هذه سور '+kidsGroupName(group)+' فقط. اختر سورة وابدأ الحفظ على السبورة.');
+ document.getElementById('kidsJuzBack').textContent='→ العودة لقائمة الأجزاء';
+ renderKidsGrid();
+ show('kidsJuzView');
+}
+function renderKidsSearch(){
+ var results=document.getElementById('kidsSearchResults');
+ var count=document.getElementById('kidsSearchCount');
+ var options=document.getElementById('kidsOptionsWrap');
+ results.innerHTML='';
+ if(!kidsQuery){
+  results.style.display='none';
+  count.style.display='none';
+  options.style.display='block';
+  return;
+ }
+ options.style.display='none';
+ results.style.display='grid';
+ count.style.display='block';
+ var shown=0;
+ KIDS_LIST.forEach(function(item){
+  if(!kidsMatchesQuery(item))return;
+  shown++;
+  results.appendChild(kidsCard(item,'→ العودة لنتائج البحث'));
+ });
+ if(!shown)results.innerHTML='<div class="kids-empty">لا توجد سورة مطابقة لبحثك هنا 🌿<br>جرّب اسمًا آخر أو رقم سورة آخر.</div>';
+ count.textContent='نتائج البحث: '+arNum(shown)+' من '+arNum(KIDS_LIST.length)+' بطاقة (١١٤ سورة وآية الكرسي)';
+}
+function resetKidsHome(){
+ kidsFilterJuz=null;kidsQuery='';
+ var input=document.getElementById('kidsSearch');
+ if(input)input.value='';
+ renderKidsSearch();
+}
+(function buildKidsOptions(){
+ var box=document.getElementById('kidsOptions');
+ function optionCard(icon,title,desc,group){
+  var b=document.createElement('button');b.className='card';
+  b.style.background=KIDS_GRADS[Math.abs(group)%KIDS_GRADS.length];
+  b.innerHTML='<div class="ico">'+icon+'</div><b>'+esc(title)+'</b><span>'+esc(desc)+'</span>';
+  b.onclick=function(){openKidsGroup(group);};
   box.appendChild(b);
  }
- chip('🌈 الكل',0);
- chip('⭐ قصار السور للبدء',-1);
- for(var j=1;j<=30;j++)chip('الجزء '+arNum(j),j);
+ function groupCount(group){return KIDS_LIST.filter(function(item){return kidsInGroup(item,group);}).length;}
+ optionCard('⭐','قصار السور للبدء','الفاتحة وآية الكرسي وقصار السور · '+arNum(groupCount(-1))+' بطاقة',-1);
+ optionCard('📖','كل السور','القرآن الكريم كاملًا وآية الكرسي · '+arNum(groupCount(0))+' بطاقة',0);
+ for(var j=1;j<=30;j++){
+  optionCard('🌈','الجزء '+arNum(j),arNum(groupCount(j))+' بطاقة للحفظ في هذا الجزء',j);
+ }
  document.getElementById('kidsSearch').addEventListener('input',function(){
-  kidsQuery=this.value.trim();renderKidsGrid();
+  kidsQuery=this.value.trim();renderKidsSearch();
  });
- renderKidsGrid();
+ renderKidsSearch();
 })();
 function loadKidsText(item,token){
  kids.loading=true;kids.loadError=false;renderKidsAyah();
@@ -942,10 +1004,11 @@ function loadKidsText(item,token){
   kids.loading=false;kids.loadError=true;renderKidsAyah();
  });
 }
-function openKids(item){
+function openKids(item,backLabel){
  stopKids();
  kids.item=item;kids.idx=0;kids.repDone=0;kids.finished=false;kids.loadError=false;
  var token=++kids.loadToken;
+ document.getElementById('kidsLessonBack').textContent=backLabel||'→ العودة لاختيار سورة';
  document.getElementById('kidsTitle').textContent='🧒 '+(item.label||('سورة '+SURAHS[item.surah-1]))+' — هيا نحفظ معًا';
  document.getElementById('kidsStars').style.display='none';
  if(item.ayah===255){
