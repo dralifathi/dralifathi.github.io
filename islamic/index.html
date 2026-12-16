@@ -135,7 +135,9 @@ function openCat(c){
 var currentText='';
 function openIssue(i){
  var c=CATS.find(function(x){return x.id===i.cat;});
+ var VIDS=["salah-sahw", "salah-istikhara", "salah-safar", "siyam-qada-ramadan", "zakah-fitr", "parents-kindness", "modern-ghiba-namima-social", "salah-witr", "siyam-laylat-qadr", "janazah-prayer", "modern-envy-ruqyah", "kinship-ties"];
  var h='<h2>'+esc(i.title)+'</h2>';
+ if(VIDS.indexOf(i.id)>=0)h+='<video controls preload="metadata" playsinline style="width:100%;border-radius:18px;margin:14px 0;background:#000" src="videos/'+i.id+'.mp4"></video><p style="text-align:center;font-weight:800;color:#0d5c63">🎬 فيديو مختصر للحكم · إعداد: دكتور علي فتحي</p>';
  h+='<p><b>السؤال:</b> '+esc(i.q)+'</p>';
  h+='<div class="ruling">الحكم باختصار: '+esc(i.ruling)+'</div>';
  h+=paras(i.explain);
