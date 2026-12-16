@@ -1150,7 +1150,7 @@ function openArticle(id){
     a.myths.map(function(m){return '<div class="myth"><p><b>خرافة:</b> '+m[0]+'</p><p class="truth"><b>الحقيقة:</b> '+m[1]+"</p></div>"}).join("")+
     '<div class="reader-foot">🌿 هذا المقال للتثقيف والدعم النفسي العام ولا يقدّم تشخيصًا لحالتك. لو وجدت نفسك في هذه العلامات وكانت تؤثر على حياتك، تحدث مع مختص — وجرّب <a href="#tools">أدوات التهدئة العملية</a> في المنصة.</div>'+
     "</div>";
-  var r=$("#reader");r.classList.add("open");r.scrollTop=0;
+  var r=$("#reader");if(!r.classList.contains("open")&&window.__musePush)window.__musePush("reader");r.classList.add("open");r.scrollTop=0;
   document.body.style.overflow="hidden";
 }
 document.addEventListener("click",function(e){
@@ -1376,7 +1376,7 @@ document.addEventListener('click',function(e){
  document.getElementById('catCards').innerHTML=list.map(function(a){
    return '<button data-open="'+a.id+'" style="text-align:right;background:#fff;border:1px solid #e3e8ea;border-radius:22px;padding:22px;cursor:pointer;font-family:inherit;box-shadow:0 8px 24px rgba(10,37,64,.06)"><div style="font-size:30px">'+(a.glyph||'🌿')+'</div><div style="font-size:19px;font-weight:800;color:#0a2540;margin:8px 0">'+a.title+'</div><div style="color:#5a6b72;line-height:1.8">'+a.desc+'</div><div style="margin-top:10px;font-weight:800;color:#0e5a6e">افتح الموضوع ←</div></button>';
  }).join('');
- var v=document.getElementById('catView');v.style.display='block';v.scrollTop=0;
+ var v=document.getElementById('catView');if(v.style.display!=='block'&&window.__musePush)window.__musePush('catView');v.style.display='block';v.scrollTop=0;
  document.body.style.overflow='hidden';
 });
 document.getElementById('catBack').addEventListener('click',function(){
@@ -1384,5 +1384,17 @@ document.getElementById('catBack').addEventListener('click',function(){
  document.body.style.overflow='';
  var m=document.getElementById('main-cats');if(m)m.scrollIntoView({behavior:'instant'});
 });
+</script><script>
+(function(){
+ var stack=[];
+ function push(name){stack.push(name);try{history.pushState({museStep:name},'',location.href)}catch(e){}}
+ window.__musePush=push;
+ window.addEventListener('popstate',function(){
+   var name=stack.pop();
+   if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
+   else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
+   else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+ });
+})();
 </script></body>
 </html>

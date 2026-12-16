@@ -1348,7 +1348,7 @@ function openLesson(id){
      item.opts.map((o,oi)=>'<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>').join("")+
      '</div><div class="feedback" id="fb-'+qi+'"></div></div>').join("")+
    '<div class="score-line" id="lessonScore"></div></div>';
-  overlay.classList.add("open");
+  if(!overlay.classList.contains("open")&&window.__musePush)window.__musePush("lesson");overlay.classList.add("open");
   overlay.scrollTop=0;
   document.body.style.overflow="hidden";
   $("#closeLesson").focus();
@@ -1451,6 +1451,18 @@ document.addEventListener("click",e=>{
  });
  box.addEventListener('click',function(){box.className='ts-results'});
  document.addEventListener('click',function(e){if(!e.target.closest('.top-search'))box.className='ts-results'});
+})();
+</script><script>
+(function(){
+ var stack=[];
+ function push(name){stack.push(name);try{history.pushState({museStep:name},'',location.href)}catch(e){}}
+ window.__musePush=push;
+ window.addEventListener('popstate',function(){
+   var name=stack.pop();
+   if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
+   else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
+   else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+ });
 })();
 </script></body>
 </html>
