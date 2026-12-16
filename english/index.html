@@ -108,6 +108,20 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 .ex.kid-ex{border:0}
 .ex.kid-ex .en{font-size:27px}
 .pic-circle{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:58px;margin:0 auto 10px;box-shadow:0 10px 22px rgba(30,58,138,.18);border:4px solid rgba(255,255,255,.9)}
+.word-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.word-actions .speak{margin-top:0;padding:9px 18px}
+.speak.spell-btn{background:linear-gradient(120deg,#7c3aed,#2563eb);box-shadow:0 8px 18px rgba(124,58,237,.35)}
+.spell-box{display:none;direction:ltr;margin-top:12px;padding:12px 8px 10px;background:rgba(255,255,255,.86);border:2px dashed #a78bfa;border-radius:18px}
+.spell-box.show{display:block}
+.spell-letters{display:flex;justify-content:center;gap:6px;direction:ltr}
+.spell-letter{flex:1 1 0;max-width:44px;min-width:0;height:48px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#fff;border:3px solid #c4b5fd;color:#5b21b6;font-size:28px;font-weight:900;line-height:1;opacity:.42;transform:scale(.94);transition:opacity .18s ease,transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.spell-box.long .spell-letter{height:42px;font-size:20px;border-radius:10px}
+.spell-letter.done{opacity:.88;background:#ede9fe}
+.spell-letter.active{opacity:1;background:linear-gradient(135deg,#f59e0b,#db2777);border-color:#fff;color:#fff;transform:translateY(-4px) scale(1.1);box-shadow:0 10px 20px rgba(219,39,119,.35)}
+.spell-box.all{border-color:#22c55e;background:#f0fdf4}
+.spell-box.all .spell-letter{opacity:1;background:linear-gradient(135deg,#10b981,#0d9488);border-color:#fff;color:#fff;transform:scale(1.03);box-shadow:0 8px 16px rgba(16,185,129,.28)}
+.spell-word{margin-top:9px;color:#1e3a8a;font-size:23px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:380px){.word-actions .speak{padding:9px 14px;font-size:14.5px}.spell-letter{height:44px;font-size:24px}.spell-box.long .spell-letter{font-size:17px}}
 </style>
 </head>
 <body>
@@ -244,7 +258,7 @@ function sayItems(text){
    items.push({tts:sent.slice(0,cut+1)});sent=sent.slice(cut+1)}
   if(sent)items.push({tts:sent})});
  return items}
-function stopSpeaking(){speakToken++;
+function stopSpeaking(){clearSpelling(true);speakToken++;
  if(watchTimer){clearTimeout(watchTimer);watchTimer=null}
  if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null}
  if(audioEl){try{audioEl.pause()}catch(e){}audioEl=null}
@@ -262,6 +276,7 @@ function playItems(items){
   if(token!==speakToken)return;
   if(i>=items.length)return;
   var it=items[i++];
+  if(it.onStart){try{it.onStart()}catch(e){}}
   if(it.pause){setTimeout(next,it.pause);return}
   if(it.audio){
    audioEl=new Audio(it.audio);audioEl.preload="auto";
@@ -295,11 +310,80 @@ function playItems(items){
  /* after cancel() Android Chrome needs a beat, otherwise the new utterance is dropped/cut */
  if(busy)setTimeout(next,140);else next();
 }
-function speak(text){playItems(sayItems(text))}
-function speakAll(texts){var items=[];
+function speak(text){clearSpelling(true);playItems(sayItems(text))}
+function speakAll(texts){clearSpelling(true);var items=[];
  texts.forEach(function(t,idx){if(idx)items.push({pause:450});
   sayItems(t).forEach(function(it){items.push(it)})});
  playItems(items)}
+
+/* ---- spelling: hear and see each letter, then the whole word ---- */
+var LETTER_NAMES={A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"ef",G:"jee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"el",M:"em",N:"en",O:"oh",P:"pee",Q:"cue",R:"ar",S:"ess",T:"tee",U:"you",V:"vee",W:"double you",X:"ex",Y:"why",Z:"zee"};
+var activeSpellBox=null;
+function spellWordFrom(text){
+ var raw=String(text||"").trim().replace(/^[^A-Za-z]+/,"").trim();
+ var lm=raw.match(/^[A-Z]\s+[a-z]\s*[—–-]\s*([A-Za-z]+)$/);
+ if(lm)return lm[1];
+ if(/^[A-Za-z][A-Za-z'-]*$/.test(raw))return raw.replace(/['-]/g,"");
+ return "";
+}
+function wordActions(text,spellText,showWord){
+ var w=spellWordFrom(spellText||text);
+ return '<div class="word-actions"><button class="speak" data-say="'+esc(text)+'">🔊 استمع</button>'
+  +(w?'<button class="speak spell-btn" data-spell="'+esc(w)+'">🔡 تهجئة'+(showWord?' <span dir="ltr">'+esc(w)+'</span>':'')+'</button>':'')
+  +'</div>'+(w?'<div class="spell-box" aria-live="polite"></div>':'');
+}
+function clearSpelling(hide){
+ if(!activeSpellBox)return;
+ activeSpellBox.classList.remove("all");
+ activeSpellBox.querySelectorAll(".spell-letter").forEach(function(x){x.classList.remove("active","done")});
+ if(hide)activeSpellBox.classList.remove("show");
+ activeSpellBox=null;
+}
+function spellWord(word,box){
+ var w=spellWordFrom(word);
+ if(!w||!box)return;
+ var sameBox=(activeSpellBox===box);
+ clearSpelling(!sameBox);
+ activeSpellBox=box;
+ var letters=w.toUpperCase().split("");
+ box.className="spell-box show"+(letters.length>8?" long":"");
+ box.innerHTML='<div class="spell-letters">'
+  +letters.map(function(ch){return '<span class="spell-letter">'+ch+'</span>'}).join("")
+  +'</div><div class="spell-word">'+letters.join("-")+'</div>';
+ var cells=box.querySelectorAll(".spell-letter");
+ var items=letters.map(function(ch,idx){
+  return {tts:LETTER_NAMES[ch]+".",onStart:function(){
+   if(activeSpellBox!==box)return;
+   cells.forEach(function(cell,j){
+    cell.classList.toggle("active",j===idx);
+    cell.classList.toggle("done",j<idx);
+   });
+  }};
+ });
+ items.push({pause:260});
+ var key=w.toLowerCase();
+ var whole=WORD_AUDIO[key]?{audio:WORD_AUDIO[key],word:key}:{tts:w+"." };
+ whole.onStart=function(){
+  if(activeSpellBox!==box)return;
+  cells.forEach(function(cell){cell.classList.remove("active","done")});
+  box.classList.add("all");
+  box.querySelector(".spell-word").textContent=letters.join("-")+" = "+w+" ⭐";
+ };
+ items.push(whole);
+ playItems(items);
+}
+function bindWordActions(scope){
+ if(!scope)return;
+ scope.querySelectorAll("[data-say]").forEach(function(b){
+  b.addEventListener("click",function(){speak(b.dataset.say)});
+ });
+ scope.querySelectorAll("[data-spell]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var card=b.closest(".ex");
+   spellWord(b.dataset.spell,card?card.querySelector(".spell-box"):null);
+  });
+ });
+}
 
 /* navigation: one history entry per view, back = one step */
 var stack=[];
@@ -364,12 +448,13 @@ function openLesson(id){var l=LESSONS.filter(function(x){return x.id===id})[0];i
   +'<div class="explain">💡 '+esc(l.explain)+'</div>'
   +'<h3 class="sec-title">📝 أمثلة مع النطق والمعنى</h3><div class="examples">'
   +l.examples.map(function(e,i){
-    if(l.stage==="found")return '<div class="ex kid-ex" style="background:'+KID_BGS[i%KID_BGS.length]+'"><div class="pic-circle">'+picFor(e.en)+'</div><div class="en">'+esc(e.en)+'</div><div class="pron">🔊 '+esc(e.pron)+'</div><div class="ar">'+esc(e.ar)+'</div><button class="speak" data-say="'+esc(e.en)+'">🔊 استمع</button></div>';
+    if(l.stage==="found")return '<div class="ex kid-ex" style="background:'+KID_BGS[i%KID_BGS.length]+'"><div class="pic-circle">'+picFor(e.en)+'</div><div class="en">'+esc(e.en)+'</div><div class="pron">🔊 '+esc(e.pron)+'</div><div class="ar">'+esc(e.ar)+'</div>'+wordActions(e.en)+'</div>';
+    if(l.stage==="vocab")return '<div class="ex"><div class="en">'+esc(e.en)+'</div><div class="pron">🔊 '+esc(e.pron)+'</div><div class="ar">'+esc(e.ar)+'</div>'+wordActions(e.en)+'</div>';
     return '<div class="ex"><div class="en">'+esc(e.en)+'</div><div class="pron">🔊 '+esc(e.pron)+'</div><div class="ar">'+esc(e.ar)+'</div><button class="speak" data-say="'+esc(e.en)+'">🔊 استمع</button></div>'}).join("")
   +'</div><button class="listen-all" id="listenAll">🎧 استمع لكل الأمثلة</button>'
   +'<h3 class="sec-title">✏️ تدريب تفاعلي</h3><div class="quiz" id="lessonQuiz"></div>';
  $("lessonBody").innerHTML=html;
- document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(){speak(b.dataset.say)})});
+ bindWordActions($("lessonBody"));
  $("listenAll").addEventListener("click",function(){speakAll(l.examples.map(function(e){return e.en}))});
  runQuiz($("lessonQuiz"),l.quiz.map(function(q){return {q:q.q,options:[q.correct].concat(q.wrong),answer:0}}),
    function(){markDone(l.id)});
@@ -496,13 +581,13 @@ var SONGS=[
  {id:"song-days",icon:"📅",title:"نشيد أيام الأسبوع",en:"Days Song",lines:["Sunday, Monday, Tuesday too","Wednesday, Thursday, just for you","Friday, Saturday, hooray!","Seven days in every week!"]}
 ];
 var STORIES=[
- {id:"story-cat",icon:"🐱",title:"القطة السعيدة",en:"The Happy Cat",lines:[["🐱","The cat is small."],["🥛","The cat likes milk."],["⚽","The cat plays with a ball."],["😊","The cat is happy!"]],
+ {id:"story-cat",icon:"🐱",title:"القطة السعيدة",en:"The Happy Cat",lines:[["🐱","The cat is small.","cat"],["🥛","The cat likes milk.","milk"],["⚽","The cat plays with a ball.","ball"],["😊","The cat is happy!","happy"]],
   quiz:{q:"ماذا تحب القطة؟",options:["milk","fish","bread"],answer:0}},
- {id:"story-bird",icon:"🐦",title:"العصفور الصغير",en:"The Little Bird",lines:[["🐦","The bird is little."],["🌳","The bird is in the tree."],["🎵","The bird can sing."],["☀️","The bird is happy in the sun."]],
+ {id:"story-bird",icon:"🐦",title:"العصفور الصغير",en:"The Little Bird",lines:[["🐦","The bird is little.","bird"],["🌳","The bird is in the tree.","tree"],["🎵","The bird can sing.","sing"],["☀️","The bird is happy in the sun.","sun"]],
   quiz:{q:"أين العصفور؟",options:["in the tree","in the house","in the car"],answer:0}},
- {id:"story-ball",icon:"🔴",title:"كرتي الحمراء",en:"My Red Ball",lines:[["🔴","I have a red ball."],["⚽","The ball is big."],["🏃","I run and play."],["😄","I love my ball!"]],
+ {id:"story-ball",icon:"🔴",title:"كرتي الحمراء",en:"My Red Ball",lines:[["🔴","I have a red ball.","red"],["⚽","The ball is big.","big"],["🏃","I run and play.","play"],["😄","I love my ball!","love"]],
   quiz:{q:"ما لون الكرة؟",options:["red","blue","green"],answer:0}},
- {id:"story-elephant",icon:"🐘",title:"الفيل الطيب",en:"The Kind Elephant",lines:[["🐘","The elephant is big."],["💧","The elephant likes water."],["🐭","The mouse is small."],["❤️","The elephant is kind."]],
+ {id:"story-elephant",icon:"🐘",title:"الفيل الطيب",en:"The Kind Elephant",lines:[["🐘","The elephant is big.","elephant"],["💧","The elephant likes water.","water"],["🐭","The mouse is small.","mouse"],["❤️","The elephant is kind.","kind"]],
   quiz:{q:"كيف الفيل؟",options:["kind","angry","sad"],answer:0}}
 ];
 function kidHead(icon,title,en){return '<div class="lesson-head" style="background:linear-gradient(120deg,#f59e0b,#db2777)"><div class="ico">'+icon+'</div><h2>'+title+'</h2><span class="en">'+en+'</span></div>'}
@@ -652,9 +737,9 @@ function openFlash(key){
   +'<div class="examples" style="margin-top:18px">'
   +f.words.map(function(w,i){return '<div class="ex kid-ex" style="background:'+KID_BGS[i%KID_BGS.length]+'"><div class="pic-circle">'+w[0]+'</div>'
    +'<div class="en">'+esc(w[1])+'</div><div class="pron">🔊 '+esc(w[2])+'</div><div class="ar">'+esc(w[3])+'</div>'
-   +'<button class="speak" data-say="'+esc(w[1])+'">🔊 استمع</button></div>'}).join("")
+   +wordActions(w[1])+'</div>'}).join("")
   +'</div><button class="listen-all" id="flashAll">🎧 استمع لكل الكلمات</button>';
- document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(){speak(b.dataset.say)})});
+ bindWordActions($("gameBody"));
  $("flashAll").addEventListener("click",function(){speakAll(f.words.map(function(w){return w[1]}))});
  openView("gameView");
 }
@@ -691,11 +776,11 @@ function openStory(id){
  $("uniqueBody").innerHTML=kidHead(st.icon,st.title,st.en)
   +'<div class="examples" style="margin-top:18px">'
   +st.lines.map(function(l,i){return '<div class="ex kid-ex" style="background:'+KID_BGS[i%KID_BGS.length]+'"><div class="pic-circle">'+l[0]+'</div>'
-   +'<div class="en">'+esc(l[1])+'</div><button class="speak" data-say="'+esc(l[1])+'">🔊 استمع</button></div>'}).join("")
+   +'<div class="en">'+esc(l[1])+'</div>'+wordActions(l[1],l[2],true)+'</div>'}).join("")
   +'</div><button class="listen-all" id="storyAll">🎧 استمع للقصة كاملة</button>'
   +'<h3 class="sec-title">✏️ سؤال الفهم</h3><div class="quiz" id="storyQuiz"></div>'
   +'<p style="text-align:center;font-weight:900;color:#0d9488;margin-top:18px">إعداد: دكتور علي فتحي</p>';
- document.querySelectorAll("[data-say]").forEach(function(b){b.addEventListener("click",function(){speak(b.dataset.say)})});
+ bindWordActions($("uniqueBody"));
  $("storyAll").addEventListener("click",function(){speakAll(st.lines.map(function(l){return l[1]}))});
  runQuiz($("storyQuiz"),[st.quiz],null);
  openView("uniqueView");
