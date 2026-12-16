@@ -835,7 +835,7 @@ function newQuestion(){
 function openGame(g){
   state.game=g;
   $("fgTitle").textContent=TITLES[g];
-  $("fgPanel").classList.add("on");
+  $("fgPanel").classList.add("on");$("fgMenu").style.display="none";
   newQuestion();
   $("fgPanel").scrollIntoView({behavior:"instant",block:"start"});
 }
@@ -850,7 +850,7 @@ $("fgReset").addEventListener("click",function(){
   newQuestion();setFeed("بدأنا من جديد! بالتوفيق يا بطل 🌈",true);
 });
 $("fgClose").addEventListener("click",function(){
-  $("fgPanel").classList.remove("on");state.game=null;
+  $("fgPanel").classList.remove("on");$("fgMenu").style.display="";state.game=null;
   try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
   $("fgMenu").scrollIntoView({behavior:"instant",block:"start"});
 });
