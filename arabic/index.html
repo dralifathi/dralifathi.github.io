@@ -389,7 +389,18 @@ window.addEventListener('load',function(){
     var lessonsEl=document.getElementById('gradeLessons');
     lessonsEl.innerHTML=(label==='مرحلة التأسيس'?'<button id="foundationGamesBtn" style="display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(132,58,90,.35);margin-bottom:22px">🎮 الألعاب التفاعلية التعليمية لمرحلة التأسيس</button>':'');
     var gb=document.getElementById('foundationGamesBtn');
-    if(gb)gb.onclick=function(){document.getElementById('gradeView').style.display='none';document.getElementById('stageView').style.display='none';document.body.style.overflow='';var g=document.getElementById('foundation-games');if(g)g.scrollIntoView({behavior:'smooth'});};
+    if(gb)gb.onclick=function(){
+      var g=document.getElementById('foundation-games');
+      var host=document.getElementById('gamesHost');
+      if(!host){host=document.createElement('section');host.id='gamesHost';host.style.cssText='display:none;position:fixed;inset:0;z-index:295;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
+        host.innerHTML='<div class="wrap"><button id="gamesBack" style="position:sticky;top:12px;z-index:310;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;margin-bottom:16px">→ العودة لمرحلة التأسيس</button><div id="gamesSlot"></div></div>';
+        document.body.appendChild(host);
+        document.getElementById('gamesBack').onclick=function(){host.style.display='none';};
+      }
+      document.getElementById('gamesSlot').appendChild(g);
+      if(window.__musePush)window.__musePush('gamesHost');
+      host.style.display='block';host.scrollTop=0;
+    };
     var grid=document.createElement('div');
     grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;justify-items:center';
     items.forEach(function(it){
@@ -1778,7 +1789,7 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
+   else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow='';var c=document.querySelector('[data-close-lesson],.lesson-close');}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){document.getElementById('stageView').style.display='none';document.body.style.overflow='';var e=document.getElementById('easy');if(e)e.scrollIntoView({behavior:'instant'});});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){document.getElementById('gradeView').style.display='none';});</script></body>
