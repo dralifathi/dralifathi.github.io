@@ -425,13 +425,13 @@ window.addEventListener('load',function(){
     var lessonsEl=document.getElementById('stageLessons');
     lessonsEl.innerHTML='<h3 style="margin:0 0 6px">📚 دروس '+label+'</h3><p style="line-height:1.9;margin:0 0 16px">اضغط أي درس لفتحه مباشرة بالشرح والتدريبات:</p>';
     var grid=document.createElement('div');
-    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px';
+    grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;justify-items:center';
     items.forEach(function(it){
       var title=it[1];
       var lesson=(typeof LESSONS!=='undefined')?LESSONS.find(function(l){return l.title===title;}):null;
       var b=document.createElement('button');
       var grads=['linear-gradient(135deg,#0a2540,#0e5a6e)','linear-gradient(135deg,#843a5a,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#c98a2d)','linear-gradient(135deg,#35506e,#5b7fa6)','linear-gradient(135deg,#4a3a7a,#6d5aa8)'];
-      b.style.cssText='background:'+grads[title.length%grads.length]+';color:#fff;border:0;border-radius:22px;padding:24px 20px;text-align:center;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(10,37,64,.16)';
+      b.style.cssText='background:'+grads[title.length%grads.length]+';color:#fff;border:0;border-radius:50%;width:210px;height:210px;padding:24px 20px;text-align:center;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(10,37,64,.16);display:flex;flex-direction:column;align-items:center;justify-content:center';
       b.innerHTML='<div style="font-size:32px">📖</div><b style="font-size:18px;line-height:1.8">'+title+'</b><br><span style="font-weight:800">درس جاهز — افتح الآن ←</span>';
       if(lesson)b.setAttribute('data-open-lesson',lesson.id);
       grid.appendChild(b);
