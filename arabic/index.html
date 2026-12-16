@@ -731,7 +731,7 @@ function bindOptions(opts,onRight){
       if(o.right){
         state.answered=true;b.classList.add("fg-right");
         btns.forEach(function(x){x.disabled=true});
-        award();setFeed(pick(PRAISE),true);speak("أحسنت يا بطل، إجابة صحيحة");
+        award();setFeed(pick(PRAISE)+" ⏭️ السؤال اللي بعده...",true);speak("أحسنت يا بطل، إجابة صحيحة");setTimeout(function(){if(state.game)newQuestion()},1400);
         if(onRight)onRight();
       }else{
         b.classList.add("fg-wrong");b.disabled=true;
@@ -786,7 +786,7 @@ function newQuestion(){
         if(built.length===letters.length){
           if(built.join("")===item.word){
             state.answered=true;award();
-            setFeed(pick(PRAISE)+" الكلمة هي: "+item.word,true);
+            setFeed(pick(PRAISE)+" الكلمة هي: "+item.word+" ⏭️ السؤال اللي بعده...",true);setTimeout(function(){if(state.game)newQuestion()},1600);
             speak("أحسنت يا بطل، الكلمة هي "+item.word);
           }else{
             setFeed("قريب! امسح ورتّب الحروف مرة أخرى 💪",false);speak("حاول مرة أخرى");
@@ -1080,7 +1080,8 @@ function play(){
 function win(why){
  stars++;points+=10;upd();
  var f=document.getElementById('sgFeed');
- f.textContent='🎉 أحسنت! إجابة صحيحة +١٠ نقاط. '+why;f.style.color='#0d7a4a';
+ f.textContent='🎉 أحسنت! إجابة صحيحة +١٠ نقاط. '+why+' ⏭️ السؤال اللي بعده...';f.style.color='#0d7a4a';
+ setTimeout(function(){qi++;play()},1600);
 }
 showStages();upd();
 })();
