@@ -43,7 +43,7 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.85;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 h1,h2,h3,h4{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
@@ -1261,7 +1261,7 @@ $("#moodSubmit").addEventListener("click",function(){
   var r=$("#moodResult");
   r.innerHTML="<h4>"+title+"</h4><ul>"+tips.map(function(t){return "<li>"+t+"</li>"}).join("")+
     '</ul><p class="note">تذكير: هذه الاقتراحات دعم عام بناءً على إجاباتك، وليست تشخيصًا لحالتك النفسية.</p>';
-  r.classList.add("show");r.scrollIntoView({behavior:"smooth",block:"nearest"});
+  r.classList.add("show");r.scrollIntoView({behavior:"instant",block:"nearest"});
 });
 /* thought record */
 function thoughtText(){

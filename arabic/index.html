@@ -75,7 +75,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:17px;line-height:1.75;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,.head-font{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;line-height:1.35}
@@ -837,7 +837,7 @@ function openGame(g){
   $("fgTitle").textContent=TITLES[g];
   $("fgPanel").classList.add("on");
   newQuestion();
-  $("fgPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  $("fgPanel").scrollIntoView({behavior:"instant",block:"start"});
 }
 root.querySelectorAll("[data-fg-game]").forEach(function(b){
   b.addEventListener("click",function(){openGame(b.getAttribute("data-fg-game"))});
@@ -852,7 +852,7 @@ $("fgReset").addEventListener("click",function(){
 $("fgClose").addEventListener("click",function(){
   $("fgPanel").classList.remove("on");state.game=null;
   try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){}
-  $("fgMenu").scrollIntoView({behavior:"smooth",block:"start"});
+  $("fgMenu").scrollIntoView({behavior:"instant",block:"start"});
 });
 $("fgSpeak").addEventListener("click",function(){speak()});
 updateScore();
@@ -1228,7 +1228,7 @@ GAMES.forEach(function(g){
   var b=document.createElement('button');b.className='btn btn-primary';b.textContent='العب الآن ▶';
   b.onclick=function(){start(g)};d.appendChild(b);menu.appendChild(d);
 });
-function start(g){cur=g;idx=0;score=0;box.style.display='block';box.scrollIntoView({behavior:'smooth'});show();}
+function start(g){cur=g;idx=0;score=0;box.style.display='block';box.scrollIntoView({behavior:'instant'});show();}
 function show(){
   answered=false;var q=cur.qs[idx];
   document.getElementById('gameTitle').textContent=cur.icon+' '+cur.title;
@@ -1261,7 +1261,7 @@ document.getElementById('gameNext').onclick=function(){
     this.style.display='none';
   }
 };
-document.getElementById('gameExit').onclick=function(){box.style.display='none';menu.scrollIntoView({behavior:'smooth'});};
+document.getElementById('gameExit').onclick=function(){box.style.display='none';menu.scrollIntoView({behavior:'instant'});};
 })();
 </script>
 
@@ -1798,10 +1798,10 @@ $("#readyChips").addEventListener("click",e=>{
 $("#loadMore").addEventListener("click",()=>{state.shown+=18;renderCards();});
 document.querySelectorAll("[data-stage]").forEach(b=>b.addEventListener("click",()=>{
   state.stage=b.dataset.stage;syncFilters();
-  document.getElementById("lessons").scrollIntoView({behavior:"smooth"});}));
+  document.getElementById("lessons").scrollIntoView({behavior:"instant"});}));
 document.querySelectorAll("[data-track]").forEach(b=>b.addEventListener("click",()=>{
   state.track=b.dataset.track;syncFilters();
-  document.getElementById("lessons").scrollIntoView({behavior:"smooth"});}));
+  document.getElementById("lessons").scrollIntoView({behavior:"instant"});}));
 
 /* Curriculum map */
 let mapGrade=3;
@@ -1890,7 +1890,7 @@ function renderPlacementResult(){
   $("#placementRetry").addEventListener("click",renderPlacementStart);
   $("#placementBrowse").addEventListener("click",()=>{
     state.stage=rec.stage;state.grade="all";state.track="all";state.ready="all";syncFilters();
-    document.getElementById("lessons").scrollIntoView({behavior:"smooth"});});
+    document.getElementById("lessons").scrollIntoView({behavior:"instant"});});
 }
 renderPlacementStart();
 
@@ -1950,7 +1950,7 @@ document.addEventListener("click",e=>{
   if(open){openLesson(open.dataset.openLesson);return;}
   const soon=e.target.closest("[data-soon]");
   if(soon){mapGrade=+soon.dataset.grade;renderMap();
-    document.getElementById("map").scrollIntoView({behavior:"smooth"});}
+    document.getElementById("map").scrollIntoView({behavior:"instant"});}
 });
 </script>
 
