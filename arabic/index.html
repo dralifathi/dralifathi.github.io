@@ -368,6 +368,17 @@ window.addEventListener('load',function(){
     if(view.style.display!=='block'&&window.__musePush)window.__musePush('stageView');
     view.style.display='block';view.scrollTop=0;document.body.style.overflow='hidden';
     var row=document.getElementById('stageGrades');row.innerHTML='';
+    var oldBtn=document.getElementById('stageGamesBtn');if(oldBtn)oldBtn.remove();
+    if(st.id!=='foundation'){var gb2=document.createElement('button');gb2.id='stageGamesBtn';gb2.textContent='🎮 الألعاب التفاعلية التعليمية لهذه المرحلة';
+    gb2.style.cssText='display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:20px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(132,58,90,.35);margin-bottom:22px';
+    gb2.onclick=function(){var g=document.getElementById('stage-games');var host=document.getElementById('gamesHost');
+      if(!host){host=document.createElement('section');host.id='gamesHost';host.style.cssText='display:none;position:fixed;inset:0;z-index:295;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
+      host.innerHTML='<div class="wrap"><button id="gamesBack" style="position:sticky;top:12px;z-index:310;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;margin-bottom:16px">→ العودة للمرحلة</button><div id="gamesSlot"></div></div>';
+      document.body.appendChild(host);document.getElementById('gamesBack').onclick=function(){host.style.display='none';};}
+      document.getElementById('gamesSlot').appendChild(g);
+      if(window.__musePush)window.__musePush('gamesHost');
+      host.style.display='block';host.scrollTop=0;};
+    row.parentNode.insertBefore(gb2,row);}
     st.grades.forEach(function(g){
       var b=document.createElement('button');
       b.textContent=GN[g]+(st.id==='primary'||st.id==='middle'||st.id==='secondary'?' الابتدائي'.replace('الابتدائي',g<=6?'الابتدائي':g<=9?'':'الثانوي'):'');
@@ -845,6 +856,233 @@ $("fgClose").addEventListener("click",function(){
 });
 $("fgSpeak").addEventListener("click",function(){speak()});
 updateScore();
+})();
+</script>
+
+<section id="stage-games" dir="rtl" style="max-width:1100px;margin:0 auto;padding:24px 16px 40px;font-family:inherit">
+<style>
+#stage-games .sg-head{text-align:center;margin-bottom:18px}
+#stage-games .sg-head h2{font-size:clamp(24px,4vw,34px);font-weight:900;color:#0a2540;margin:6px 0}
+#stage-games .sg-kicker{display:inline-block;background:#e6f2f2;color:#0d5c63;font-weight:800;border-radius:999px;padding:4px 16px;font-size:14px}
+#stage-games .sg-stars{font-size:18px;font-weight:900;color:#9a6414}
+#stage-games .sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+#stage-games .sg-card{border:0;border-radius:22px;padding:26px 20px;color:#fff;cursor:pointer;font-family:inherit;text-align:center;box-shadow:0 12px 28px rgba(10,37,64,.16)}
+#stage-games .sg-card .sg-ico{font-size:40px}
+#stage-games .sg-card .sg-t{font-size:20px;font-weight:900;margin:8px 0}
+#stage-games .sg-card .sg-d{opacity:.93;line-height:1.8;font-size:15px}
+#stage-games .sg-back{background:#0a2540;color:#fff;border:0;border-radius:999px;padding:11px 24px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;margin-bottom:16px}
+#stage-games .sg-play{background:#fff;border:1px solid #e3e8ea;border-radius:24px;padding:26px 22px;box-shadow:0 10px 30px rgba(10,37,64,.08);text-align:center}
+#stage-games .sg-q{font-size:clamp(19px,3vw,24px);font-weight:900;color:#0a2540;line-height:1.9;margin:10px 0 18px}
+#stage-games .sg-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#stage-games .sg-opt{border:2px solid #0e5a6e;background:#f4fafa;color:#0a2540;border-radius:16px;padding:16px 12px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.7}
+#stage-games .sg-opt.sg-ok{background:#0d7a4a;border-color:#0d7a4a;color:#fff}
+#stage-games .sg-opt.sg-bad{background:#fdecec;border-color:#c2502a;color:#8f3717}
+#stage-games .sg-tile{border:2px solid #843a5a;background:#fdf2f6;color:#0a2540;border-radius:14px;padding:13px 20px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;margin:5px}
+#stage-games .sg-tile.sg-used{opacity:.35;pointer-events:none}
+#stage-games .sg-built{min-height:56px;border:2px dashed #b9cdd6;border-radius:16px;padding:12px;font-size:19px;font-weight:900;color:#0a2540;margin-bottom:14px;line-height:1.9}
+#stage-games .sg-feed{font-size:17px;font-weight:800;min-height:30px;margin:16px 0 6px;line-height:1.8}
+#stage-games .sg-btn{background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit;margin:5px}
+#stage-games .sg-btn.sg-alt{background:#fff;color:#0a2540;border:2px solid #0a2540}
+</style>
+<div class="sg-head">
+<span class="sg-kicker">ألعاب كل مرحلة</span>
+<h2>🎮 الألعاب التعليمية لكل مرحلة</h2>
+<p style="line-height:1.9;color:#43565f;margin:0">اختر مرحلتك، ثم العب ألعابًا تناسب صفك: تصحيح فوري ونجوم ونقاط. إعداد: دكتور علي فتحي</p>
+<div class="sg-stars" id="sgStars">⭐ النجوم: ٠ · النقاط: ٠</div>
+</div>
+<div id="sgStages" class="sg-grid"></div>
+<div id="sgGames" style="display:none"></div>
+<div id="sgPlay" style="display:none"></div>
+</section>
+<script>
+(function(){
+var SG={
+primary:{name:'المرحلة الابتدائية',icon:'🎒',desc:'الصفوف من الأول إلى السادس: إملاء ومفردات ونحو بسيط وترتيب جمل',grad:'linear-gradient(135deg,#0d5c63,#12808a)',games:[
+{id:'p-imla',title:'تحدي الإملاء الصحيح',icon:'✏️',desc:'اختر الكتابة الصحيحة للكلمة',type:'mcq',qs:[
+{q:'ما الكتابة الصحيحة؟',opts:['مدرسة','مدرسه','مدرصه'],ans:0,why:'التاء المربوطة في آخر «مدرسة».'},
+{q:'ما الكتابة الصحيحة؟',opts:['شمسن','شمسًا','شمساً'],ans:1,why:'تنوين الفتح على الشين مع ألف بعده: شمسًا.'},
+{q:'ما الكتابة الصحيحة؟',opts:['كتاباً','كتابن','كتابًا'],ans:2,why:'تنوين الفتح يوضع على الحرف قبل الألف: كتابًا.'},
+{q:'ما الكتابة الصحيحة؟',opts:['هذا','هاذا','هذى'],ans:0,why:'«هذا» ألفها تنطق ولا تكتب.'},
+{q:'ما الكتابة الصحيحة؟',opts:['الّذي','الذي','اللذي'],ans:1,why:'«الذي» بلام واحدة مشددة نطقًا.'},
+{q:'ما الكتابة الصحيحة؟',opts:['مساءً','مسائن','مساءاً'],ans:0,why:'بعد الهمزة المتطرفة لا نضيف ألفًا: مساءً.'},
+{q:'ما الكتابة الصحيحة؟',opts:['قرأة','قراءة','قراأة'],ans:1,why:'الهمزة المتوسطة على السطر بعد الألف: قراءة.'},
+{q:'ما الكتابة الصحيحة؟',opts:['رءيس','رئيس','رأيس'],ans:1,why:'الهمزة المتوسطة على ياء: رئيس.'}]},
+{id:'p-vocab',title:'المفردات والمعاني',icon:'📚',desc:'اختر معنى الكلمة أو ضدها',type:'mcq',qs:[
+{q:'ما معنى كلمة «شجاع»؟',opts:['جبان','لا يخاف','سريع'],ans:1,why:'الشجاع لا يخاف ويقدم على الحق.'},
+{q:'ما ضد كلمة «كبير»؟',opts:['صغير','واسع','طويل'],ans:0,why:'ضد كبير: صغير.'},
+{q:'ما معنى «الغيث»؟',opts:['الريح','المطر','البرق'],ans:1,why:'الغيث هو المطر النافع.'},
+{q:'ما ضد «سعيد»؟',opts:['مسرور','حزين','نشيط'],ans:1,why:'ضد سعيد: حزين.'},
+{q:'ما معنى «يبني»؟',opts:['يهدم','يشيد ويقيم','يرسم'],ans:1,why:'يبني أي يشيد ويقيم البناء.'},
+{q:'ما مرادف «جميل»؟',opts:['قبيح','حسن','ضعيف'],ans:1,why:'جميل مرادفها حسن.'},
+{q:'ما معنى «الصدق»؟',opts:['قول الحق','اللعب','الصمت'],ans:0,why:'الصدق قول الحق ومطابقة الواقع.'},
+{q:'ما ضد «قريب»؟',opts:['بعيد','مجاور','سريع'],ans:0,why:'ضد قريب: بعيد.'}]},
+{id:'p-nahw',title:'نحو بسيط: الفاعل والمفعول',icon:'🧩',desc:'حدد الفاعل والمفعول به',type:'mcq',qs:[
+{q:'«كتبَ الطالبُ الدرسَ» ما الفاعل؟',opts:['الدرسَ','الطالبُ','كتبَ'],ans:1,why:'الطالب هو من قام بالكتابة.'},
+{q:'«كتبَ الطالبُ الدرسَ» ما المفعول به؟',opts:['الطالبُ','كتبَ','الدرسَ'],ans:2,why:'الدرس هو ما وقعت عليه الكتابة.'},
+{q:'«شربَ القطُّ اللبنَ» ما الفاعل؟',opts:['القطُّ','اللبنَ','شربَ'],ans:0,why:'القط هو من شرب.'},
+{q:'«زرعَ الفلاحُ القمحَ» ما المفعول به؟',opts:['الفلاحُ','القمحَ','زرعَ'],ans:1,why:'القمح هو ما زُرع.'},
+{q:'علامة رفع الفاعل المفرد هي…',opts:['الفتحة','الكسرة','الضمة'],ans:2,why:'الفاعل مرفوع وعلامة رفعه الضمة.'},
+{q:'علامة نصب المفعول به المفرد هي…',opts:['الفتحة','الضمة','السكون'],ans:0,why:'المفعول به منصوب وعلامة نصبه الفتحة.'},
+{q:'«قرأتْ سارةُ القصةَ» ما الفاعل؟',opts:['القصةَ','قرأتْ','سارةُ'],ans:2,why:'سارة هي من قرأت.'},
+{q:'«غسلتِ الأمُّ الصحونَ» ما المفعول به؟',opts:['الأمُّ','الصحونَ','غسلتِ'],ans:1,why:'الصحون هي ما غُسلت.'}]},
+{id:'p-order',title:'رتّب الجملة',icon:'🔤',desc:'اضغط الكلمات بالترتيب الصحيح',type:'order',qs:[
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['الطالبُ','يذاكرُ','درسَهُ'],why:'جملة فعلية: فعل وفاعل ومفعول به.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['العلمُ','نورٌ','يهدي','الناسَ'],why:'العلم نور يهدي الناس.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['تلعبُ','البنتُ','في','الحديقةِ'],why:'فعل وفاعل وجار ومجرور.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['الشمسُ','تشرقُ','في','الصباحِ'],why:'مبتدأ وخبر جملة فعلية.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['أحبُّ','قراءةَ','القصصِ','المفيدةِ'],why:'أحب قراءة القصص المفيدة.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['الماءُ','سرُّ','الحياةِ'],why:'جملة اسمية: مبتدأ وخبر ومضاف إليه.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['يكتبُ','الأديبُ','قصةً','جميلةً'],why:'يكتب الأديب قصة جميلة.'},
+{q:'رتّب الكلمات لتكوين جملة مفيدة',words:['الصدقُ','ينجي','صاحبَهُ','دائمًا'],why:'الصدق ينجي صاحبه دائمًا.'}]}
+]},
+middle:{name:'المرحلة المتوسطة / الإعدادية',icon:'📘',desc:'الصفوف من السابع إلى التاسع: نحو وبلاغة بسيطة ومفردات',grad:'linear-gradient(135deg,#35506e,#5b7fa6)',games:[
+{id:'m-nahw',title:'نحو: كان وإن والحال والتمييز',icon:'🧩',desc:'أسئلة نحو للمرحلة المتوسطة',type:'mcq',qs:[
+{q:'«كانَ الجوُّ صافيًا» ما خبر كان؟',opts:['الجوُّ','صافيًا','كانَ'],ans:1,why:'خبر كان منصوب: صافيًا.'},
+{q:'«إنَّ العلمَ نافعٌ» ما اسم إن؟',opts:['نافعٌ','العلمَ','إنَّ'],ans:1,why:'اسم إن منصوب: العلمَ.'},
+{q:'«جاءَ الطالبُ مسرعًا» ما الحال؟',opts:['الطالبُ','جاءَ','مسرعًا'],ans:2,why:'مسرعًا تبين هيئة الطالب وقت المجيء.'},
+{q:'«اشتريتُ كيلو أرزًا» ما التمييز؟',opts:['كيلو','أرزًا','اشتريتُ'],ans:1,why:'أرزًا يزيل إبهام الكيلو.'},
+{q:'«أصبحَ المريضُ معافًى» اسم أصبح هو…',opts:['معافًى','المريضُ','أصبحَ'],ans:1,why:'اسم أصبح مرفوع: المريضُ.'},
+{q:'«ليتَ الشبابَ عائدٌ» تفيد «ليت»…',opts:['التشبيه','التمني','الترجي'],ans:1,why:'ليت حرف تمنٍّ.'},
+{q:'«عادَ الجنديُّ منتصرًا» الحال صاحبها…',opts:['عادَ','منتصرًا','الجنديُّ'],ans:2,why:'صاحب الحال هو الجندي.'},
+{q:'«ازدادَ الطالبُ علمًا» ما التمييز؟',opts:['علمًا','الطالبُ','ازدادَ'],ans:0,why:'علمًا تمييز منصوب يوضح الازدياد.'}]},
+{id:'m-balagha',title:'بلاغة بسيطة: التشبيه',icon:'🌿',desc:'حدد أركان التشبيه وأنواعه',type:'mcq',qs:[
+{q:'«العلمُ كالنورِ في الهداية» المشبه هو…',opts:['النور','العلم','الهداية'],ans:1,why:'العلم هو المشبه، والنور المشبه به.'},
+{q:'«العلمُ كالنورِ» أداة التشبيه هي…',opts:['العلم','الكاف','النور'],ans:1,why:'الكاف أداة التشبيه.'},
+{q:'«الجنديُّ أسدٌ في الشجاعة» نوع التشبيه…',opts:['تام','بليغ','ضمني'],ans:1,why:'حذفت الأداة ووجه الشبه فهو بليغ.'},
+{q:'«وجهُها كالقمرِ ضياءً» وجه الشبه هو…',opts:['القمر','الوجه','الضياء'],ans:2,why:'وجه الشبه هو الضياء والإشراق.'},
+{q:'أركان التشبيه التام…',opts:['ثلاثة','أربعة','اثنان'],ans:1,why:'مشبه ومشبه به وأداة ووجه شبه.'},
+{q:'«كأنَّ الماءَ فضةٌ» أداة التشبيه…',opts:['الماء','فضة','كأن'],ans:2,why:'كأن حرف تشبيه ونصب.'},
+{q:'«الوقتُ كالسيفِ» المشبه به هو…',opts:['الوقت','السيف','الكاف'],ans:1,why:'شُبه الوقت بالسيف.'},
+{q:'التشبيه الذي حذفت منه الأداة ووجه الشبه يسمى…',opts:['مرسلًا','مجملًا','بليغًا'],ans:2,why:'التشبيه البليغ أبلغ الأنواع.'}]},
+{id:'m-vocab',title:'مفردات ومعانٍ',icon:'📚',desc:'معانٍ ومرادفات وأضداد متقدمة',type:'mcq',qs:[
+{q:'ما معنى «يستقصي»؟',opts:['يهمل','يبحث بدقة','يختصر'],ans:1,why:'يستقصي أي يبحث بتتبع ودقة.'},
+{q:'ما مرادف «الوئام»؟',opts:['الخصام','الوفاق','البعد'],ans:1,why:'الوئام هو الوفاق والمودة.'},
+{q:'ما ضد «الازدهار»؟',opts:['التقدم','الانحسار','الانتشار'],ans:1,why:'ضد الازدهار الانحسار والتراجع.'},
+{q:'ما معنى «مثابر»؟',opts:['كسول','مواظب لا يمل','متردد'],ans:1,why:'المثابر يواظب ويصبر على العمل.'},
+{q:'ما مرادف «يُجدي»؟',opts:['ينفع','يضر','يؤجل'],ans:0,why:'يجدي أي ينفع ويفيد.'},
+{q:'ما ضد «الغموض»؟',opts:['الوضوح','الخفاء','التعقيد'],ans:0,why:'ضد الغموض الوضوح.'},
+{q:'ما معنى «أفاضَ في الحديث»؟',opts:['اختصره','أطاله وأسهب فيه','قطعه'],ans:1,why:'أفاض أي توسع وأسهب.'},
+{q:'ما مرادف «الحصيف»؟',opts:['المتهور','الرشيد العاقل','الضعيف'],ans:1,why:'الحصيف رشيد محكم الرأي.'}]},
+{id:'m-irab',title:'إعراب وتحليل',icon:'🔍',desc:'أعرب الكلمات في الجمل',type:'mcq',qs:[
+{q:'«المؤمنونَ صادقونَ» علامة رفع «المؤمنون»…',opts:['الضمة','الواو','الألف'],ans:1,why:'جمع مذكر سالم يرفع بالواو.'},
+{q:'«رأيتُ المعلمينَ» علامة نصب «المعلمين»…',opts:['الفتحة','الياء','الكسرة'],ans:1,why:'جمع مذكر سالم ينصب بالياء.'},
+{q:'«سلمتُ على الطالبتينِ» علامة جر «الطالبتين»…',opts:['الياء','الكسرة','الألف'],ans:0,why:'المثنى يجر بالياء.'},
+{q:'«لن يهملَ المجتهدُ» علامة نصب «يهمل»…',opts:['حذف النون','الفتحة','السكون'],ans:1,why:'مضارع منصوب بلن وعلامته الفتحة.'},
+{q:'«لم يكتبْ الطالبُ» علامة جزم «يكتب»…',opts:['السكون','الفتحة','حذف حرف العلة'],ans:0,why:'مضارع مجزوم بلم وعلامته السكون.'},
+{q:'«الطالباتُ مجتهداتٌ» علامة رفع «الطالبات»…',opts:['الواو','الضمة','الألف'],ans:1,why:'جمع مؤنث سالم يرفع بالضمة.'},
+{q:'«إنَّ المهندسينَ بارعونَ» علامة نصب «المهندسين»…',opts:['الياء','الفتحة','الكسرة'],ans:0,why:'اسم إن جمع مذكر سالم ينصب بالياء.'},
+{q:'«حضرَ أخوكَ» علامة رفع «أخوك»…',opts:['الضمة','الواو','الألف'],ans:1,why:'من الأسماء الخمسة يرفع بالواو.'}]}
+]},
+secondary:{name:'المرحلة الثانوية',icon:'🎓',desc:'الصفوف من العاشر إلى الثاني عشر: بلاغة ونحو متقدم وأدب',grad:'linear-gradient(135deg,#4a3a7a,#6d5aa8)',games:[
+{id:'s-balagha',title:'بلاغة: استعارة وكناية وطباق',icon:'🌿',desc:'صور بيانية ومحسنات بديعية',type:'mcq',qs:[
+{q:'«ابتسمَ الصباحُ» الصورة البيانية…',opts:['تشبيه','استعارة مكنية','كناية'],ans:1,why:'شبه الصباح بإنسان يبتسم وحذف المشبه به.'},
+{q:'«فلانٌ طويلُ النجادِ» كناية عن…',opts:['طول القامة','الكرم','الشجاعة'],ans:0,why:'طول النجاد كناية عن طول القامة.'},
+{q:'«يضحكُ ويبكي» بين اللفظين…',opts:['جناس','طباق','سجع'],ans:1,why:'الجمع بين ضدين طباق.'},
+{q:'«رأيتُ أسدًا يخطبُ في الناس» الصورة…',opts:['استعارة تصريحية','تشبيه تام','كناية'],ans:0,why:'صرح بالمشبه به «أسدًا» وحذف المشبه.'},
+{q:'«فلانٌ كثيرُ الرمادِ» كناية عن…',opts:['الفقر','الكرم','الحزن'],ans:1,why:'كثرة الرماد من كثرة الطبخ للضيوف: كرم.'},
+{q:'«العلمُ في الصغرِ كالنقشِ على الحجرِ» الصورة…',opts:['استعارة','تشبيه','طباق'],ans:1,why:'تشبيه تام الأركان تقريبًا.'},
+{q:'«أشرقَ وجهُها فأظلمَ الحزنُ» بين «أشرق وأظلم»…',opts:['طباق','جناس','كناية'],ans:0,why:'ضدان في جملة واحدة: طباق.'},
+{q:'«نطقَ الحجرُ بالحقِّ» الصورة البيانية…',opts:['استعارة مكنية','تشبيه بليغ','سجع'],ans:0,why:'شبه الحجر بإنسان ينطق وحذف المشبه به.'}]},
+{id:'s-nahw',title:'نحو متقدم',icon:'🧩',desc:'أساليب ونحو للثانوية',type:'mcq',qs:[
+{q:'«ما أجملَ الصدقَ!» أسلوب…',opts:['مدح','تعجب','ذم'],ans:1,why:'ما أفعل صيغة تعجب قياسية.'},
+{q:'«نعمَ الخلقُ الصدقُ» أسلوب…',opts:['مدح','تعجب','نهي'],ans:0,why:'نعم فعل مدح جامد.'},
+{q:'«لا تهملْ واجبَكَ» «لا» هنا…',opts:['نافية','ناهية جازمة','زائدة'],ans:1,why:'لا الناهية تجزم المضارع.'},
+{q:'«حيثما تذهبْ تجدْ خيرًا» «حيثما»…',opts:['اسم شرط جازم','حرف جر','ظرف فقط'],ans:0,why:'حيثما اسم شرط جازم يجزم فعلين.'},
+{q:'«كادَ المطرُ ينهمرُ» خبر كاد…',opts:['المطر','جملة ينهمر','كاد'],ans:1,why:'خبر أفعال المقاربة جملة فعلية.'},
+{q:'«عسى اللهُ أن يفرجَ الكربَ» «عسى» فعل…',opts:['مقاربة','رجاء','شروع'],ans:1,why:'عسى من أفعال الرجاء.'},
+{q:'«لولا العلمُ لضلَّ الناسُ» «العلم» مبتدأ خبره…',opts:['محذوف وجوبًا','لضل','ظاهر'],ans:0,why:'بعد لولا يحذف الخبر وجوبًا.'},
+{q:'«إياكَ والكذبَ» أسلوب…',opts:['إغراء','تحذير','اختصاص'],ans:1,why:'إياك والكذب أسلوب تحذير.'}]},
+{id:'s-adab',title:'أدب ومفردات',icon:'📜',desc:'أدب عربي ومفردات راقية',type:'mcq',qs:[
+{q:'من أغراض الشعر الجاهلي…',opts:['المدح والهجاء والفخر','الرواية','المسرح'],ans:0,why:'المدح والهجاء والفخر والرثاء والغزل.'},
+{q:'المعلقات هي…',opts:['قصائد جاهلية مشهورة','كتب نثر','خطب أموية'],ans:0,why:'قصائد جاهلية طويلة مشهورة.'},
+{q:'ما معنى «الطلل» في الشعر الجاهلي؟',opts:['أثر الديار الباقي','الناقة','السيف'],ans:0,why:'الطلل ما بقي من آثار الديار.'},
+{q:'من شعراء العصر العباسي…',opts:['المتنبي','امرؤ القيس','عنترة'],ans:0,why:'المتنبي من كبار شعراء العباسيين.'},
+{q:'ما معنى «يهيم»؟',opts:['يشتد حبه','ينام','يسافر'],ans:0,why:'يهيم أي يشتد به الحب والشوق.'},
+{q:'الخطابة ازدهرت في العصر…',opts:['الأموي','الجاهلي فقط','الحديث فقط'],ans:0,why:'ازدهرت الخطابة السياسية في العصر الأموي.'},
+{q:'ما مرادف «الأريب»؟',opts:['العاقل الفطن','الجاهل','الكسول'],ans:0,why:'الأريب عاقل فطن حاذق.'},
+{q:'رائد المسرح الشعري العربي…',opts:['أحمد شوقي','حافظ إبراهيم','العقاد'],ans:0,why:'أحمد شوقي رائد المسرح الشعري.'}]},
+{id:'s-order',title:'رتّب البيت والجملة الأدبية',icon:'🔤',desc:'ترتيب عبارات أدبية ونحوية',type:'order',qs:[
+{q:'رتّب لتكوين جملة صحيحة',words:['إنَّ','العلمَ','نورٌ','يهدي','صاحبَهُ'],why:'إن العلم نور يهدي صاحبه.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['ما','أجملَ','الصدقَ','في','القولِ'],why:'أسلوب تعجب: ما أجمل الصدق في القول.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['حيثما','تزرعْ','الخيرَ','تحصدْ','الثمرَ'],why:'أسلوب شرط: حيثما تزرع الخير تحصد الثمر.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['كادَ','الصبحُ','يتنفسُ','بنورِهِ'],why:'كاد الصبح يتنفس بنوره.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['نعمَ','الرفيقُ','الكتابُ','في','الوحدةِ'],why:'أسلوب مدح: نعم الرفيق الكتاب في الوحدة.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['لولا','الأملُ','لضاقتِ','الحياةُ'],why:'لولا الأمل لضاقت الحياة.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['إياكَ','والتسويفَ','في','العملِ'],why:'أسلوب تحذير: إياك والتسويف في العمل.'},
+{q:'رتّب لتكوين جملة صحيحة',words:['عسى','الفرجُ','قريبًا','يأتي'],why:'عسى الفرج قريبًا يأتي.'}]}
+]}
+};
+var stars=0,points=0,curStage=null,curGame=null,qi=0,built=[];
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function upd(){document.getElementById('sgStars').textContent='⭐ النجوم: '+ar(stars)+' · النقاط: '+ar(points)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function showStages(){
+ document.getElementById('sgGames').style.display='none';
+ document.getElementById('sgPlay').style.display='none';
+ var el=document.getElementById('sgStages');el.style.display='grid';el.innerHTML='';
+ Object.keys(SG).forEach(function(k){var st=SG[k];
+  var b=document.createElement('button');b.className='sg-card';b.style.background=st.grad;
+  b.innerHTML='<div class="sg-ico">'+st.icon+'</div><div class="sg-t">'+st.name+'</div><div class="sg-d">'+st.desc+'</div>';
+  b.onclick=function(){curStage=k;showGames()};el.appendChild(b);});
+}
+function showGames(){
+ document.getElementById('sgStages').style.display='none';
+ document.getElementById('sgPlay').style.display='none';
+ var st=SG[curStage],el=document.getElementById('sgGames');el.style.display='block';
+ el.innerHTML='<button class="sg-back" id="sgBackStages">→ العودة للمراحل</button><div class="sg-grid" id="sgGameGrid"></div>';
+ document.getElementById('sgBackStages').onclick=showStages;
+ var grid=document.getElementById('sgGameGrid');
+ st.games.forEach(function(g,i){
+  var b=document.createElement('button');b.className='sg-card';b.style.background=st.grad;
+  b.innerHTML='<div class="sg-ico">'+g.icon+'</div><div class="sg-t">'+g.title+'</div><div class="sg-d">'+g.desc+'</div>';
+  b.onclick=function(){curGame=g;qi=0;play()};grid.appendChild(b);});
+}
+function play(){
+ document.getElementById('sgGames').style.display='none';
+ var el=document.getElementById('sgPlay');el.style.display='block';
+ var g=curGame,q=g.qs[qi%g.qs.length];built=[];
+ var html='<button class="sg-back" id="sgBackGames">→ العودة لألعاب المرحلة</button>'
+ +'<div class="sg-play"><div style="font-size:34px">'+g.icon+'</div>'
+ +'<div style="font-weight:900;color:#0d5c63">'+g.title+' · السؤال '+ar((qi%g.qs.length)+1)+' من '+ar(g.qs.length)+'</div>'
+ +'<div class="sg-q">'+q.q+'</div>';
+ if(g.type==='order'){
+  html+='<div class="sg-built" id="sgBuilt">اضغط الكلمات بالترتيب…</div><div id="sgTiles"></div>';
+ }else{
+  html+='<div class="sg-opts" id="sgOpts"></div>';
+ }
+ html+='<div class="sg-feed" id="sgFeed"></div>'
+ +'<button class="sg-btn" id="sgNext">سؤال جديد ←</button>'
+ +'<button class="sg-btn sg-alt" id="sgRestart">إعادة اللعبة</button></div>';
+ el.innerHTML=html;
+ document.getElementById('sgBackGames').onclick=showGames;
+ document.getElementById('sgNext').onclick=function(){qi++;play()};
+ document.getElementById('sgRestart').onclick=function(){qi=0;play()};
+ if(g.type==='order'){
+  var tiles=document.getElementById('sgTiles');
+  shuffle(q.words).forEach(function(w){
+   var b=document.createElement('button');b.className='sg-tile';b.textContent=w;
+   b.onclick=function(){b.classList.add('sg-used');built.push(w);
+    document.getElementById('sgBuilt').textContent=built.join(' ');
+    if(built.length===q.words.length){
+     if(built.join(' ')===q.words.join(' ')){win(q.why)}
+     else{document.getElementById('sgFeed').textContent='قريب! الترتيب الصحيح: '+q.words.join(' ')+' — '+q.why;document.getElementById('sgFeed').style.color='#8f3717'}
+    }};tiles.appendChild(b);});
+ }else{
+  var opts=document.getElementById('sgOpts');
+  q.opts.forEach(function(o,i){
+   var b=document.createElement('button');b.className='sg-opt';b.textContent=o;
+   b.onclick=function(){
+    if(i===q.ans){b.classList.add('sg-ok');win(q.why)}
+    else{b.classList.add('sg-bad');var f=document.getElementById('sgFeed');f.textContent='قريب! حاول مرة أخرى 🌿';f.style.color='#8f3717'}
+   };opts.appendChild(b);});
+ }
+}
+function win(why){
+ stars++;points+=10;upd();
+ var f=document.getElementById('sgFeed');
+ f.textContent='🎉 أحسنت! إجابة صحيحة +١٠ نقاط. '+why;f.style.color='#0d7a4a';
+}
+showStages();upd();
 })();
 </script>
 
