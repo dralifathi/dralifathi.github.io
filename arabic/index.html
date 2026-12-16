@@ -1337,7 +1337,7 @@ function openLesson(id){
   $("#lessonTitle").textContent=l.title;
   $("#lessonSub").textContent=l.desc+" إعداد: دكتور علي فتحي.";
   const answered={};
-  var VIDEOS={tanween:"videos/tanween.mp4"};
+  var VIDEOS={tanween:"videos/tanween.mp4",letters:"videos/letters.mp4","g1-letters":"videos/letters-pictures.mp4",nominal:"videos/nominal.mp4","g2-ta-marbuta-maftuha-ha":"videos/taa-marbuta-maftuha.mp4"};
   $("#lessonBody").innerHTML=
    (VIDEOS[l.id]?'<div class="lesson-video"><video controls preload="metadata" playsinline src="'+VIDEOS[l.id]+'"></video><div class="lv-cap">🎬 شاهد فيديو الدرس أولًا، أو اقرأ الشرح المكتوب أسفله — إعداد: دكتور علي فتحي</div></div>':"")+
    l.sections.map(sec=>'<div class="lesson-sec"><h3>'+sec.h+'</h3><p>'+sec.body+'</p>'+
