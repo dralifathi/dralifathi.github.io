@@ -388,7 +388,20 @@ body.arabic-open #subjects{display:none!important}
 .kids-canvas{background:#fff;border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(10,37,64,.12);text-align:center}
 .kids-canvas svg{width:min(92vw,480px);height:auto;touch-action:manipulation}
 .kids-canvas .paint{cursor:pointer}
-</style></head>
+</style>
+<style id="unified-opening-order">
+/* Unified opening order: photo, platform name, search, main sections; notes/contact below */
+header{position:static!important}
+.header-in{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important;padding-top:16px!important;padding-bottom:14px!important}
+header .wrap.nav{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+header .brand{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important}
+header .avatar{margin:0 auto!important}
+header h1,header .brand b{text-align:center!important}
+.unified-nav-wrap{max-width:1180px;margin:0 auto;padding:6px 18px 18px}
+.unified-nav-wrap nav{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;margin:14px auto 0!important}
+.unified-nav-wrap nav a{display:inline-block;padding:9px 16px;border:1.5px solid #d8cfae;border-radius:999px;background:#fff;color:#0a2540;text-decoration:none;font-weight:800;font-size:14.5px}
+</style>
+</head>
 <body>
 <script>
 /* __aliTTS: robust Arabic text-to-speech (same anti-cutting pattern as the English platform).
@@ -543,40 +556,18 @@ body.arabic-open #subjects{display:none!important}
         
       </div>
     </div>
-    <nav aria-label="أقسام المنصة">
-      <a href="#subjects">المواد التعليمية</a>
-      <a href="#stages">المراحل</a>
-      <a href="#tracks">مسارات المهارات</a>
-      <a href="#placement">اختبار المستوى</a>
-      <a href="#lessons">الدروس والموضوعات</a>
-      <a href="#games">ألعاب تعليمية</a>
-      <a href="#skills">مهارات إملائية وكتابية</a>
-      <a href="#curricula">مناهج مصر والسعودية</a>
-      <a href="#map">خريطة المهارات</a>
-    </nav>
+    
   </div>
 </header>
 <div class="top-search" role="search">
   <div class="ts-box"><span aria-hidden="true">🔎</span><input id="topSearch" type="search" placeholder="ابحث عن درس أو قصة أطفال أو موضوع قانوني… مثال: تنوين، كسور، إيجار" aria-label="بحث سريع في المنصة"></div>
   <div class="ts-results" id="topSearchResults"></div>
 </div>
-<div id="dr-ali-top-contact" dir="rtl" style="background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;padding:14px 18px;text-align:center">
-  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center">
-    <b style="color:#ffd778;font-size:17px">للتواصل مع دكتور علي فتحي:</b>
-    <a href="https://wa.me/201014311575" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:bold">🇪🇬 من مصر <span dir="ltr">00201014311575</span></a>
-    <a href="https://wa.me/966502432644" target="_blank" rel="noopener" style="color:#fff;text-decoration:none;font-weight:bold">🇸🇦 من السعودية <span dir="ltr">966502432644</span></a>
-    <span style="color:#d7ecf5;font-size:14px">الضغط على الرقم يفتح واتساب</span>
-  </div>
-</div>
 
 
 <main>
 <section id="subjects"><div class="wrap">
-  <div class="sec-head">
-    <span class="kicker">المواد التعليمية</span>
-    <h2>اختر المادة، ثم المرحلة، ثم الصف، ثم الدرس 📚</h2>
-    <p>دروس مشروحة بأمثلة محلولة خطوة بخطوة وتدريبات تفاعلية. إعداد: دكتور علي فتحي.</p>
-  </div>
+  
   <div class="subject-grid">
     <button type="button" class="subject-card" data-open-subject="arabic" style="background:linear-gradient(135deg,#0a2540,#0e5a6e)">
       <span class="s-ico">📖</span><b>اللغة العربية</b>
@@ -615,7 +606,25 @@ body.arabic-open #subjects{display:none!important}
       <span>24 موضوعًا مبسطًا: المستهلك والعمل والإيجار والعقود والسفر والأسرة — للتثقيف العام</span>
     </button>
   </div>
+<div class="sec-head">
+    <span class="kicker">المواد التعليمية</span>
+    <h2>اختر المادة، ثم المرحلة، ثم الصف، ثم الدرس 📚</h2>
+    <p>دروس مشروحة بأمثلة محلولة خطوة بخطوة وتدريبات تفاعلية. إعداد: دكتور علي فتحي.</p>
+  </div>
+
 </div></section>
+<div class="unified-nav-wrap"><nav aria-label="أقسام المنصة">
+      <a href="#subjects">المواد التعليمية</a>
+      <a href="#stages">المراحل</a>
+      <a href="#tracks">مسارات المهارات</a>
+      <a href="#placement">اختبار المستوى</a>
+      <a href="#lessons">الدروس والموضوعات</a>
+      <a href="#games">ألعاب تعليمية</a>
+      <a href="#skills">مهارات إملائية وكتابية</a>
+      <a href="#curricula">مناهج مصر والسعودية</a>
+      <a href="#map">خريطة المهارات</a>
+    </nav></div>
+
 <section id="easy"><div class="wrap"><button type="button" id="arabicBackBtn" class="subj-back">→ العودة للمواد التعليمية</button>
   <div class="sec-head">
     <span class="kicker">ابدأ بسهولة</span>
