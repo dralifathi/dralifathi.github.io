@@ -279,6 +279,124 @@ header h1,header .brand b{text-align:center!important}
 <a class="wa" href="https://wa.me/966502432644" target="_blank" rel="noopener">واتساب السعودية</a>
 </div>
 </div>
+<!-- dr-ali-refresh-v1 -->
+<style>
+html{overscroll-behavior-y:contain}
+.dr-refresh-hint{direction:rtl;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center;max-width:640px;margin:16px auto;padding:10px 14px;background:#fff8e6;border:2px solid #d9a441;border-radius:999px;color:#5b4300;font-size:15px;font-weight:bold;line-height:1.7}
+.dr-refresh-hint button{font:inherit;font-size:14px;font-weight:bold;background:#d9a441;color:#fff;border:0;border-radius:999px;padding:6px 16px;cursor:pointer}
+#drPtr{position:fixed;top:-70px;left:50%;transform:translateX(-50%);z-index:99999;direction:rtl;background:#0a2540;color:#fff;font-weight:bold;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:top .2s ease;pointer-events:none;white-space:nowrap}
+#drPtr.show{top:14px}
+#drUpdateToast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:99999;direction:rtl;display:none;background:#0a2540;color:#fff;font:inherit;font-weight:bold;font-size:15px;padding:12px 22px;border:2px solid #d9a441;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;white-space:nowrap}
+</style>
+<div class="dr-refresh-hint"><span>🔄 اسحب لأسفل للتحديث — وتعمل المنصات دون إنترنت بعد أول زيارة</span><button type="button" id="drRefreshBtn">تحديث الآن</button></div>
+<script>
+(function(){
+  if(window.__drRefresh)return;window.__drRefresh=1;
+  var startY=0,startX=0,pulling=false,ready=false,ptr=null,loadedAt=Date.now(),reloading=false;
+  var hadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  function freshReload(){
+    if(reloading)return;reloading=true;
+    try{
+      var u=new URL(location.href);
+      u.searchParams.delete('install');
+      u.searchParams.set('refresh',Date.now());
+      location.replace(u.toString());
+    }catch(e){location.reload();}
+  }
+  function ensurePtr(){
+    if(ptr)return ptr;
+    ptr=document.createElement('div');ptr.id='drPtr';
+    ptr.textContent='🔄 اسحب لأسفل للتحديث';
+    document.body.appendChild(ptr);return ptr;
+  }
+  function showToast(){
+    var t=document.getElementById('drUpdateToast');
+    if(!t){
+      t=document.createElement('button');t.id='drUpdateToast';t.type='button';
+      t.textContent='✨ يوجد تحديث جديد — اضغط للتحديث';
+      t.onclick=freshReload;document.body.appendChild(t);
+    }
+    t.style.display='block';
+  }
+  var btn=document.getElementById('drRefreshBtn');
+  if(btn)btn.addEventListener('click',function(){btn.textContent='جارٍ التحديث…';freshReload();});
+  document.addEventListener('touchstart',function(e){
+    pulling=false;ready=false;
+    if(e.touches.length!==1||window.scrollY>0)return;
+    var t=e.target;
+    if(t&&t.closest&&t.closest('#bioModal,.modal,.overlay,[role="dialog"],input,textarea,select'))return;
+    var el=t;
+    while(el&&el!==document.body){if(el.scrollTop>0)return;el=el.parentElement;}
+    startY=e.touches[0].clientY;startX=e.touches[0].clientX;pulling=true;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(!pulling||e.touches.length!==1)return;
+    var dy=e.touches[0].clientY-startY,dx=e.touches[0].clientX-startX;
+    if(dy<=24||Math.abs(dx)>Math.abs(dy))return;
+    e.preventDefault();
+    var p=ensurePtr();p.className='show';ready=dy>84;
+    p.textContent=ready?'🔄 اترك للتحديث':'🔄 اسحب لأسفل للتحديث';
+  },{passive:false});
+  function endPull(){
+    if(!pulling)return;pulling=false;
+    if(ptr)ptr.className='';
+    if(ready){
+      ready=false;
+      var p=ensurePtr();p.className='show';p.textContent='🔄 جارٍ التحديث…';
+      freshReload();
+    }
+  }
+  document.addEventListener('touchend',endPull,{passive:true});
+  document.addEventListener('touchcancel',endPull,{passive:true});
+  if('serviceWorker' in navigator){
+    function check(){
+      navigator.serviceWorker.getRegistration()
+        .then(function(r){if(r)r.update();}).catch(function(){});
+    }
+    navigator.serviceWorker.register('/sw.js')
+      .then(function(r){if(r)r.update();}).catch(function(){});
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+    window.addEventListener('online',check);
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!hadController)return;
+      if(Date.now()-loadedAt<20000)freshReload();else showToast();
+    });
+  }
+})();
+</script>
+<!-- /dr-ali-refresh-v1 -->
+<!-- dr-ali-offline-install-v1 -->
+<style>
+.dr-offline-install{direction:rtl;max-width:640px;margin:10px auto 16px;padding:0 14px;text-align:center;font-family:inherit}
+.dr-offline-install>button{font:inherit;font-size:16px;font-weight:900;background:#0d5c63;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:11px 24px;cursor:pointer;box-shadow:0 8px 20px rgba(13,92,99,.25)}
+.dr-offline-install-note{display:none;margin:12px auto 0;padding:14px 16px;background:#fff8e6;border:2px solid #d9a441;border-radius:18px;color:#4b3a00;font-size:15px;line-height:1.9;text-align:center}
+.dr-offline-install.open .dr-offline-install-note{display:block}
+.dr-offline-install-note p{margin:6px 0}
+.dr-offline-install-note a{display:inline-block;margin-top:6px;background:#d9a441;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:8px 20px}
+.dr-offline-install-note small{display:block;margin-top:8px;color:#6b5a22;font-weight:700;line-height:1.8}
+</style>
+<div class="dr-offline-install" dir="rtl" id="drOfflineInstall">
+  <button type="button" id="drOfflineInstallBtn" aria-expanded="false" aria-controls="drOfflineInstallNote">📲 ثبّت التطبيق وتصفح بدون نت</button>
+  <div class="dr-offline-install-note" id="drOfflineInstallNote">
+    <strong>بعد أول زيارة أو التثبيت تفتح المنصات ومحتواها المكتوب دون إنترنت.</strong>
+    <p><b>أندرويد:</b> اضغط زر التثبيت في الصفحة الرئيسية، ولو فتح الرابط داخل واتساب أو فيسبوك سيحوّلك الزر إلى كروم لإظهار تأكيد التثبيت.</p>
+    <p><b>آيفون:</b> من الصفحة الرئيسية اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
+    <a href="/?install=1#installBar">اذهب إلى زر التثبيت</a>
+    <small>الفيديوهات والتلاوات وروابط المصادر الخارجية تحتاج نت بطبيعتها.</small>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('drOfflineInstall');
+  var b=document.getElementById('drOfflineInstallBtn');
+  if(!box||!b)return;
+  b.addEventListener('click',function(){
+    var open=box.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+})();
+</script>
+<!-- /dr-ali-offline-install-v1 -->
 <footer>إعداد: دكتور علي فتحي<br>منصة مجانية للتثقيف الصحي العام — ليست بديلًا عن الطبيب</footer>
 
 <section class="view" id="catView"><div class="wrap">
