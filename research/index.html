@@ -280,11 +280,54 @@ header h1,header .brand b{text-align:center!important}
 <img class="avatar" id="doctorPhoto" src="/icon-192.png" alt="دكتور علي فتحي" title="نبذة عن دكتور علي فتحي">
 <h1>منصة دكتور علي فتحي للدراسات والأبحاث العلمية<span class="en">Scientific Studies &amp; Research Platform</span></h1>
 </div></header>
-<!-- dr-ali-top-signals-v1 -->
+<main class="wrap">
+
+
+<input class="search" id="search" type="search" placeholder="🔍 ابحث عن مجال أو دراسة أو مؤلف أو مهارة وافتحه مباشرة… مثال: التسويف الأكاديمي أو APA">
+<div id="searchResults"></div>
+<div class="cats" id="cats"></div>
+<div class="smallrow">
+<button data-unique="about">عن المنصة</button>
+<button data-unique="how">كيف تستخدم المنصة؟</button>
+<button data-unique="integrity">🎓 الأمانة العلمية</button>
+</div>
+<!-- dr-ali-below-sections-signals-v1 -->
+<!-- dr-ali-offline-install-v1 -->
+<style>
+.dr-offline-install{direction:rtl;max-width:680px;margin:20px auto 8px;padding:0 14px;text-align:center;font-family:inherit}
+.dr-offline-install>button{font:inherit;font-size:14px;font-weight:900;background:#0d5c63;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(13,92,99,.25)}
+.dr-offline-install-note{display:none;margin:12px auto 0;padding:14px 16px;background:#fff8e6;border:2px solid #d9a441;border-radius:18px;color:#4b3a00;font-size:15px;line-height:1.9;text-align:center}
+.dr-offline-install.open .dr-offline-install-note{display:block}
+.dr-offline-install-note p{margin:6px 0}
+.dr-offline-install-note a{display:inline-block;margin-top:6px;background:#d9a441;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:8px 20px}
+.dr-offline-install-note small{display:block;margin-top:8px;color:#6b5a22;font-weight:700;line-height:1.8}
+</style>
+<div class="dr-offline-install" dir="rtl" id="drOfflineInstall">
+  <button type="button" id="drOfflineInstallBtn" aria-expanded="false" aria-controls="drOfflineInstallNote">📲 ثبّت التطبيق وتصفح بدون نت</button>
+  <div class="dr-offline-install-note" id="drOfflineInstallNote">
+    <strong>بعد أول زيارة أو التثبيت تفتح المنصات ومحتواها المكتوب دون إنترنت.</strong>
+    <p><b>أندرويد:</b> اضغط زر التثبيت في الصفحة الرئيسية، ولو فتح الرابط داخل واتساب أو فيسبوك سيحوّلك الزر إلى كروم لإظهار تأكيد التثبيت.</p>
+    <p><b>آيفون:</b> من الصفحة الرئيسية اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
+    <a href="/?install=1#installBar">اذهب إلى زر التثبيت</a>
+    <small>الفيديوهات والتلاوات وروابط المصادر الخارجية تحتاج نت بطبيعتها.</small>
+  </div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('drOfflineInstall');
+  var b=document.getElementById('drOfflineInstallBtn');
+  if(!box||!b)return;
+  b.addEventListener('click',function(){
+    var open=box.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+  });
+})();
+</script>
+<!-- /dr-ali-offline-install-v1 -->
 <!-- dr-ali-refresh-v1 -->
 <style>
 html{overscroll-behavior-y:contain}
-.dr-refresh-hint{direction:rtl;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center;max-width:680px;margin:8px auto 6px;padding:7px 10px;background:#fff8e6;border:2px solid #d9a441;border-radius:999px;color:#5b4300;font-size:13.5px;font-weight:bold;line-height:1.55}
+.dr-refresh-hint{direction:rtl;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center;max-width:680px;margin:8px auto 20px;padding:7px 10px;background:#fff8e6;border:2px solid #d9a441;border-radius:999px;color:#5b4300;font-size:13.5px;font-weight:bold;line-height:1.55}
 .dr-refresh-hint button{font:inherit;font-size:13px;font-weight:bold;background:#d9a441;color:#fff;border:0;border-radius:999px;padding:5px 13px;cursor:pointer}
 #drPtr{position:fixed;top:-70px;left:50%;transform:translateX(-50%);z-index:99999;direction:rtl;background:#0a2540;color:#fff;font-weight:bold;font-size:15px;padding:10px 20px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3);transition:top .2s ease;pointer-events:none;white-space:nowrap}
 #drPtr.show{top:14px}
@@ -367,51 +410,7 @@ html{overscroll-behavior-y:contain}
 })();
 </script>
 <!-- /dr-ali-refresh-v1 -->
-<!-- dr-ali-offline-install-v1 -->
-<style>
-.dr-offline-install{direction:rtl;max-width:680px;margin:4px auto 8px;padding:0 14px;text-align:center;font-family:inherit}
-.dr-offline-install>button{font:inherit;font-size:14px;font-weight:900;background:#0d5c63;color:#fff;border:2px solid #d9a441;border-radius:999px;padding:7px 16px;cursor:pointer;box-shadow:0 8px 20px rgba(13,92,99,.25)}
-.dr-offline-install-note{display:none;margin:12px auto 0;padding:14px 16px;background:#fff8e6;border:2px solid #d9a441;border-radius:18px;color:#4b3a00;font-size:15px;line-height:1.9;text-align:center}
-.dr-offline-install.open .dr-offline-install-note{display:block}
-.dr-offline-install-note p{margin:6px 0}
-.dr-offline-install-note a{display:inline-block;margin-top:6px;background:#d9a441;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:8px 20px}
-.dr-offline-install-note small{display:block;margin-top:8px;color:#6b5a22;font-weight:700;line-height:1.8}
-</style>
-<div class="dr-offline-install" dir="rtl" id="drOfflineInstall">
-  <button type="button" id="drOfflineInstallBtn" aria-expanded="false" aria-controls="drOfflineInstallNote">📲 ثبّت التطبيق وتصفح بدون نت</button>
-  <div class="dr-offline-install-note" id="drOfflineInstallNote">
-    <strong>بعد أول زيارة أو التثبيت تفتح المنصات ومحتواها المكتوب دون إنترنت.</strong>
-    <p><b>أندرويد:</b> اضغط زر التثبيت في الصفحة الرئيسية، ولو فتح الرابط داخل واتساب أو فيسبوك سيحوّلك الزر إلى كروم لإظهار تأكيد التثبيت.</p>
-    <p><b>آيفون:</b> من الصفحة الرئيسية اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
-    <a href="/?install=1#installBar">اذهب إلى زر التثبيت</a>
-    <small>الفيديوهات والتلاوات وروابط المصادر الخارجية تحتاج نت بطبيعتها.</small>
-  </div>
-</div>
-<script>
-(function(){
-  var box=document.getElementById('drOfflineInstall');
-  var b=document.getElementById('drOfflineInstallBtn');
-  if(!box||!b)return;
-  b.addEventListener('click',function(){
-    var open=box.classList.toggle('open');
-    b.setAttribute('aria-expanded',open?'true':'false');
-  });
-})();
-</script>
-<!-- /dr-ali-offline-install-v1 -->
-<!-- /dr-ali-top-signals-v1 -->
-
-<main class="wrap">
-
-
-<input class="search" id="search" type="search" placeholder="🔍 ابحث عن مجال أو دراسة أو مؤلف أو مهارة وافتحه مباشرة… مثال: التسويف الأكاديمي أو APA">
-<div id="searchResults"></div>
-<div class="cats" id="cats"></div>
-<div class="smallrow">
-<button data-unique="about">عن المنصة</button>
-<button data-unique="how">كيف تستخدم المنصة؟</button>
-<button data-unique="integrity">🎓 الأمانة العلمية</button>
-</div>
+<!-- /dr-ali-below-sections-signals-v1 -->
 <div class="hero"><b>🎓 طريقك إلى بحث علمي رصين… خطوة بخطوة!</b>
 <p>أدلة عملية ودراسات ورسائل وكتب موثقة للباحث في الماجستير والدكتوراه في 13 مجالًا، ومهارات باحث من اختيار الموضوع حتى النشر، ومكتبة مصادر موثوقة وروابط رسمية تفتح مباشرة، وPDF أو Word حيث أتاحه المصدر.</p>
 <div class="progress"><i id="progressBar"></i></div><div id="progressText"></div></div>
