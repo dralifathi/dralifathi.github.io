@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منصات دكتور علي فتحي | اللغة العربية وعلم النفس</title>
-<meta name="description" content="منصات دكتور علي فتحي التعليمية: منصة اللغة العربية بمهارات التأسيس وجميع مهارات اللغة العربية من الصف الأول الابتدائي حتى الثانوي، ومنصة علم النفس للمشاكل النفسية والعلاجات والدعم النفسي.">
+<title>منصات دكتور علي فتحي | سبع منصات متكاملة</title>
+<meta name="description" content="منصات دكتور علي فتحي السبع: المواد التعليمية، الصحة النفسية، الأحكام الشرعية، القرآن الكريم، تعليم اللغة الإنجليزية، تعليم الحاسب الآلي، والمنصة الطبية — مجانًا.">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="منصات دكتور علي فتحي">
-<meta property="og:description" content="اللغة العربية وعلم النفس: دروس وتدريبات تفاعلية، إعداد دكتور علي فتحي.">
+<meta property="og:description" content="سبع منصات متكاملة تفيد في جميع المجالات، إعداد دكتور علي فتحي.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <style>
@@ -60,16 +60,44 @@
   
 <div id="installBar" style="max-width:900px;margin:28px auto 0;padding:0 18px;text-align:center">
 <button id="installBtn" style="display:inline-block;background:linear-gradient(135deg,#0d5c63,#12808a);color:#fff;border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(13,92,99,.35)">📱 تثبيت منصات دكتور علي فتحي على الشاشة الرئيسية</button>
-<p id="iosHint" style="display:none;line-height:1.9;color:#425466;font-weight:700">📱 لتثبيت التطبيق على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
+<p id="iosHint" style="display:none;line-height:1.9;color:#d7ecf5;font-weight:700">📱 لتثبيت التطبيق على آيفون: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».</p>
 </div>
 <script>
 (function(){
- var deferred=null,btn=document.getElementById('installBtn');
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.style.display='inline-block';btn.textContent='📱 تثبيت منصات دكتور علي فتحي على الشاشة الرئيسية';if(location.search.indexOf('install=1')>-1){setTimeout(function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}},400);}});
- btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});}else if(/android/i.test(navigator.userAgent)){location.href='intent://dralifathi.github.io/?install=1#Intent;scheme=https;package=com.android.chrome;end';setTimeout(function(){document.getElementById('iosHint').style.display='block';document.getElementById('iosHint').textContent='📱 لو ما فتحش كروم: اضغط قائمة النقاط ⋮ فوق ثم «فتح في المتصفح»، وبعدها اضغط زر التثبيت.';},1500);}else{document.getElementById('iosHint').style.display='block';document.getElementById('iosHint').textContent='📱 للتثبيت على الشاشة الرئيسية: على آيفون اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»، وعلى أندرويد اضغط قائمة المتصفح ⋮ ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';}});
- var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ var deferred=null,btn=document.getElementById('installBtn'),hint=document.getElementById('iosHint');
+ var ua=navigator.userAgent||'';
  var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- if(isIOS&&!standalone)document.getElementById('iosHint').style.display='block';
+ function showHint(t){hint.style.display='block';hint.textContent=t;}
+ if(standalone){btn.textContent='✅ منصات دكتور علي فتحي مثبّتة على جهازك';}
+ window.addEventListener('beforeinstallprompt',function(e){
+   e.preventDefault();deferred=e;
+   if(!standalone)btn.textContent='📱 تثبيت منصات دكتور علي فتحي على الشاشة الرئيسية';
+   if(location.search.indexOf('install=1')>-1&&!standalone){
+     btn.scrollIntoView({behavior:'smooth',block:'center'});
+     showHint('📱 وصلت إلى كروم بنجاح. اضغط زر التثبيت فوق، وسيظهر لك تأكيد التثبيت على الشاشة الرئيسية.');
+   }
+ });
+ window.addEventListener('appinstalled',function(){
+   deferred=null;btn.textContent='✅ تم تثبيت منصات دكتور علي فتحي';
+   showHint('✅ هتلاقي أيقونة «منصات دكتور علي فتحي» على الشاشة الرئيسية.');
+ });
+ btn.addEventListener('click',function(){
+   if(standalone){showHint('✅ التطبيق مثبّت بالفعل، افتحه من أيقونة «منصات دكتور علي فتحي» على الشاشة الرئيسية.');return;}
+   if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;});return;}
+   if(/android/i.test(ua)){
+     var inApp=/FBAN|FBAV|Instagram|WhatsApp|Messenger|; wv\)/i.test(ua);
+     if(inApp){
+       location.href='intent://dralifathi.github.io/?install=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fdralifathi.github.io%2F%3Finstall%3D1;end';
+       setTimeout(function(){showHint('📱 لو ما فتحش كروم: اضغط قائمة النقاط ⋮ فوق ثم «فتح في المتصفح»، وبعدها اضغط زر التثبيت.');},1800);
+     }else{
+       showHint('📱 التثبيت بيجهز دلوقتي: استنى ثواني واضغط زر التثبيت مرة تانية، أو اضغط قائمة كروم ⋮ ثم «تثبيت التطبيق».');
+       if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+     }
+   }else{
+     showHint('📱 للتثبيت على الشاشة الرئيسية: على آيفون اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».');
+   }
+ });
+ if(/iphone|ipad|ipod/i.test(ua)&&!standalone)hint.style.display='block';
 })();
 </script>
 <section id="dr-ali-contact" dir="rtl" style="max-width:900px;margin:48px auto;padding:0 18px;font-family:inherit">
@@ -92,5 +120,5 @@
 </section>
 <footer>إعداد: دكتور علي فتحي</footer>
 </main>
-<script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script></body>
+<script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(function(){});}</script></body>
 </html>
