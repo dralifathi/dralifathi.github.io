@@ -2567,6 +2567,33 @@ document.addEventListener('click',function(e){
   {t:'gen',i:8,icon:'🧱',title:'رتّب الجملة',desc:'ابنِ الجملة الصحيحة',level:'تالتة وابتدائي',g:'linear-gradient(135deg,#4a3a7a,#843a5a)'},
   {t:'gen',i:9,icon:'📚',title:'أكمل القصة',desc:'اختر الكلمة المناسبة للمعنى',level:'تالتة وابتدائي',g:'linear-gradient(135deg,#9a6414,#c98a2d)'},
   {t:'gen',i:4,icon:'⚖️',title:'صح أم خطأ في النحو',desc:'اختر الصواب في كل جملة',level:'ابتدائي ومتوسط',g:'linear-gradient(135deg,#35506e,#0a2540)'}
+  ,{t:'fun',id:'memory',icon:'🃏',title:'ذاكرة الصور',desc:'اقلب البطاقات وطابق كل زوجين',level:'تأسيس وأولى',g:'linear-gradient(135deg,#7c3aed,#db2777)'},
+  {t:'fun',id:'puzzle',icon:'🧩',title:'بازل الصور',desc:'رتّب قطع الصورة بالترتيب الصحيح',level:'تأسيس وأولى',g:'linear-gradient(135deg,#0891b2,#22c55e)'},
+  {t:'fun',id:'maze',icon:'🌀',title:'المتاهة',desc:'ساعد الأرنب يوصل للنجمة',level:'أولى وتانية',g:'linear-gradient(135deg,#15803d,#84cc16)'},
+  {t:'fun',id:'coloring',icon:'🖍️',title:'لوّن الصورة',desc:'اختر لونًا واضغط أجزاء الصورة',level:'تأسيس',g:'linear-gradient(135deg,#e11d48,#f59e0b)'},
+  {t:'fun',id:'huntletter',icon:'🎯',title:'صيد الحروف',desc:'اصطد الحرف المطلوب بين الحروف',level:'تأسيس وأولى',g:'linear-gradient(135deg,#dc2626,#f97316)'},
+  {t:'fun',id:'huntnumber',icon:'🔢',title:'صيد الأرقام',desc:'اصطد الرقم المطلوب بسرعة وتركيز',level:'تأسيس وأولى',g:'linear-gradient(135deg,#2563eb,#06b6d4)'},
+  {t:'fun',id:'matchpairs',icon:'💞',title:'طابق الزوجين',desc:'وصّل كل صورة باسمها',level:'أولى وتانية',g:'linear-gradient(135deg,#db2777,#f59e0b)'},
+  {t:'fun',id:'sortorder',icon:'📏',title:'رتّب من الأصغر',desc:'اضغط الأشياء من الأصغر للأكبر',level:'أولى وتانية',g:'linear-gradient(135deg,#0f766e,#22c55e)'},
+  {t:'fun',id:'wheelstars',icon:'🎡',title:'عجلة النجوم',desc:'دوّر العجلة واجمع النجوم',level:'تأسيس حتى تالتة',g:'linear-gradient(135deg,#9333ea,#ec4899)'},
+  {t:'fun',id:'oddone',icon:'👀',title:'المختلف بينهم',desc:'ابحث عن الصورة المختلفة',level:'تأسيس وأولى',g:'linear-gradient(135deg,#b45309,#facc15)'},
+  {t:'new',id:'animals',icon:'🦁',title:'عالم الحيوانات',desc:'تعرّف على الحيوانات وصفاتها',level:'تأسيس وأولى',g:'linear-gradient(135deg,#16a34a,#65a30d)'},
+  {t:'new',id:'fruits',icon:'🍎',title:'الفواكه والخضار',desc:'أسماء وألوان وفوائد',level:'تأسيس وأولى',g:'linear-gradient(135deg,#dc2626,#16a34a)'},
+  {t:'new',id:'jobs',icon:'👩‍⚕️',title:'المهن',desc:'من يعمل ماذا؟',level:'أولى وتانية',g:'linear-gradient(135deg,#0369a1,#38bdf8)'},
+  {t:'new',id:'transport',icon:'🚗',title:'وسائل النقل',desc:'برًا وبحرًا وجوًا',level:'تأسيس وأولى',g:'linear-gradient(135deg,#1d4ed8,#f59e0b)'},
+  {t:'new',id:'body',icon:'🧍',title:'جسمي',desc:'أعضاء الجسم ووظائفها',level:'تأسيس',g:'linear-gradient(135deg,#be185d,#fb7185)'},
+  {t:'new',id:'home',icon:'🏠',title:'بيتي وأدواتي',desc:'أشياء نستخدمها كل يوم',level:'تأسيس وأولى',g:'linear-gradient(135deg,#92400e,#f59e0b)'},
+  {t:'new',id:'nature',icon:'🌳',title:'الطبيعة والفصول',desc:'الشمس والمطر والفصول الأربعة',level:'أولى وتانية',g:'linear-gradient(135deg,#047857,#84cc16)'},
+  {t:'new',id:'opposites',icon:'↔️',title:'الأضداد',desc:'كبير وصغير، سريع وبطيء',level:'أولى وتانية',g:'linear-gradient(135deg,#6d28d9,#2563eb)'},
+  {t:'new',id:'shapesaround',icon:'🔷',title:'الأشكال من حولي',desc:'دوائر ومربعات ومثلثات',level:'تأسيس',g:'linear-gradient(135deg,#0e7490,#a3e635)'},
+  {t:'new',id:'simplemath',icon:'➕',title:'عدّ وجمع بسيط',desc:'اجمع واطرح بأعداد صغيرة',level:'أولى وتانية',g:'linear-gradient(135deg,#7c2d12,#ea580c)'},
+  {t:'new',id:'firstlast',icon:'🔡',title:'الحرف الأول والأخير',desc:'بمَ تبدأ الكلمة وبمَ تنتهي؟',level:'أولى وتانية',g:'linear-gradient(135deg,#9d174d,#7c3aed)'},
+  {t:'new',id:'wordrace',icon:'🏎️',title:'سباق الكلمات',desc:'اقرأ واختر وحرّك سيارتك',level:'أولى حتى تالتة',g:'linear-gradient(135deg,#b91c1c,#f97316)'},
+  {t:'new',id:'smartkids',icon:'🧠',title:'أسئلة ذكاء خفيفة',desc:'فكّر وخمّن واكتشف',level:'تانية وتالتة',g:'linear-gradient(135deg,#4338ca,#db2777)'},
+  {t:'new',id:'animalsounds',icon:'🔊',title:'أصوات الحيوانات',desc:'من صاحب هذا الصوت؟',level:'تأسيس وأولى',g:'linear-gradient(135deg,#a16207,#65a30d)'},
+  {t:'new',id:'colormix',icon:'🌈',title:'مزج الألوان',desc:'ماذا يحدث عند خلط لونين؟',level:'أولى وتانية',g:'linear-gradient(135deg,#e11d48,#7c3aed)'},
+  {t:'new',id:'timefun',icon:'⏰',title:'الوقت والأيام',desc:'أيام الأسبوع والساعة والفصول',level:'تانية وتالتة',g:'linear-gradient(135deg,#155e75,#0891b2)'}
+
  ];
  var NEW={
   tap:{title:'👆 اضغط على الكلمة الصحيحة',qs:[
@@ -2582,7 +2609,23 @@ document.addEventListener('click',function(e){
    {q:'حرف الميم «م»',o:['🍌 موز','🦁 أسد','🚗 سيارة'],a:0},
    {q:'حرف القاف «ق»',o:['🦆 بطة','🌙 قمر','🍎 تفاحة'],a:1},
    {q:'حرف العين «ع»',o:['🍇 عنب','🐘 فيل','⚽ كرة'],a:0},
-   {q:'حرف الفاء «ف»',o:['🌙 قمر','🦆 بطة','🐘 فيل'],a:2}]}
+   {q:'حرف الفاء «ف»',o:['🌙 قمر','🦆 بطة','🐘 فيل'],a:2}]},
+  animals:{title:'🦁 عالم الحيوانات',qs:[{q:'أي حيوان يسمى ملك الغابة؟',o:['الفيل', 'الأسد', 'الزرافة'],a:1},{q:'أطول حيوان في العالم؟',o:['الزرافة', 'الحصان', 'الجمل'],a:0},{q:'أي حيوان يعيش في الماء؟',o:['القطة', 'السمكة', 'الدجاجة'],a:1},{q:'ماذا يأكل الأرنب؟',o:['اللحم', 'الجزر', 'العظام'],a:1},{q:'أي طائر لا يطير؟',o:['النسر', 'البطريق', 'العصفور'],a:1},{q:'حيوان له خرطوم طويل؟',o:['الفيل', 'الأسد', 'الذئب'],a:0},{q:'أين يعيش الدب القطبي؟',o:['الصحراء', 'الثلج', 'البحر'],a:1},{q:'أي حيوان صديق الإنسان ويحرس البيت؟',o:['الكلب', 'الثعلب', 'التمساح'],a:0}]},
+  fruits:{title:'🍎 الفواكه والخضار',qs:[{q:'🍌 ما هذه الفاكهة؟',o:['تفاح', 'موز', 'عنب'],a:1},{q:'لون الطماطم؟',o:['أحمر', 'أزرق', 'أسود'],a:0},{q:'أيها خضار؟',o:['البرتقال', 'الخيار', 'المانجو'],a:1},{q:'🍇 ما هذا؟',o:['عنب', 'ليمون', 'بطيخ'],a:0},{q:'فاكهة صفراء حامضة؟',o:['الموز', 'الليمون', 'الخوخ'],a:1},{q:'أيها يساعد عينيك؟',o:['الجزر', 'البطاطس', 'البصل'],a:0},{q:'🍉 ما هذا؟',o:['شمام', 'بطيخ', 'كمثرى'],a:1},{q:'فاكهة ملكة الفواكه الاستوائية؟',o:['المانجو', 'التفاح', 'العنب'],a:0}]},
+  jobs:{title:'👩\u200d⚕️ المهن',qs:[{q:'من يعالج المرضى؟',o:['المعلم', 'الطبيب', 'النجار'],a:1},{q:'من يعلّم الأطفال في المدرسة؟',o:['المعلم', 'الخباز', 'السائق'],a:0},{q:'من يصنع الأثاث الخشبي؟',o:['الحداد', 'النجار', 'الرسام'],a:1},{q:'من يطفئ الحرائق؟',o:['رجل الإطفاء', 'المزارع', 'الطيار'],a:0},{q:'من يقود الطائرة؟',o:['القبطان', 'الطيار', 'الطبيب'],a:1},{q:'من يزرع القمح والخضار؟',o:['المزارع', 'المهندس', 'الشرطي'],a:0},{q:'من يحمي الناس وينظم المرور؟',o:['الشرطي', 'الطباخ', 'الخياط'],a:0},{q:'من يخبز الخبز؟',o:['النجار', 'الخباز', 'المصور'],a:1}]},
+  transport:{title:'🚗 وسائل النقل',qs:[{q:'أي وسيلة تسير على القضبان؟',o:['السيارة', 'القطار', 'الدراجة'],a:1},{q:'أي وسيلة تطير في السماء؟',o:['السفينة', 'الطائرة', 'الحافلة'],a:1},{q:'أي وسيلة تبحر في البحر؟',o:['السفينة', 'القطار', 'السيارة'],a:0},{q:'بمَ نركب لنسافر بعيدًا بسرعة؟',o:['الدراجة', 'الطائرة', 'العربة'],a:1},{q:'أي وسيلة لها عجلتان؟',o:['الدراجة', 'الحافلة', 'القطار'],a:0},{q:'أين تقف الطائرات؟',o:['الميناء', 'المطار', 'المحطة'],a:1},{q:'أين ترسو السفن؟',o:['المطار', 'الميناء', 'المدرسة'],a:1},{q:'وسيلة تنقل كثيرًا من الركاب في المدينة؟',o:['الحافلة', 'الدراجة', 'القارب الصغير'],a:0}]},
+  body:{title:'🧍 جسمي',qs:[{q:'بمَ نرى؟',o:['الأذن', 'العين', 'الأنف'],a:1},{q:'بمَ نسمع؟',o:['الأذن', 'الفم', 'اليد'],a:0},{q:'بمَ نشم الروائح؟',o:['العين', 'الأنف', 'القدم'],a:1},{q:'كم عدد أصابع اليد الواحدة؟',o:['٤', '٥', '٦'],a:1},{q:'بمَ نمشي ونركض؟',o:['اليدان', 'القدمان', 'الأذنان'],a:1},{q:'أين يوجد القلب؟',o:['في الصدر', 'في القدم', 'في الرأس'],a:0},{q:'بمَ نتذوق الطعام؟',o:['اللسان', 'الأنف', 'العين'],a:0},{q:'ماذا نفعل بأسناننا؟',o:['نسمع', 'نأكل ونمضغ', 'نرى'],a:1}]},
+  home:{title:'🏠 بيتي وأدواتي',qs:[{q:'بمَ نكتب؟',o:['القلم', 'الملعقة', 'المفتاح'],a:0},{q:'أين ننام؟',o:['الكرسي', 'السرير', 'الطاولة'],a:1},{q:'بمَ نفتح الباب؟',o:['المفتاح', 'الكوب', 'المقص'],a:0},{q:'أين نحفظ الطعام باردًا؟',o:['الفرن', 'الثلاجة', 'الخزانة'],a:1},{q:'بمَ نقص الورق؟',o:['المقص', 'القلم', 'الفرشاة'],a:0},{q:'أين نضع كتبنا للمدرسة؟',o:['الحقيبة', 'الصحن', 'الوسادة'],a:0},{q:'بمَ نشرب الماء؟',o:['الملعقة', 'الكوب', 'الشوكة'],a:1},{q:'ما الذي ينير الغرفة ليلًا؟',o:['المصباح', 'المروحة', 'الساعة'],a:0}]},
+  nature:{title:'🌳 الطبيعة والفصول',qs:[{q:'في أي فصل تتفتح الأزهار؟',o:['الشتاء', 'الربيع', 'الخريف'],a:1},{q:'متى يكون الجو حارًا ونذهب للبحر؟',o:['الصيف', 'الشتاء', 'الخريف'],a:0},{q:'ماذا ينزل من السحاب في الشتاء؟',o:['المطر', 'الرمل', 'الأوراق'],a:0},{q:'ما لون أوراق الشجر في الربيع؟',o:['أخضر', 'أسود', 'أزرق'],a:0},{q:'من أين تأتي الحرارة والضوء؟',o:['القمر', 'الشمس', 'النجوم'],a:1},{q:'في أي فصل تتساقط الأوراق؟',o:['الربيع', 'الصيف', 'الخريف'],a:2},{q:'ماذا تحتاج النبتة لتنمو؟',o:['ماء وشمس', 'ثلج فقط', 'ظلام'],a:0},{q:'أين تسبح الأسماك؟',o:['في النهر والبحر', 'في السماء', 'على الشجر'],a:0}]},
+  opposites:{title:'↔️ الأضداد',qs:[{q:'ضد كبير؟',o:['صغير', 'طويل', 'سريع'],a:0},{q:'ضد سريع؟',o:['قوي', 'بطيء', 'قريب'],a:1},{q:'ضد فوق؟',o:['تحت', 'أمام', 'يمين'],a:0},{q:'ضد ساخن؟',o:['بارد', 'حلو', 'ناعم'],a:0},{q:'ضد مفتوح؟',o:['جديد', 'مغلق', 'واسع'],a:1},{q:'ضد طويل؟',o:['قصير', 'عريض', 'ثقيل'],a:0},{q:'ضد نهار؟',o:['صباح', 'ليل', 'ظهر'],a:1},{q:'ضد ثقيل؟',o:['خفيف', 'قاسٍ', 'بعيد'],a:0}]},
+  shapesaround:{title:'🔷 الأشكال من حولي',qs:[{q:'⭕ ما هذا الشكل؟',o:['مربع', 'دائرة', 'مثلث'],a:1},{q:'كم ضلعًا للمثلث؟',o:['٣', '٤', '٥'],a:0},{q:'كم ضلعًا للمربع؟',o:['٣', '٤', '٦'],a:1},{q:'شكل الباب غالبًا؟',o:['مستطيل', 'دائرة', 'نجمة'],a:0},{q:'أي شكل تشبهه الشمس في رسمنا؟',o:['دائرة', 'مربع', 'مثلث'],a:0},{q:'⭐ ما هذا؟',o:['قلب', 'نجمة', 'قمر'],a:1},{q:'شكل قطعة البيتزا؟',o:['مثلث', 'دائرة كاملة', 'مربع'],a:0},{q:'كم زاوية للمستطيل؟',o:['٤', '٣', '٥'],a:0}]},
+  simplemath:{title:'➕ عدّ وجمع بسيط',qs:[{q:'٢ + ٣ = ؟',o:['٤', '٥', '٦'],a:1},{q:'٥ - ٢ = ؟',o:['٣', '٢', '٤'],a:0},{q:'🍎🍎🍎 كم تفاحة؟',o:['٢', '٣', '٤'],a:1},{q:'٤ + ٤ = ؟',o:['٧', '٨', '٩'],a:1},{q:'١٠ - ٥ = ؟',o:['٤', '٥', '٦'],a:1},{q:'ما العدد بعد ٧؟',o:['٦', '٨', '٩'],a:1},{q:'٣ + ٣ + ٣ = ؟',o:['٦', '٩', '١٢'],a:1},{q:'أي عدد أكبر؟',o:['٩', '٥', '٧'],a:0}]},
+  firstlast:{title:'🔡 الحرف الأول والأخير',qs:[{q:'بمَ تبدأ كلمة «باب»؟',o:['ب', 'ا', 'م'],a:0},{q:'بمَ تنتهي كلمة «كتاب»؟',o:['ك', 'ت', 'ب'],a:2},{q:'بمَ تبدأ كلمة «شمس»؟',o:['م', 'ش', 'س'],a:1},{q:'بمَ تنتهي كلمة «قمر»؟',o:['ق', 'م', 'ر'],a:2},{q:'بمَ تبدأ كلمة «أسد»؟',o:['أ', 'س', 'د'],a:0},{q:'بمَ تنتهي كلمة «مدرسة»؟',o:['م', 'ة', 'س'],a:1},{q:'بمَ تبدأ كلمة «تفاح»؟',o:['ف', 'ت', 'ح'],a:1},{q:'بمَ تنتهي كلمة «عصفور»؟',o:['ع', 'ص', 'ر'],a:2}]},
+  wordrace:{title:'🏎️ سباق الكلمات',qs:[{q:'اقرأ: «نور» — ما الكلمة؟',o:['نار', 'نور', 'نهر'],a:1},{q:'اقرأ: «بحر» — ما الكلمة؟',o:['بحر', 'بدر', 'برج'],a:0},{q:'اقرأ: «قلم» — ما الكلمة؟',o:['علم', 'قلم', 'قلب'],a:1},{q:'اقرأ: «وردة» — ما الكلمة؟',o:['ورقة', 'وردة', 'ولد'],a:1},{q:'اقرأ: «نجم» — ما الكلمة؟',o:['نجم', 'نمل', 'نوم'],a:0},{q:'اقرأ: «باب» — ما الكلمة؟',o:['ناب', 'باب', 'تاب'],a:1},{q:'اقرأ: «سماء» — ما الكلمة؟',o:['سماء', 'ماء', 'مساء'],a:0},{q:'اقرأ: «كرة» — ما الكلمة؟',o:['كرة', 'كبر', 'كرم'],a:0}]},
+  smartkids:{title:'🧠 أسئلة ذكاء خفيفة',qs:[{q:'ما الشيء الذي له أسنان ولا يعض؟',o:['المشط', 'الأسد', 'الكلب'],a:0},{q:'ما الذي يزيد كلما أخذت منه؟',o:['الحفرة', 'الكعكة', 'الماء'],a:0},{q:'له عين واحدة ولا يرى؟',o:['الإبرة', 'السمكة', 'الطائر'],a:0},{q:'يمشي بلا أرجل ويدخل الأذن؟',o:['الصوت', 'الظل', 'الماء'],a:0},{q:'ما لون السماء في يوم صافٍ؟',o:['أزرق', 'أخضر', 'أحمر'],a:0},{q:'كم يومًا في الأسبوع؟',o:['٥', '٦', '٧'],a:2},{q:'أي رقم يأتي قبل ١٠؟',o:['٩', '١١', '٨'],a:0},{q:'إذا كان معك ٣ بالونات وانفجر واحد، كم بقي؟',o:['١', '٢', '٣'],a:1}]},
+  animalsounds:{title:'🔊 أصوات الحيوانات',qs:[{q:'من يقول «مياو»؟',o:['الكلب', 'القطة', 'البطة'],a:1},{q:'من يقول «هوهو»؟',o:['الكلب', 'الأسد', 'الحصان'],a:0},{q:'من يصيح «كوكو» في الصباح؟',o:['البطة', 'الديك', 'العصفور'],a:1},{q:'من يقول «ماء ماء»؟',o:['البقرة', 'الماعز', 'الخروف'],a:1},{q:'من يزأر في الغابة؟',o:['الفيل', 'الأسد', 'القرد'],a:1},{q:'من يقول «كواك كواك»؟',o:['الدجاجة', 'البطة', 'الحمامة'],a:1},{q:'من يصهل؟',o:['الحصان', 'الجمل', 'الحمار'],a:0},{q:'من يقول «مووو»؟',o:['الماعز', 'البقرة', 'القطة'],a:1}]},
+  colormix:{title:'🌈 مزج الألوان',qs:[{q:'أحمر + أصفر = ؟',o:['برتقالي', 'أخضر', 'بنفسجي'],a:0},{q:'أزرق + أصفر = ؟',o:['أحمر', 'أخضر', 'وردي'],a:1},{q:'أحمر + أزرق = ؟',o:['بنفسجي', 'أصفر', 'أبيض'],a:0},{q:'أبيض + أحمر = ؟',o:['وردي', 'أسود', 'أزرق'],a:0},{q:'لون العشب؟',o:['أخضر', 'أحمر', 'أصفر'],a:0},{q:'لون الموز الناضج؟',o:['أزرق', 'أصفر', 'أسود'],a:1},{q:'ألوان قوس قزح تبدأ بـ؟',o:['الأحمر', 'الأسود', 'الأبيض'],a:0},{q:'لون الثلج؟',o:['أبيض', 'أخضر', 'برتقالي'],a:0}]},
+  timefun:{title:'⏰ الوقت والأيام',qs:[{q:'كم يومًا في الأسبوع؟',o:['٦', '٧', '٨'],a:1},{q:'ما اليوم الذي يأتي بعد الجمعة؟',o:['الخميس', 'السبت', 'الأحد'],a:1},{q:'متى تشرق الشمس؟',o:['في الصباح', 'في منتصف الليل', 'عند الغروب'],a:0},{q:'كم شهرًا في السنة؟',o:['١٠', '١١', '١٢'],a:2},{q:'ما أول أيام الأسبوع في بلاد كثيرة؟',o:['الأحد', 'الجمعة', 'الثلاثاء'],a:0},{q:'متى ننام عادة؟',o:['في الليل', 'في الصباح', 'وقت الظهر'],a:0},{q:'كم ساعة في اليوم؟',o:['١٢', '٢٤', '٦٠'],a:1},{q:'ما الفصل الذي يأتي بعد الشتاء؟',o:['الصيف', 'الخريف', 'الربيع'],a:2}]}
  };
  var host=document.createElement('section');host.id='allGamesHost';
  host.style.cssText='display:none;position:fixed;inset:0;z-index:297;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
@@ -2632,10 +2675,271 @@ document.addEventListener('click',function(e){
        var sh2=g2.querySelector('.sec-head');if(sh2)sh2.style.display='none';
        var cards=document.getElementById('gameMenu').children;
        var play=cards[c.i]&&cards[c.i].querySelector('button');if(play)play.click();
-     }else{playNew(c.id);}
+     }else if(c.t==='fun'){playFun(c.id);}else{playNew(c.id);}
    };
    grid.appendChild(b);
  });
+ /* kids-fun-games-v1 */
+ function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+ function funShell(title,sub,body){
+  return '<div style="background:#fff;border:3px solid #ffd778;border-radius:28px;padding:24px 16px;text-align:center;box-shadow:0 16px 36px rgba(10,37,64,.12)">'
+   +'<h3 style="font-size:clamp(24px,4vw,34px);color:#0a2540;margin:0 0 6px">'+title+'</h3>'
+   +'<div id="agSub" style="font-weight:900;color:#0e5a6e;font-size:18px;margin-bottom:14px">'+sub+'</div>'
+   +body+'<div id="agFeed" style="min-height:44px;font-size:22px;font-weight:900;margin-top:14px"></div></div>';
+ }
+ function feed(msg,ok){var f=document.getElementById('agFeed');if(f){f.textContent=msg;f.style.color=ok?'#14804a':'#c2502a';}}
+ function finishFun(score,total,again){
+  slot.innerHTML='<div style="background:#fff;border:3px solid #ffd778;border-radius:28px;padding:34px 20px;text-align:center">'
+   +'<div style="font-size:64px">🏆🎉</div><h3 style="font-size:30px;color:#0a2540">أحسنت يا بطل!</h3>'
+   +'<p style="font-size:22px;font-weight:900">جمعت '+score+' من '+total+' نجوم ⭐</p>'
+   +'<button id="agAgain" style="background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:999px;padding:14px 34px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit">العب مرة أخرى 🎮</button></div>';
+  document.getElementById('agAgain').onclick=again;
+ }
+ var BTN='border:3px solid #ffd778;background:#fff7e6;border-radius:20px;padding:14px 8px;font-size:30px;font-weight:900;cursor:pointer;font-family:inherit;color:#0a2540;min-height:72px';
+ function playFun(id){
+  home.style.display='none';inner=true;host.scrollTop=0;
+  if(window.__musePush)window.__musePush('allGamesInner');
+  if(id==='memory'){
+   var pics=shuffle(['🍎','🦁','🚗','🌙','🐟','⚽']),cards=shuffle(pics.concat(pics)),open=[],matched=0,lock=false,score=0;
+   slot.innerHTML=funShell('🃏 ذاكرة الصور','اقلب بطاقتين وطابق الصورتين المتشابهتين ⭐ '+score,
+    '<div id="agGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto"></div>');
+   var grid=document.getElementById('agGrid');
+   cards.forEach(function(pic){
+    var b=document.createElement('button');b.type='button';b.textContent='❓';b.style.cssText=BTN+';font-size:40px;min-height:92px';
+    b.onclick=function(){
+     if(lock||b.dataset.done||open.indexOf(b)>-1)return;
+     b.textContent=pic;b.style.background='#e0f2fe';open.push(b);
+     if(open.length===2){lock=true;
+      if(open[0].textContent===open[1].textContent){
+       open.forEach(function(x){x.dataset.done='1';x.style.background='#dcfce7';x.style.borderColor='#22c55e';});
+       matched++;score++;open=[];lock=false;feed('ممتاز! زوج صحيح ⭐ '+score+' من 6',true);
+       document.getElementById('agSub').textContent='طابقت '+matched+' من 6 أزواج ⭐ '+score;
+       if(matched===6)setTimeout(function(){finishFun(score,6,function(){playFunInner('memory');});},900);
+      }else{feed('ليستا متشابهتين، تذكّر مكانهما وحاول 💪',false);
+       setTimeout(function(){open.forEach(function(x){x.textContent='❓';x.style.background='#fff7e6';});open=[];lock=false;},850);}
+     }};
+    grid.appendChild(b);
+   });
+  }
+  else if(id==='puzzle'||id==='sortorder'){
+   var rounds=id==='puzzle'?[
+     {label:'رتّب قطع الصورة: شمس ثم سحابة ثم شجرة ثم زهرة ثم فراشة ثم قوس قزح',items:['🌞','☁️','🌳','🌸','🦋','🌈']},
+     {label:'رتّب رحلة الصاروخ: أرض ثم صاروخ ثم قمر ثم نجمة ثم كوكب ثم شمس',items:['🌍','🚀','🌙','⭐','🪐','🌞']},
+     {label:'رتّب من البيضة: بيضة ثم صوص ثم دجاجة ثم عش ثم شجرة ثم شمس',items:['🥚','🐣','🐔','🪺','🌳','🌞']}]
+    :[{label:'اضغط من الأصغر إلى الأكبر',items:[{t:'🐜',v:1},{t:'🐭',v:2},{t:'🐱',v:3},{t:'🐶',v:4},{t:'🐴',v:5},{t:'🐘',v:6}]},
+      {label:'اضغط الأعداد من الأصغر إلى الأكبر',items:[{t:'٣',v:3},{t:'٧',v:7},{t:'١٢',v:12},{t:'٢٠',v:20},{t:'٣٥',v:35},{t:'٥٠',v:50}]},
+      {label:'اضغط من الأقصر إلى الأطول',items:[{t:'🌱',v:1},{t:'🌿',v:2},{t:'🌷',v:3},{t:'🌻',v:4},{t:'🌴',v:5},{t:'🌲',v:6}]}];
+   var ri=0,score=0;
+   (function round(){
+    var r=rounds[ri],items=r.items.map(function(x){return typeof x==='string'?{t:x,v:r.items.indexOf(x)+1}:x;});
+    var expect=1,placed=[];
+    slot.innerHTML=funShell(id==='puzzle'?'🧩 بازل الصور':'📏 رتّب من الأصغر',
+     'الجولة '+(ri+1)+' من 3 · '+r.label+' ⭐ '+score,
+     '<div id="agSlots" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:76px;margin-bottom:16px"></div>'
+     +'<div id="agGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto"></div>');
+    var slots=document.getElementById('agSlots'),grid=document.getElementById('agGrid');
+    items.forEach(function(){var d=document.createElement('div');d.textContent='·';d.style.cssText='width:64px;height:64px;border:3px dashed #f0c36d;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:36px;background:#fffdf5';slots.appendChild(d);});
+    shuffle(items).forEach(function(it){
+     var b=document.createElement('button');b.type='button';b.textContent=it.t;b.style.cssText=BTN+';font-size:'+(id==='sortorder'&&ri!==1?(24+it.v*6):38)+'px';
+     b.onclick=function(){
+      if(b.disabled)return;
+      if(it.v===expect){b.disabled=true;b.style.opacity='.35';slots.children[expect-1].textContent=it.t;slots.children[expect-1].style.borderStyle='solid';slots.children[expect-1].style.background='#dcfce7';expect++;feed('صح! أكمل يا بطل ⭐',true);
+       if(expect>items.length){score++;setTimeout(function(){ri++;if(ri<rounds.length)round();else finishFun(score,3,function(){playFunInner(id);});},900);}}
+      else feed('ليست القطعة التالية، فكّر وحاول 💪',false);
+     };
+     grid.appendChild(b);
+    });
+   })();
+  }
+  else if(id==='maze'){
+   var levels=[
+    ['S..#⭐','.#.#.','.#...','...#.','##...'],
+    ['S#...','.#.#.','...#.','##.#.','....⭐'],
+    ['S..##','##...','..#.#','.##..','....⭐']];
+   var li=0,score=0;
+   (function level(){
+    var g=levels[li].map(function(r){return r.split('');}),px=0,py=0;
+    g.forEach(function(r,y){r.forEach(function(c,x){if(c==='S'){px=x;py=y;}});});
+    slot.innerHTML=funShell('🌀 المتاهة','المستوى '+(li+1)+' من 3 · ساعد الأرنب 🐰 يوصل للنجمة ⭐ '+score,
+     '<div id="agMaze" style="display:grid;grid-template-columns:repeat(5,56px);gap:6px;justify-content:center;margin-bottom:16px"></div>'
+     +'<div style="display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center">'
+     +'<span></span><button type="button" data-mv="0,-1" style="'+BTN+'">⬆️</button><span></span>'
+     +'<button type="button" data-mv="1,0" style="'+BTN+'">➡️</button><button type="button" data-mv="0,1" style="'+BTN+'">⬇️</button><button type="button" data-mv="-1,0" style="'+BTN+'">⬅️</button></div>');
+    var mz=document.getElementById('agMaze');
+    function draw(){
+     mz.innerHTML='';
+     g.forEach(function(r,y){r.forEach(function(c,x){
+      var d=document.createElement('div');
+      d.textContent=(x===px&&y===py)?'🐰':(c==='#'?'🧱':(c==='⭐'?'⭐':'·'));
+      d.style.cssText='width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;background:'+(c==='#'?'#e7e5e4':'#f0fdf4')+';border:2px solid #bbf7d0';
+      mz.appendChild(d);});});
+    }
+    draw();
+    slot.querySelectorAll('[data-mv]').forEach(function(b){
+     b.onclick=function(){
+      var p=b.dataset.mv.split(','),nx=px+ +p[0],ny=py+ +p[1];
+      if(ny<0||ny>=g.length||nx<0||nx>=g[0].length||g[ny][nx]==='#'){feed('طريق مسدود! جرّب اتجاهًا آخر 🧱',false);return;}
+      px=nx;py=ny;draw();
+      if(g[py][px]==='⭐'){score++;feed('وصلت للنجمة! ⭐',true);
+       setTimeout(function(){li++;if(li<levels.length)level();else finishFun(score,3,function(){playFunInner('maze');});},900);}
+      else feed('أحسنت، أكمل الطريق 🐰',true);
+     };
+    });
+   })();
+  }
+  else if(id==='coloring'){
+   var pics=[
+    {name:'السمكة',svg:'<ellipse class="part" cx="150" cy="110" rx="95" ry="60" fill="#fff" stroke="#0a2540" stroke-width="5"/><polygon class="part" points="235,110 300,60 300,160" fill="#fff" stroke="#0a2540" stroke-width="5"/><circle class="part" cx="105" cy="95" r="16" fill="#fff" stroke="#0a2540" stroke-width="5"/><path class="part" d="M130 55 Q170 20 205 55 Q170 75 130 55" fill="#fff" stroke="#0a2540" stroke-width="5"/>'},
+    {name:'البيت',svg:'<rect class="part" x="80" y="110" width="160" height="110" fill="#fff" stroke="#0a2540" stroke-width="5"/><polygon class="part" points="60,115 160,40 260,115" fill="#fff" stroke="#0a2540" stroke-width="5"/><rect class="part" x="140" y="160" width="42" height="60" fill="#fff" stroke="#0a2540" stroke-width="5"/><rect class="part" x="95" y="130" width="34" height="34" fill="#fff" stroke="#0a2540" stroke-width="5"/><circle class="part" cx="275" cy="55" r="26" fill="#fff" stroke="#0a2540" stroke-width="5"/>'},
+    {name:'الفراشة',svg:'<ellipse class="part" cx="95" cy="85" rx="62" ry="42" fill="#fff" stroke="#0a2540" stroke-width="5"/><ellipse class="part" cx="225" cy="85" rx="62" ry="42" fill="#fff" stroke="#0a2540" stroke-width="5"/><ellipse class="part" cx="105" cy="165" rx="50" ry="36" fill="#fff" stroke="#0a2540" stroke-width="5"/><ellipse class="part" cx="215" cy="165" rx="50" ry="36" fill="#fff" stroke="#0a2540" stroke-width="5"/><ellipse class="part" cx="160" cy="125" rx="20" ry="72" fill="#fff" stroke="#0a2540" stroke-width="5"/>'}];
+   var pi=0,score=0,colors=['#ef4444','#f97316','#facc15','#22c55e','#06b6d4','#3b82f6','#a855f7','#ec4899'];
+   (function pic(){
+    var color=colors[0],done={};
+    slot.innerHTML=funShell('🖍️ لوّن الصورة','الصورة '+(pi+1)+' من 3 · لوّن '+pics[pi].name+' كلها ⭐ '+score,
+     '<div id="agPal" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:14px"></div>'
+     +'<svg viewBox="0 0 320 240" style="width:min(92vw,460px);background:#f0f9ff;border:3px solid #bae6fd;border-radius:24px">'+pics[pi].svg+'</svg>'
+     +'<div><button id="agDone" type="button" disabled style="margin-top:14px;background:linear-gradient(135deg,#e11d48,#f59e0b);color:#fff;border:0;border-radius:999px;padding:14px 34px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;opacity:.45">انتهيت 🎨</button></div>');
+    var pal=document.getElementById('agPal');
+    colors.forEach(function(c){
+     var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','لون');b.style.cssText='width:52px;height:52px;border-radius:50%;border:4px solid '+(c===color?'#0a2540':'#fff')+';background:'+c+';cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)';
+     b.onclick=function(){color=c;pal.querySelectorAll('button').forEach(function(x){x.style.borderColor='#fff';});b.style.borderColor='#0a2540';};
+     pal.appendChild(b);
+    });
+    var parts=slot.querySelectorAll('.part');
+    parts.forEach(function(part,i){
+     part.style.cursor='pointer';
+     part.addEventListener('click',function(){
+      part.setAttribute('fill',color);done[i]=1;
+      var n=Object.keys(done).length;
+      feed('جميل! لوّنت '+n+' من '+parts.length+' أجزاء 🎨',true);
+      if(n===parts.length){var d=document.getElementById('agDone');d.disabled=false;d.style.opacity='1';}
+     });
+    });
+    document.getElementById('agDone').onclick=function(){
+     score++;pi++;if(pi<pics.length)pic();else finishFun(score,3,function(){playFunInner('coloring');});
+    };
+   })();
+  }
+  else if(id==='huntletter'||id==='huntnumber'||id==='oddone'){
+   var rounds=id==='huntletter'?[
+     {t:'ب',pool:['ت','ب','ن','ث','ب','ي','ت','ن','ث','ي','ب','ت']},
+     {t:'س',pool:['ش','ص','س','ض','ش','س','ص','ض','س','ش','ص','ض']},
+     {t:'م',pool:['ن','م','هـ','و','م','ن','هـ','م','و','ن','م','هـ']},
+     {t:'ع',pool:['غ','ع','ح','خ','ع','غ','ح','ع','خ','غ','ع','ح']},
+     {t:'ر',pool:['ز','ر','د','ذ','ر','ز','د','ر','ذ','ز','ر','د']},
+     {t:'ق',pool:['ف','ق','و','ق','ف','و','ق','ف','ق','و','ف','ق']}]
+    :id==='huntnumber'?[
+     {t:'٥',pool:['٣','٥','٨','٢','٥','٩','٣','٨','٥','٢','٩','٣']},
+     {t:'٧',pool:['١','٧','٤','٩','٧','١','٤','٧','٩','١','٧','٤']},
+     {t:'١٢',pool:['٢١','١٢','١٥','١٢','٢٠','١٥','٢١','١٢','٢٠','١٥','١٢','٢١']},
+     {t:'٩',pool:['٦','٩','٨','٩','٦','٨','٩','٦','٩','٨','٦','٩']},
+     {t:'٢٠',pool:['٢٠','٢','٢٠','١٢','٢','٢٠','١٢','٢٠','٢','١٢','٢٠','٢']},
+     {t:'٤',pool:['٤','٩','١٤','٤','٩','٤','١٤','٩','٤','١٤','٤','٩']}]
+    :[{t:'🐶',pool:['🐱','🐱','🐶','🐱','🐱','🐱','🐱','🐱','🐱']},
+      {t:'🍎',pool:['🍌','🍌','🍌','🍎','🍌','🍌','🍌','🍌','🍌']},
+      {t:'⭐',pool:['🌙','🌙','🌙','🌙','⭐','🌙','🌙','🌙','🌙']},
+      {t:'🚗',pool:['✈️','✈️','🚗','✈️','✈️','✈️','✈️','✈️','✈️']},
+      {t:'🌸',pool:['🌸','🌸','🌸','🌸','🌸','🌻','🌸','🌸','🌸']},
+      {t:'🐟',pool:['🐦','🐦','🐦','🐦','🐦','🐦','🐟','🐦','🐦']}];
+   var ri=0,score=0;
+   (function round(){
+    var r=rounds[ri];
+    var title=id==='huntletter'?'🎯 صيد الحروف':id==='huntnumber'?'🔢 صيد الأرقام':'👀 المختلف بينهم';
+    var label=id==='oddone'?'ابحث عن الصورة المختلفة واضغطها':'اصطد كل «'+r.t+'» واضغطها';
+    var need=r.pool.filter(function(x){return x===r.t;}).length,got=0;
+    slot.innerHTML=funShell(title,'الجولة '+(ri+1)+' من '+rounds.length+' · '+label+' ⭐ '+score,
+     '<div id="agGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto"></div>');
+    var grid=document.getElementById('agGrid');
+    shuffle(r.pool).forEach(function(x){
+     var b=document.createElement('button');b.type='button';b.textContent=x;b.style.cssText=BTN+';font-size:38px';
+     b.onclick=function(){
+      if(b.disabled)return;
+      if(x===r.t){b.disabled=true;b.style.background='#dcfce7';b.style.borderColor='#22c55e';got++;
+       feed('أصبت! '+got+' من '+need+' 🎯',true);
+       if(got===need){score++;setTimeout(function(){ri++;if(ri<rounds.length)round();else finishFun(score,rounds.length,function(){playFunInner(id);});},850);}}
+      else{b.disabled=true;b.style.background='#fee2e2';b.style.borderColor='#ef4444';feed('ليست المطلوبة، ابحث جيدًا 👀',false);}
+     };
+     grid.appendChild(b);
+    });
+   })();
+  }
+  else if(id==='matchpairs'){
+   var sets=[
+    [['🍎','تفاحة'],['🦁','أسد'],['🚗','سيارة'],['🌙','قمر'],['🐟','سمكة'],['⚽','كرة']],
+    [['🍌','موز'],['🐘','فيل'],['✈️','طائرة'],['🌞','شمس'],['🦆','بطة'],['📚','كتب']],
+    [['🍇','عنب'],['🐰','أرنب'],['🚲','دراجة'],['⭐','نجمة'],['🐱','قطة'],['🎈','بالون']]];
+   var si=0,score=0;
+   (function set(){
+    var pairs=sets[si],sel=null,matched=0;
+    slot.innerHTML=funShell('💞 طابق الزوجين','المجموعة '+(si+1)+' من 3 · اضغط صورة ثم اسمها ⭐ '+score,
+     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:620px;margin:0 auto"><div id="agLeft" style="display:grid;gap:12px"></div><div id="agRight" style="display:grid;gap:12px"></div></div>');
+    var L=document.getElementById('agLeft'),R=document.getElementById('agRight');
+    pairs.forEach(function(pr,i){
+     var b=document.createElement('button');b.type='button';b.textContent=pr[0];b.style.cssText=BTN+';font-size:42px';
+     b.onclick=function(){if(b.disabled)return;sel={i:i,b:b};L.querySelectorAll('button').forEach(function(x){x.style.borderColor='#ffd778';});b.style.borderColor='#db2777';feed('الآن اضغط اسمها 💞',true);};
+     L.appendChild(b);
+    });
+    shuffle(pairs.map(function(pr,i){return {w:pr[1],i:i};})).forEach(function(it){
+     var b=document.createElement('button');b.type='button';b.textContent=it.w;b.style.cssText=BTN+';font-size:26px';
+     b.onclick=function(){
+      if(b.disabled)return;
+      if(!sel){feed('اضغط صورة أولًا 🖼️',false);return;}
+      if(sel.i===it.i){sel.b.disabled=true;b.disabled=true;sel.b.style.background='#dcfce7';b.style.background='#dcfce7';matched++;sel=null;feed('زوج صحيح! '+matched+' من 6 ⭐',true);
+       if(matched===6){score++;setTimeout(function(){si++;if(si<sets.length)set();else finishFun(score,3,function(){playFunInner('matchpairs');});},900);}}
+      else{feed('ليس اسمها، حاول مرة أخرى 💪',false);sel.b.style.borderColor='#ffd778';sel=null;}
+     };
+     R.appendChild(b);
+    });
+   })();
+  }
+  else if(id==='wheelstars'){
+   var pool=[
+    {q:'🍎 ما هذه؟',o:['تفاحة','موزة','عنب'],a:0},{q:'كم عدد أيام الأسبوع؟',o:['٥','٧','٩'],a:1},
+    {q:'🦁 من ملك الغابة؟',o:['الفيل','الأسد','الزرافة'],a:1},{q:'٢ + ٢ = ؟',o:['٣','٤','٥'],a:1},
+    {q:'لون السماء؟',o:['أزرق','أخضر','أحمر'],a:0},{q:'بمَ تبدأ كلمة «باب»؟',o:['م','ب','ت'],a:1},
+    {q:'🚗 ما هذه؟',o:['قطار','سيارة','طائرة'],a:1},{q:'ضد كبير؟',o:['صغير','طويل','سريع'],a:0},
+    {q:'⭐ أين تظهر النجوم؟',o:['في البحر','في السماء ليلًا','تحت الأرض'],a:1},{q:'٥ - ١ = ؟',o:['٤','٣','٦'],a:0}];
+   var used=[],score=0,rounds=0;
+   slot.innerHTML=funShell('🎡 عجلة النجوم','دوّر العجلة وأجب واجمع النجوم ⭐ 0',
+    '<div id="agWheel" style="font-size:92px;line-height:1.2;transition:transform 1s">🎡</div>'
+    +'<button id="agSpin" type="button" style="background:linear-gradient(135deg,#9333ea,#ec4899);color:#fff;border:0;border-radius:999px;padding:16px 40px;font-size:20px;font-weight:900;cursor:pointer;font-family:inherit">دوّر العجلة 🎡</button>'
+    +'<div id="agQ" style="margin-top:18px"></div>');
+   var spin=document.getElementById('agSpin');
+   spin.onclick=function(){
+    if(rounds>=8)return;
+    spin.disabled=true;spin.style.opacity='.5';
+    var w=document.getElementById('agWheel');w.style.transform='rotate('+(720+Math.floor(Math.random()*360))+'deg)';
+    feed('العجلة تدور… 🎡',true);
+    setTimeout(function(){
+     var avail=pool.map(function(_,i){return i;}).filter(function(i){return used.indexOf(i)<0;});
+     var qi=avail[Math.floor(Math.random()*avail.length)];used.push(qi);rounds++;
+     var q=pool[qi],box=document.getElementById('agQ');
+     box.innerHTML='<div style="font-size:30px;font-weight:900;color:#0a2540;margin-bottom:14px">'+q.q+'</div>'
+      +'<div id="agOpts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:640px;margin:0 auto"></div>';
+     feed('السؤال '+rounds+' من 8 ⭐ '+score,true);
+     var opts=document.getElementById('agOpts');
+     q.o.forEach(function(o,i){
+      var b=document.createElement('button');b.type='button';b.textContent=o;b.style.cssText=BTN+';font-size:24px';
+      b.onclick=function(){
+       if(b.disabled)return;
+       if(i===q.a){score++;b.style.background='#dcfce7';b.style.borderColor='#22c55e';
+        opts.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+        document.getElementById('agSub').textContent='دوّر العجلة وأجب واجمع النجوم ⭐ '+score;
+        feed('إجابة صحيحة! نجمة جديدة ⭐',true);
+        setTimeout(function(){box.innerHTML='';if(rounds>=8)finishFun(score,8,function(){playFunInner('wheelstars');});else{spin.disabled=false;spin.style.opacity='1';}},1100);}
+       else{b.disabled=true;b.style.background='#fee2e2';feed('قريب! حاول مرة أخرى 💪',false);}
+      };
+      opts.appendChild(b);
+     });
+    },1050);
+   };
+  }
+ }
+ function playFunInner(id){
+  /* replay without pushing another history step */
+  var keep=window.__musePush;window.__musePush=null;
+  try{playFun(id);}finally{window.__musePush=keep;}
+ }
  function playNew(id){
    var game=NEW[id],idx=0,score=0,answered=false;
    home.style.display='none';inner=true;host.scrollTop=0;
@@ -2673,6 +2977,26 @@ document.addEventListener('click',function(e){
    }
    show();
  }
+
+ window.__allGamesItems=CARDS.map(function(c){
+  var key=c.id||(c.t==='wheel'?'wheel':'gen'+c.i);
+  return {id:key,icon:c.icon,title:c.title,desc:c.desc+' — '+c.level};
+ });
+ window.__openAllGame=function(key){
+  var idx=-1;CARDS.forEach(function(c,i){var k=c.id||(c.t==='wheel'?'wheel':'gen'+c.i);if(k===key)idx=i;});
+  if(idx<0)return;
+  document.querySelectorAll('.ts-results').forEach(function(x){x.style.display='none';x.classList.remove('open');});
+  if(host.style.display!=='block'){
+   cleanupSlot();active=true;home.style.display='block';
+   if(window.__musePush)window.__musePush('allGamesHost');
+   host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
+  }
+  grid.children[idx].click();
+ };
+ document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-open-all-game]'):null;
+  if(b)window.__openAllGame(b.getAttribute('data-open-all-game'));
+ });
  // returning from foundation/general games lands back on this grid
  var fgClose=document.getElementById('fgClose');
  if(fgClose)fgClose.addEventListener('click',function(){if(active&&inner)setTimeout(backToGrid,0);});
@@ -3421,6 +3745,10 @@ attach('topSearch','topSearchResults',function(){
   out.push({title:(l.icon?l.icon+' ':'')+l.title,sub:'القانون والحقوق — '+(l.desc||''),attrs:{'data-open-law-topic':l.id},suggest:[l.title,'القانون والحقوق'],
    fields:[[l.title,12],[l.desc,6],['القانون والحقوق',8]]});
  });
+ (window.__allGamesItems||[]).forEach(function(l){
+   out.push({title:(l.icon?l.icon+' ':'')+l.title,sub:'الألعاب التعليمية التفاعلية — '+(l.desc||''),attrs:{'data-open-all-game':l.id},suggest:[l.title,'الألعاب التعليمية التفاعلية','ألعاب أطفال'],
+    fields:[[l.title,12],[l.desc,6],['الألعاب التعليمية التفاعلية ألعاب أطفال العب وتعلّم',8]]});
+  });
  return out;
 },{openClass:true,baseClass:'ts-results',itemClass:'ts-item',limit:14});
 
