@@ -86,6 +86,19 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 .stage-title p{margin:0;line-height:1.95;opacity:.97}
 @media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 </style>
+
+<style id="unified-opening-order">
+/* Unified opening order: photo, platform name, search, main sections; notes/contact below */
+header{position:static!important}
+.header-in{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important;padding-top:16px!important;padding-bottom:14px!important}
+header .wrap.nav{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+header .brand{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important}
+header .avatar{margin:0 auto!important}
+header h1,header .brand b{text-align:center!important}
+.unified-nav-wrap{max-width:1180px;margin:0 auto;padding:6px 18px 18px}
+.unified-nav-wrap nav{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;margin:14px auto 0!important}
+.unified-nav-wrap nav a{display:inline-block;padding:9px 16px;border:1.5px solid #d8cfae;border-radius:999px;background:#fff;color:#0a2540;text-decoration:none;font-weight:800;font-size:14.5px}
+</style>
 </head>
 <body>
 <script>
@@ -239,13 +252,25 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 <h1>منصة الدكتور الطبية<span class="en">Medical Platform with Dr. Ali Fathi</span></h1>
 </div></header>
 <main class="wrap">
+
+
+
+<input class="search" id="search" type="search" placeholder="🔍 ابحث عن موضوع وافتحه مباشرة… مثال: حروق أو سكري أو حمى الأطفال">
+<div id="searchResults"></div>
+<div class="cats" id="cats"></div>
+<div class="smallrow">
+<button data-unique="about">عن المنصة</button>
+<button data-unique="emergency">🚨 أرقام الطوارئ</button>
+<button data-unique="tips">كيف تستخدم المنصة؟</button>
+</div>
 <div class="hero"><b>🩺 صحتك أمانة… افهم جسمك واحمِ أسرتك!</b>
 <p>محتوى طبي تثقيفي مبسط وموثوق: إسعافات أولية خطوة بخطوة، أعراض شائعة ومتى تقلق، أمراض شائعة والوقاية منها، صحة الأطفال والمرأة والأسرة، ونمط حياة صحي. كل موضوع: ما هو، الأعراض، الأسباب، الوقاية، ومتى تراجع الطبيب فورًا.</p>
 <div class="progress"><i id="progressBar"></i></div><div id="progressText"></div></div>
 <div class="disclaimer">⚠️ <b>تنبيه مهم:</b> محتوى هذه المنصة للتثقيف الصحي العام فقط، وليس بديلًا عن استشارة الطبيب أو التشخيص أو العلاج. لا نصف أدوية ولا جرعات؛ وعند أي عرض مقلق أو حالة طارئة راجع الطبيب أو أقرب مستشفى فورًا.</div>
 <div class="emergency">🚨 أرقام الطوارئ — مصر: إسعاف <a href="tel:123">123</a> · وزارة الصحة <a href="tel:105">105</a> &nbsp;|&nbsp; السعودية: الطوارئ الموحد <a href="tel:911">911</a> · الإسعاف <a href="tel:997">997</a> · وزارة الصحة <a href="tel:937">937</a></div>
-<input class="search" id="search" type="search" placeholder="🔍 ابحث عن موضوع وافتحه مباشرة… مثال: حروق أو سكري أو حمى الأطفال">
-<div id="searchResults"></div>
+
+</main>
+<div class="wrap">
 <div class="contact">
 <div style="font-size:19px;font-weight:900">للتواصل مع دكتور علي فتحي</div>
 <a href="tel:+201014311575">🇪🇬 من مصر <span dir="ltr">00201014311575</span></a> ·
@@ -253,13 +278,7 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 <a class="wa" href="https://wa.me/201014311575" target="_blank" rel="noopener">واتساب مصر</a>
 <a class="wa" href="https://wa.me/966502432644" target="_blank" rel="noopener">واتساب السعودية</a>
 </div>
-<div class="cats" id="cats"></div>
-<div class="smallrow">
-<button data-unique="about">عن المنصة</button>
-<button data-unique="emergency">🚨 أرقام الطوارئ</button>
-<button data-unique="tips">كيف تستخدم المنصة؟</button>
 </div>
-</main>
 <footer>إعداد: دكتور علي فتحي<br>منصة مجانية للتثقيف الصحي العام — ليست بديلًا عن الطبيب</footer>
 
 <section class="view" id="catView"><div class="wrap">
