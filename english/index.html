@@ -123,6 +123,19 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 .spell-word{margin-top:9px;color:#1e3a8a;font-size:23px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
 @media(max-width:380px){.word-actions .speak{padding:9px 14px;font-size:14.5px}.spell-letter{height:44px;font-size:24px}.spell-box.long .spell-letter{font-size:17px}}
 </style>
+
+<style id="unified-opening-order">
+/* Unified opening order: photo, platform name, search, main sections; notes/contact below */
+header{position:static!important}
+.header-in{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important;padding-top:16px!important;padding-bottom:14px!important}
+header .wrap.nav{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+header .brand{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:8px!important}
+header .avatar{margin:0 auto!important}
+header h1,header .brand b{text-align:center!important}
+.unified-nav-wrap{max-width:1180px;margin:0 auto;padding:6px 18px 18px}
+.unified-nav-wrap nav{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;margin:14px auto 0!important}
+.unified-nav-wrap nav a{display:inline-block;padding:9px 16px;border:1.5px solid #d8cfae;border-radius:999px;background:#fff;color:#0a2540;text-decoration:none;font-weight:800;font-size:14.5px}
+</style>
 </head>
 <body>
 <span class="abc" style="top:12%;inset-inline-start:3%;font-size:90px">A</span>
@@ -133,11 +146,21 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 <h1>منصة دكتور علي فتحي لتعليم اللغة الإنجليزية<span class="en">English with Dr. Ali Fathi</span></h1>
 </div></header>
 <main class="wrap">
+
+<input class="search" id="search" type="search" placeholder="🔍 ابحث عن درس وافتحه مباشرة… مثال: الماضي أو colors">
+<div id="searchResults"></div>
+<div class="cats" id="cats"></div>
+<div class="smallrow">
+<button data-unique="about">عن المنصة</button>
+<button data-unique="tips">كيف تذاكر الإنجليزية؟</button>
+<button data-unique="placement">🎯 اختبار تحديد المستوى</button>
+</div>
 <div class="hero"><b>🌟 من أول حرف… حتى الانطلاق في الإنجليزية!</b>
 <p>دروس كاملة بالعربية المبسطة، مع النطق والاستماع والتدريبات والألعاب التفاعلية، خطوة بخطوة من مرحلة التأسيس حتى المستوى المتقدم B2، مع مفردات بالصور ومحادثات عملية، وأنشطة وألعاب ملونة لأطفال KG والصف الأول.</p>
 <div class="progress"><i id="progressBar"></i></div><div id="progressText"></div></div>
-<input class="search" id="search" type="search" placeholder="🔍 ابحث عن درس وافتحه مباشرة… مثال: الماضي أو colors">
-<div id="searchResults"></div>
+
+</main>
+<div class="wrap">
 <div class="contact">
 <div style="font-size:19px;font-weight:900">للتواصل مع دكتور علي فتحي</div>
 <a href="tel:+201014311575">🇪🇬 من مصر <span dir="ltr">00201014311575</span></a> ·
@@ -145,13 +168,7 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 <a class="wa" href="https://wa.me/201014311575" target="_blank" rel="noopener">واتساب مصر</a>
 <a class="wa" href="https://wa.me/966502432644" target="_blank" rel="noopener">واتساب السعودية</a>
 </div>
-<div class="cats" id="cats"></div>
-<div class="smallrow">
-<button data-unique="about">عن المنصة</button>
-<button data-unique="tips">كيف تذاكر الإنجليزية؟</button>
-<button data-unique="placement">🎯 اختبار تحديد المستوى</button>
 </div>
-</main>
 <footer>إعداد: دكتور علي فتحي<br>منصة مجانية لتعليم اللغة الإنجليزية من التأسيس حتى الانطلاق</footer>
 
 <section class="view" id="stageView"><div class="wrap">
