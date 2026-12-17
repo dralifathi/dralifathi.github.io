@@ -464,5 +464,177 @@ document.getElementById('bioClose').onclick=function(){history.back();};
 document.getElementById('bioModal').addEventListener('click',function(e){if(e.target.id==='bioModal')history.back();});
 </script>
 <script data-goatcounter="https://dralifathi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script></body>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
+
+<!-- ali-smart-search-v1 -->
+<style id="ali-smart-search-style">
+.ali-search-head{font-weight:900;color:#0a2540;background:#eef6ff;border:2px solid #bfdbfe;border-radius:16px;padding:10px 14px;line-height:1.8}
+.ali-suggests{display:flex;flex-wrap:wrap;gap:8px}
+.ali-suggests .ali-suggest-label{font-weight:900;color:#5b6b7c;align-self:center}
+button.ali-suggest-chip{width:auto!important;text-align:center!important;background:#fff7e6!important;border:2px solid #f0c36d!important;border-radius:999px!important;padding:7px 14px!important;font-size:15px!important;font-weight:800!important;color:#7a4b00!important;cursor:pointer;font-family:inherit;line-height:1.7}
+.ali-search-empty{font-weight:800;color:#8a3b12;background:#fff4e5;border:2px solid #f0c36d;border-radius:16px;padding:12px 16px;line-height:1.9}
+.ali-result-sub{display:block;font-weight:600;font-size:14.5px;opacity:.85;line-height:1.8;margin-top:2px}
+</style>
+<script id="ali-smart-search-v1">
+(function(){
+if(window.__aliSmartSearchV1)return;window.__aliSmartSearchV1=1;
+function norm(s){return String(s==null?'':s).toLowerCase()
+ .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+ .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+ .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
+ .replace(/[^a-z0-9\u0621-\u064A]+/g,' ').replace(/\s+/g,' ').trim();}
+window.__aliSmartNorm=norm;
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function stripAl(t){return t.length>3&&t.indexOf('ال')===0?t.slice(2):t;}
+function level(hay,q){
+ if(!hay||!q)return 0;
+ var p=' '+hay+' ',vs=[q],s=stripAl(q);
+ if(s!==q)vs.push(s);
+ for(var i=0;i<vs.length;i++){
+  if(p.indexOf(' '+vs[i]+' ')>-1)return 5;
+  if(p.indexOf(' '+vs[i])>-1)return 4;
+ }
+ for(var j=0;j<vs.length;j++){if(hay.indexOf(vs[j])>-1)return 3;}
+ return 0;
+}
+function prepare(it){
+ it._fields=(it.fields||[]).map(function(f){return [norm(f[0]),f[1]||1];}).filter(function(f){return f[0];});
+ it._title=norm(it.title);
+ return it;
+}
+function score(it,qtokens,phrase){
+ var total=0,missing=0;
+ if(phrase&&it._title.indexOf(phrase)>-1)total+=90;
+ for(var i=0;i<qtokens.length;i++){
+  var best=0;
+  for(var j=0;j<it._fields.length;j++){
+   var lv=level(it._fields[j][0],qtokens[i]);
+   if(lv)best=Math.max(best,lv*it._fields[j][1]);
+  }
+  if(best)total+=best;else missing++;
+ }
+ return {score:total-missing*1000,missing:missing};
+}
+function rank(items,query,limit){
+ var q=norm(query),qt=q.split(' ').filter(Boolean);
+ if(!qt.length)return {results:[],partial:false,total:0};
+ var scored=items.map(function(it,idx){var r=score(it,qt,q);return {it:it,score:r.score,missing:r.missing,idx:idx};});
+ var full=scored.filter(function(x){return x.missing===0;});
+ var partial=false;
+ if(!full.length){full=scored.filter(function(x){return x.missing<qt.length;});partial=full.length>0;}
+ full.sort(function(a,b){return b.score-a.score||a.idx-b.idx;});
+ return {results:full.slice(0,limit||12).map(function(x){return x.it;}),partial:partial,total:full.length};
+}
+function lev(a,b){
+ if(Math.abs(a.length-b.length)>2)return 99;
+ var prev=[],cur=[],i,j;
+ for(j=0;j<=b.length;j++)prev[j]=j;
+ for(i=1;i<=a.length;i++){cur[0]=i;
+  for(j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}
+  var t=prev;prev=cur;cur=t;
+ }
+ return prev[b.length];
+}
+function suggestions(items,query,results){
+ var q=norm(query),qt=q.split(' ').filter(Boolean),seen={},out=[];
+ function consider(label){
+  if(!label||out.length>=6)return;
+  var n=norm(label);if(!n||seen[n]||n===q)return;
+  var hit=qt.some(function(t){return level(n,t)>=4;});
+  if(hit){seen[n]=1;out.push(label);}
+ }
+ (results||[]).forEach(function(it){(it.suggest||[]).forEach(consider);});
+ if(out.length<6){
+  items.forEach(function(it){(it.suggest||[]).forEach(consider);});
+ }
+ return out;
+}
+function closeSuggestions(items,query){
+ var q=norm(query),qt=q.split(' ').filter(Boolean),seen={},cands=[];
+ items.forEach(function(it){
+  (it.suggest||[]).forEach(function(label){
+   if(!label)return;var n=norm(label);if(!n||seen[n])return;seen[n]=1;
+   var lt=n.split(' '),best=99;
+   qt.forEach(function(t){lt.forEach(function(w){
+    var d=lev(t,stripAl(w));
+    if(t.length>=3&&w.indexOf(t.slice(0,3))===0)d=Math.min(d,1);
+    if(d<best)best=d;
+   });});
+   var maxD=q.length>=6?2:1;
+   if(best<=maxD)cands.push({label:label,d:best});
+  });
+ });
+ cands.sort(function(a,b){return a.d-b.d||a.label.length-b.label.length;});
+ return cands.slice(0,6).map(function(c){return c.label;});
+}
+function attach(inputId,boxId,build,opts){
+ opts=opts||{};
+ var input=document.getElementById(inputId),box=document.getElementById(boxId);
+ if(!input||!box)return;
+ var cache=null,current=[];
+ function items(){
+  if(!cache){try{cache=build()||[];}catch(e){cache=[];}cache.forEach(prepare);}
+  return cache;
+ }
+ function chips(labels,label){
+  if(!labels.length)return '';
+  return '<div class="ali-suggests"><span class="ali-suggest-label">'+esc(label)+'</span>'
+   +labels.map(function(s){return '<button type="button" class="ali-suggest-chip" data-ali-suggest="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div>';
+ }
+ function render(){
+  var raw=input.value,q=norm(raw);
+  if(!q){box.innerHTML='';current=[];if(opts.openClass)box.className=opts.baseClass||'';return;}
+  var all=items(),r=rank(all,q,opts.limit||12);
+  current=r.results;
+  var html='';
+  if(current.length){
+   html+='<div class="ali-search-head">'+(r.partial?'لم نجد تطابقًا كاملًا، وهذه أقرب النتائج:':'🔎 نتائج فورية ('+r.total+') — اضغط أي نتيجة لفتحها مباشرة')+'</div>';
+   html+=chips(suggestions(all,q,current),'اقتراحات:');
+   html+=current.map(function(it,i){
+    var attrs='';
+    if(it.attrs)Object.keys(it.attrs).forEach(function(k){attrs+=' '+k+'="'+esc(it.attrs[k])+'"';});
+    return '<button type="button" class="'+esc(opts.itemClass||'')+'" data-ali-idx="'+i+'"'+attrs+'><b>'+esc(it.title)+'</b>'
+     +(it.sub?'<span class="ali-result-sub">'+esc(it.sub)+'</span>':'')+'</button>';
+   }).join('');
+  }else{
+   var close=closeSuggestions(all,q);
+   html+='<div class="ali-search-empty">لا توجد نتائج مطابقة لـ «'+esc(raw.trim())+'». جرّب كلمة أقصر أو تحقق من الإملاء'+(close.length?'، أو اختر من الاقتراحات القريبة:':'.')+'</div>';
+   html+=chips(close,'هل تقصد؟');
+  }
+  box.innerHTML=html;
+  if(opts.openClass)box.className=(opts.baseClass||'')+' open';
+ }
+ input.addEventListener('input',render);
+ input.addEventListener('focus',function(){items();if(input.value.trim())render();});
+ input.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&current.length){
+   e.preventDefault();
+   if(current[0].open)current[0].open();
+   else{var b=box.querySelector('[data-ali-idx="0"]');if(b)b.click();}
+  }else if(e.key==='Escape'){input.value='';render();}
+ });
+ box.addEventListener('click',function(e){
+  var chip=e.target.closest?e.target.closest('[data-ali-suggest]'):null;
+  if(chip){e.preventDefault();input.value=chip.getAttribute('data-ali-suggest');render();input.focus();return;}
+  var b=e.target.closest?e.target.closest('[data-ali-idx]'):null;
+  if(b){var it=current[+b.getAttribute('data-ali-idx')];if(it&&it.open)it.open();}
+ });
+}
+window.__aliSmart={norm:norm,rank:rank,attach:attach,prepare:prepare,closeSuggestions:closeSuggestions};
+
+attach('search','searchResults',function(){
+ var cats={};(typeof CATS!=='undefined'?CATS:[]).forEach(function(c){cats[c.id]=c;});
+ return (typeof ISSUES!=='undefined'?ISSUES:[]).map(function(i){
+  var c=cats[i.cat]||{};
+  return {title:i.title,sub:(c.name||'')+' — '+String(i.ruling||'').slice(0,110),suggest:[i.title,c.name],
+   open:function(){openIssue(i);},
+   fields:[[i.title,12],[c.name,9],[i.q,8],[i.ruling,6],[i.explain,3],[i.khilaf,2]]};
+ });
+},{limit:12});
+
+})();
+</script>
+<!-- /ali-smart-search-v1 -->
+</body>
 </html>
