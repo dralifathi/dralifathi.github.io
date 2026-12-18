@@ -23,11 +23,14 @@
 <!-- /ali-seo-v1 -->
 
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#0f2e3d;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-  main{max-width:760px;width:100%;text-align:center}
+  *{box-sizing:border-box} html,body{max-width:100%;overflow-x:clip} body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#0f2e3d;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  main{max-width:760px;width:100%;margin-inline:auto;text-align:center}
+  body>section{width:100%}
   h1{font-size:2.2rem;margin:.2em 0} p.sub{color:#cfe6ef;font-size:1.1rem;line-height:1.9}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
-  @media(max-width:600px){.cards{grid-template-columns:1fr}}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+  @media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}}
+  #installBtn{max-width:100%;white-space:normal;line-height:1.7}
+  #dr-ali-contact>div>div>div{min-width:min(250px,100%)!important;max-width:100%}
   a.card{display:block;background:#fff;color:#123;text-decoration:none;border-radius:20px;padding:28px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   a.card h2{margin:.1em 0 .4em;font-size:1.4rem} a.card p{color:#456;line-height:1.8;margin:0}
   .gold{color:#e8c15a} footer{margin-top:26px;color:#9fc3d4}
@@ -81,7 +84,7 @@
 .dr-services .dr-svc-sub{margin:0 auto 14px;color:#d7ecf5;font-size:15px;line-height:1.9;max-width:720px}
 .dr-svc-free{background:#fff8e6;color:#5b4300;border:2px dashed #d9a441;border-radius:18px;padding:12px 14px;margin:0 auto 16px;max-width:760px;font-size:15px;line-height:1.9;font-weight:700}
 .dr-svc-free a{color:#0d5c63;font-weight:900}
-.dr-svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.dr-svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
 .dr-svc-card{background:#fff;color:#123;border-radius:20px;padding:16px 14px;text-align:center;border:2px solid #e8c15a}
 .dr-svc-ico{font-size:34px}
 .dr-svc-card h3{margin:6px 0;font-size:18px}
@@ -295,8 +298,8 @@ html{overscroll-behavior-y:contain}
 <!-- /ali-share-v1 -->
 <!-- ali-support-v1 -->
 <style id="ali-support-style">
-#aliSupportBtn{position:fixed;bottom:22px;left:22px;z-index:9998;background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(0,0,0,.28)}
-#aliSupportMenu{position:fixed;bottom:86px;left:22px;z-index:9998;display:none;background:#fff;border:2px solid #d7e6ee;border-radius:20px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-family:inherit;min-width:230px}
+#aliSupportBtn{position:fixed;bottom:22px;left:22px;max-width:calc(100vw - 44px);z-index:9998;background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+#aliSupportMenu{position:fixed;bottom:86px;left:22px;z-index:9998;display:none;background:#fff;border:2px solid #d7e6ee;border-radius:20px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-family:inherit;min-width:min(230px,calc(100vw - 44px));max-width:calc(100vw - 44px)}
 #aliSupportMenu.open{display:block}
 #aliSupportMenu p{margin:2px 4px 10px;font-weight:900;color:#0a2540;text-align:center}
 #aliSupportMenu a{display:block;text-align:center;text-decoration:none;background:#e9f8ef;color:#075e35;border:2px solid #9fd8b4;border-radius:999px;padding:11px 16px;margin-top:8px;font-weight:900}
