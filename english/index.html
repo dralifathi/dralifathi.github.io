@@ -432,20 +432,6 @@ function cleanSay(t){return String(t)
  .replace(/_{2,}/g," blank ").replace(/\s+/g," ").trim()}
 function letterItem(ch){var a=LETTER_AUDIO[ch];
  return a?{audio:a[0],word:LETTER_NAMES[ch],start:a[1],end:a[2]}:{tts:LETTER_NAMES[ch]+"."}}
-var audioCtx=null;
-function boostAudio(el){
- try{
-  var AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return false;
-  if(!audioCtx)audioCtx=new AC();
-  if(audioCtx.state!=="running"){audioCtx.resume();return false}
-  var src=audioCtx.createMediaElementSource(el);
-  var gain=audioCtx.createGain();gain.gain.value=2.6;
-  var comp=audioCtx.createDynamicsCompressor();
-  comp.threshold.value=-18;comp.knee.value=18;comp.ratio.value=12;
-  comp.attack.value=0.003;comp.release.value=0.18;
-  src.connect(gain);gain.connect(comp);comp.connect(audioCtx.destination);
-  return true}catch(e){return false}}
 function sayItems(text){
  var raw=String(text).trim(),t=cleanSay(raw),items=[];
  var lm=raw.match(/^([A-Z])\s+[a-z]\s*[—–-]\s*([A-Za-z]+)$/);
@@ -505,27 +491,27 @@ function playItems(items){
   if(it.onStart){try{it.onStart()}catch(e){}}
   if(it.pause){setTimeout(next,it.pause);return}
   if(it.audio){
-   var done=false,retried=false;
+   var done=false;
    function adv(fallback){if(done||token!==speakToken)return;done=true;
     if(watchTimer){clearTimeout(watchTimer);watchTimer=null}
-    if(fallback){items.splice(i,0,{tts:it.word})}setTimeout(next,180)}
-   function attempt(boost){
-    audioEl=new Audio();audioEl.preload="auto";
-    if(boost)audioEl.crossOrigin="anonymous";
-    audioEl.src=it.audio;
-    if(it.start){try{audioEl.currentTime=it.start}catch(e){}}
-    if(boost)boostAudio(audioEl);
-    audioEl.onended=function(){adv(false)};
-    audioEl.onerror=function(){
-     if(!retried){retried=true;attempt(false)}else adv(true)};
-    var pr=audioEl.play();
-    if(pr&&pr.catch)pr.catch(function(){
-     if(!retried){retried=true;attempt(false)}else adv(true)});
-    var cap=(it.end&&it.start!=null)?Math.max(400,(it.end-it.start)*1000+180):12000;
-    if(watchTimer)clearTimeout(watchTimer);
-    watchTimer=setTimeout(function(){adv(false)},cap);
-   }
-   attempt(true);
+    if(audioEl){try{audioEl.pause()}catch(e){}audioEl=null}
+    if(fallback){items.splice(i,0,{tts:it.word})}setTimeout(next,160)}
+   /* Plain <audio> playback inside the tap handler: routing the element
+      through WebAudio (createMediaElementSource + gain) is silent on
+      iPhone Safari, which is why letters did not sound. */
+   var el=new Audio();audioEl=el;el.preload="auto";el.volume=1;
+   el.src=it.audio;
+   if(it.start){el.addEventListener("loadedmetadata",function(){
+     try{if(audioEl===el&&el.currentTime<it.start)el.currentTime=it.start}catch(e){}})}
+   if(it.end){el.addEventListener("timeupdate",function(){
+     if(audioEl===el&&el.currentTime>=it.end)adv(false)})}
+   el.onended=function(){adv(false)};
+   el.onerror=function(){adv(true)};
+   var pr=el.play();
+   if(pr&&pr.catch)pr.catch(function(){adv(true)});
+   var cap=(it.end&&it.start!=null)?Math.max(900,(it.end-it.start)*1000+900):15000;
+   if(watchTimer)clearTimeout(watchTimer);
+   watchTimer=setTimeout(function(){adv(false)},cap);
    return}
   if(!("speechSynthesis" in window)){next();return}
   if(!enVoice)pickVoice();
@@ -545,8 +531,9 @@ function playItems(items){
     try{if(speechSynthesis.speaking||speechSynthesis.pending){watchdog();return}}catch(e){}
     fin()},est)})();
  }
- /* after cancel() Android Chrome needs a beat, otherwise the new utterance is dropped/cut */
- if(busy)setTimeout(next,140);else next();
+ /* Start inside the tap itself: delaying past the user gesture makes
+    iPhone Safari drop audio/TTS playback entirely. */
+ next();
 }
 function speak(text){clearSpelling(true);playItems(sayItems(text))}
 function speakAll(texts){clearSpelling(true);var items=[];
