@@ -2602,7 +2602,7 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='uniqueHost'){var uh=document.getElementById('uniqueHost');if(uh)uh.style.display='none';document.body.style.overflow='';}else if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='arabicHome'){if(window.__closeArabicHome)window.__closeArabicHome();}else if(name==='subjectView'||name==='subjectStageView'||name==='subjectGradeView'||name==='subjectLessonView'||name==='kidsView'||name==='kidsSectionView'||name==='kidsItemView'||name==='lawView'||name==='lawTopicView'){var sv=document.getElementById(name);if(sv)sv.style.display='none';if(name==='subjectLessonView'||name==='kidsItemView'||name==='lawTopicView'){window.__aliStopSpeak&&window.__aliStopSpeak();}document.body.style.overflow=stack.length?'hidden':'';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesSection'){if(window.__allGamesBackToSections)window.__allGamesBackToSections();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='arabicHome'){if(window.__closeArabicHome)window.__closeArabicHome();}else if(name==='subjectView'||name==='subjectStageView'||name==='subjectGradeView'||name==='subjectLessonView'||name==='kidsView'||name==='kidsSectionView'||name==='kidsItemView'||name==='lawView'||name==='lawTopicView'){var sv=document.getElementById(name);if(sv)sv.style.display='none';if(name==='subjectLessonView'||name==='kidsItemView'||name==='lawTopicView'){window.__aliStopSpeak&&window.__aliStopSpeak();}document.body.style.overflow=stack.length?'hidden':'';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){if(window.history&&history.state&&history.state.museStep==='stageView')history.back();else{document.getElementById('stageView').style.display='none';document.body.style.overflow='';}});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){if(window.history&&history.state&&history.state.museStep==='gradeView')history.back();else document.getElementById('gradeView').style.display='none';});</script><script>
@@ -2752,12 +2752,50 @@ document.addEventListener('click',function(e){
  var host=document.createElement('section');host.id='allGamesHost';
  host.style.cssText='display:none;position:fixed;inset:0;z-index:297;background:#f7f4ec;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 0 60px';
  host.innerHTML='<div class="wrap"><button id="allGamesBack" style="position:sticky;top:12px;z-index:310;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;margin-bottom:16px">→ العودة</button>'
-  +'<div id="allGamesHome"><div class="sec-head"><span class="kicker">العب وتعلّم</span><h2>🎮 الألعاب التعليمية التفاعلية</h2>'
-  +'<p>ألعاب متنوعة تشمل مهارات كثيرة، وتركيز أكبر على التأسيس والصف الأول والثاني والثالث. اختر لعبة، والإجابة الصحيحة تنقلك تلقائيًا للسؤال التالي. إعداد: دكتور علي فتحي</p></div>'
-  +'<div id="allGamesGrid"></div></div><div id="allGamesSlot"></div></div>';
+  +'<div id="allGamesHome"><div class="sec-head"><span class="kicker">العب وتعلّم</span><h2>🎮 ركن الألعاب التعليمية</h2>'
+  +'<p>كل الألعاب مجمعة في ركن واحد: ألعاب الأطفال والتأسيس، وألعاب المرحلة الابتدائية، وألعاب المتوسطة والثانوية. اختر قسمًا ثم لعبة، والإجابة الصحيحة تنقلك تلقائيًا للسؤال التالي. إعداد: دكتور علي فتحي</p></div>'
+  +'<div id="allGamesSections"></div>'
+  +'<div id="allGamesSectionView" style="display:none"><h3 id="allGamesSectionTitle" style="text-align:center;font-size:clamp(24px,4vw,34px);color:#0a2540;margin:6px 0 18px"></h3>'
+  +'<div id="allGamesGrid"></div></div></div><div id="allGamesSlot"></div></div>';
  document.body.appendChild(host);
  var home=document.getElementById('allGamesHome'),slot=document.getElementById('allGamesSlot'),grid=document.getElementById('allGamesGrid');
- var active=false,inner=false,orig={};
+ var active=false,inner=false,orig={},currentSection=null;
+ var SECTIONS=[
+  {id:'kids',icon:'🧒🎈',title:'ألعاب الأطفال والتأسيس',desc:'حروف وأرقام وصور وذاكرة وتلوين ومتاهة وبازل لأطفال التأسيس والصف الأول',g:'linear-gradient(135deg,#ec4899,#f59e0b)'},
+  {id:'primary',icon:'🎒',title:'ألعاب المرحلة الابتدائية',desc:'كلمات وجمل وحساب وعلوم ومهارات للصفوف من الأول إلى السادس',g:'linear-gradient(135deg,#2563eb,#22c55e)'},
+  {id:'upper',icon:'📚🏆',title:'ألعاب المتوسطة والثانوية',desc:'تحديات نحو وإملاء ومفردات وقصص وذكاء للكبار',g:'linear-gradient(135deg,#4338ca,#db2777)'}];
+ var KIDS_IDS=['tap','letterpic','hear','match','count','colors','memory','puzzle','maze','coloring','huntletter','huntnumber','matchpairs','sortorder','oddone','balloonpop','treasurecups','feedanimal','animals','fruits','transport','body','home','shapesaround','animalsounds','gardenfun','senses','schoolfun','mannersgame'];
+ var UPPER_KEYS=['gen4','gen2','gen5','gen8','gen9','gen1','gen3','smartkids'];
+ function cardKey(c){return c.id||(c.t==='wheel'?'wheel':'gen'+c.i);}
+ function cardCat(c){var k=cardKey(c);if(KIDS_IDS.indexOf(k)>-1)return 'kids';if(UPPER_KEYS.indexOf(k)>-1)return 'upper';return 'primary';}
+ function sectionCount(id){return CARDS.filter(function(c){return cardCat(c)===id;}).length;}
+ function showSections(){
+   currentSection=null;
+   document.getElementById('allGamesSections').style.display='grid';
+   document.getElementById('allGamesSectionView').style.display='none';
+   home.style.display='block';host.scrollTop=0;
+ }
+ function openSection(id,push){
+   var sec=SECTIONS.filter(function(x){return x.id===id;})[0];if(!sec)return;
+   currentSection=id;
+   document.getElementById('allGamesSections').style.display='none';
+   document.getElementById('allGamesSectionView').style.display='block';
+   document.getElementById('allGamesSectionTitle').textContent=sec.icon+' '+sec.title+' ('+sectionCount(id)+' لعبة)';
+   Array.prototype.forEach.call(grid.children,function(el,i){el.style.display=cardCat(CARDS[i])===id?'':'none';});
+   home.style.display='block';host.scrollTop=0;
+   if(push!==false&&window.__musePush)window.__musePush('allGamesSection');
+ }
+ window.__allGamesBackToSections=function(){if(!active||host.style.display!=='block')return;cleanupSlot();showSections();};
+ (function buildSections(){
+   var box=document.getElementById('allGamesSections');
+   box.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px';
+   SECTIONS.forEach(function(sec){
+     var b=document.createElement('button');b.type='button';b.className='ag-card';b.style.background=sec.g;b.style.minHeight='190px';
+     b.innerHTML='<span class="ag-ico">'+sec.icon+'</span><b>'+sec.title+'</b><span>'+sec.desc+'<br>'+sectionCount(sec.id)+' لعبة</span>';
+     b.onclick=function(){openSection(sec.id);};
+     box.appendChild(b);
+   });
+ })();
  function remember(sec){if(sec&&!orig[sec.id])orig[sec.id]={p:sec.parentNode,n:sec.nextSibling};}
  function restoreSection(sec){
    if(!sec)return;
@@ -2771,7 +2809,8 @@ document.addEventListener('click',function(e){
  }
  function backToGrid(){
    if(!active||host.style.display!=='block')return;
-   cleanupSlot();home.style.display='block';host.scrollTop=0;
+   cleanupSlot();
+   if(currentSection)openSection(currentSection,false);else showSections();
  }
  window.__allGamesBackToGrid=backToGrid;
  function openInner(sec){
@@ -3213,19 +3252,25 @@ document.addEventListener('click',function(e){
    show();
  }
 
- window.__allGamesItems=CARDS.map(function(c){
-  var key=c.id||(c.t==='wheel'?'wheel':'gen'+c.i);
-  return {id:key,icon:c.icon,title:c.title,desc:c.desc+' — '+c.level};
- });
+ window.__allGamesItems=[{id:'corner',icon:'🎮',title:'ركن الألعاب التعليمية',desc:'كل الألعاب مجمعة: أطفال وتأسيس وابتدائية ومتوسطة وثانوية — '+CARDS.length+' لعبة'}]
+  .concat(SECTIONS.map(function(sec){return {id:'sec:'+sec.id,icon:sec.icon,title:sec.title,desc:sec.desc+' — '+sectionCount(sec.id)+' لعبة في ركن الألعاب التعليمية'};}))
+  .concat(CARDS.map(function(c){
+  var key=cardKey(c);
+  var sec=SECTIONS.filter(function(x){return x.id===cardCat(c);})[0];
+  return {id:key,icon:c.icon,title:c.title,desc:c.desc+' — '+c.level+' — '+sec.title};
+ }));
  window.__openAllGame=function(key){
-  var idx=-1;CARDS.forEach(function(c,i){var k=c.id||(c.t==='wheel'?'wheel':'gen'+c.i);if(k===key)idx=i;});
-  if(idx<0)return;
   document.querySelectorAll('.ts-results').forEach(function(x){x.style.display='none';x.classList.remove('open');});
   if(host.style.display!=='block'){
-   cleanupSlot();active=true;home.style.display='block';
+   cleanupSlot();active=true;home.style.display='block';showSections();
    if(window.__musePush)window.__musePush('allGamesHost');
    host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
   }
+  if(key==='corner'){cleanupSlot();showSections();return;}
+  if(key.indexOf('sec:')===0){cleanupSlot();openSection(key.slice(4));return;}
+  var idx=-1;CARDS.forEach(function(c,i){if(cardKey(c)===key)idx=i;});
+  if(idx<0)return;
+  cleanupSlot();openSection(cardCat(CARDS[idx]),false);
   grid.children[idx].click();
  };
  document.addEventListener('click',function(e){
@@ -3247,13 +3292,13 @@ document.addEventListener('click',function(e){
  var wrap=document.createElement('div');
  wrap.style.cssText='max-width:1180px;margin:0 auto;padding:0 16px 30px';
  wrap.innerHTML='<button id="allGamesBtn" type="button" style="display:block;width:100%;background:linear-gradient(135deg,#843a5a,#b5527a);color:#fff;border:0;border-radius:26px;padding:26px 20px;cursor:pointer;font-family:inherit;text-align:center;box-shadow:0 14px 32px rgba(132,58,90,.35)">'
-  +'<span style="font-size:44px">🎮</span><span style="display:block;font-size:26px;font-weight:900;margin:8px 0">الألعاب التعليمية التفاعلية</span>'
-  +'<span style="font-size:16px;line-height:1.8;opacity:.95">ألعاب متنوعة وكثيرة لمهارات التأسيس والصف الأول والثاني والثالث وما بعدها — العب وتعلّم واجمع النجوم ⭐</span></button>';
+  +'<span style="font-size:44px">🎮</span><span style="display:block;font-size:26px;font-weight:900;margin:8px 0">ركن الألعاب التعليمية</span>'
+  +'<span style="font-size:16px;line-height:1.8;opacity:.95">٥٧ لعبة مجمعة في ركن واحد: ألعاب الأطفال والتأسيس، وألعاب الابتدائية، وألعاب المتوسطة والثانوية — العب وتعلّم واجمع النجوم ⭐</span></button>';
  var bar=document.querySelector('.muse-quick');
  if(bar&&bar.parentNode)bar.parentNode.insertBefore(wrap,bar.nextSibling);
  else{var easy=document.getElementById('easy');if(easy&&easy.parentNode)easy.parentNode.insertBefore(wrap,easy.nextSibling);}
  document.getElementById('allGamesBtn').onclick=function(){
-   cleanupSlot();active=true;home.style.display='block';
+   cleanupSlot();active=true;home.style.display='block';showSections();
    if(window.__musePush)window.__musePush('allGamesHost');
    host.style.display='block';host.scrollTop=0;document.body.style.overflow='hidden';
  };
@@ -4016,8 +4061,8 @@ attach('topSearch','topSearchResults',function(){
     fields:[[x[1],14],[x[2],8]]});
   });
  (window.__allGamesItems||[]).forEach(function(l){
-   out.push({title:(l.icon?l.icon+' ':'')+l.title,sub:'الألعاب التعليمية التفاعلية — '+(l.desc||''),attrs:{'data-open-all-game':l.id},suggest:[l.title,'الألعاب التعليمية التفاعلية','ألعاب أطفال'],
-    fields:[[l.title,12],[l.desc,6],['الألعاب التعليمية التفاعلية ألعاب أطفال العب وتعلّم',8]]});
+   out.push({title:(l.icon?l.icon+' ':'')+l.title,sub:'ركن الألعاب التعليمية — '+(l.desc||''),attrs:{'data-open-all-game':l.id},suggest:[l.title,'ركن الألعاب التعليمية','ألعاب أطفال','ألعاب التأسيس'],
+    fields:[[l.title,12],[l.desc,6],['ركن الألعاب التعليمية ألعاب أطفال ألعاب التأسيس ألعاب الابتدائية ألعاب المتوسطة والثانوية العب وتعلّم',8]]});
   });
  return out;
 },{openClass:true,baseClass:'ts-results',itemClass:'ts-item',limit:14});
