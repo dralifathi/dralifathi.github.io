@@ -637,7 +637,7 @@ document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener(
 (function(){var html="";
  STAGES.forEach(function(s){var n=LESSONS.filter(function(l){return l.stage===s.id}).length;
   html+='<button class="cat" data-stage="'+s.id+'" style="background:'+s.grad+'"><span class="ico">'+s.icon+'</span><b>'+s.title+'</b><span class="en">'+s.en+'</span><span class="desc">'+s.desc+'</span><span class="count">'+n+' دروس كاملة</span></button>'});
- html+='<button class="cat" id="kidsCat" style="background:linear-gradient(120deg,#f59e0b,#db2777)"><span class="ico">🧒</span><b>أنشطة وألعاب التأسيس للأطفال</b><span class="en">Kids Activities</span><span class="desc">لأطفال KG والصف الأول: ألعاب ملونة، تتبّع وتلوين الحروف، أناشيد، بطاقات مصورة، وقصص قصيرة</span><span class="count">16 نشاطًا ولعبة</span></button>';
+ html+='<button class="cat" id="kidsCat" style="background:linear-gradient(120deg,#f59e0b,#db2777)"><span class="ico">🧒</span><b>أنشطة وألعاب التأسيس للأطفال</b><span class="en">Kids Activities</span><span class="desc">لأطفال KG والصف الأول: ألعاب ملونة، تتبّع وتلوين الحروف، أناشيد، بطاقات مصورة، وقصص قصيرة</span><span class="count">20 نشاطًا ولعبة</span></button>';
  html+='<button class="cat" id="gamesCat" style="background:linear-gradient(120deg,#db2777,#f97316)"><span class="ico">🎮</span><b>الألعاب التعليمية التفاعلية</b><span class="en">Games</span><span class="desc">اسمع واختر، طابق الصورة والكلمة، أكمل الكلمة، رتّب الجملة، وتحدي المفردات</span><span class="count">5 ألعاب</span></button>';
  $("cats").innerHTML=html;
  document.querySelectorAll("[data-stage]").forEach(function(b){b.addEventListener("click",function(){openStage(b.dataset.stage)})});
@@ -812,6 +812,8 @@ var FLASH={
  transport:{icon:"🚗",title:"بطاقات المواصلات",en:"Transport",words:[["🚗","car","كار","سيارة"],["🚌","bus","باص","حافلة"],["🚲","bike","بايك","دراجة"],["✈️","plane","بلين","طائرة"],["🚂","train","ترين","قطار"],["🚢","ship","شيب","سفينة"],["🚁","helicopter","هليكوبتر","مروحية"],["🚕","taxi","تاكسي","سيارة أجرة"],["🏍️","motorbike","موتوربايك","دراجة نارية"],["🚀","rocket","روكيت","صاروخ"]]},
  jobs:{icon:"👩‍🏫",title:"بطاقات المهن",en:"Jobs",words:[["👩‍🏫","teacher","تيتشر","معلمة"],["👨‍⚕️","doctor","دكتور","طبيب"],["👮","police officer","بوليس أوفيسر","ضابط شرطة"],["👨‍🍳","cook","كوك","طباخ"],["👨‍🌾","farmer","فارمر","مزارع"],["👨‍✈️","pilot","بايلوت","طيار"],["🧑‍🚒","firefighter","فاير فايتر","رجل إطفاء"],["👩‍🎨","artist","آرتيست","فنانة"]]},
  weather:{icon:"🌞",title:"بطاقات الطقس",en:"Weather",words:[["🌞","sunny","صني","مشمس"],["🌧️","rainy","ريني","ممطر"],["❄️","snowy","سنوي","ثلجي"],["☁️","cloudy","كلاودي","غائم"],["💨","windy","ويندي","عاصف"],["⛈️","stormy","ستورمي","عاصفة رعدية"],["🌈","rainbow","رينبو","قوس قزح"],["🔥","hot","هوت","حار"],["🧊","cold","كولد","بارد"]]},
+ food:{icon:"🍎",title:"بطاقات الطعام",en:"Food",words:[["🍎","apple","آبل","تفاحة"],["🍌","banana","بانانا","موزة"],["🍞","bread","بريد","خبز"],["🥛","milk","ميلك","حليب"],["🥚","egg","إج","بيضة"],["🧀","cheese","تشيز","جبن"],["🍰","cake","كيك","كعكة"],["🍇","grapes","جريبس","عنب"],["🍓","strawberry","ستروبيري","فراولة"],["🍯","honey","هاني","عسل"]]},
+ body:{icon:"🧍",title:"بطاقات جسمي",en:"My Body",words:[["👀","eyes","آيز","عينان"],["👂","ear","إير","أذن"],["👃","nose","نوز","أنف"],["👄","mouth","ماوث","فم"],["✋","hand","هاند","يد"],["🦶","foot","فوت","قدم"],["💇","hair","هير","شعر"],["🦷","tooth","توث","سن"],["❤️","heart","هارت","قلب"],["🧠","brain","برين","دماغ"]]},
  feelings:{icon:"😊",title:"بطاقات المشاعر",en:"Feelings",words:[["😊","happy","هابي","سعيد"],["😢","sad","ساد","حزين"],["😠","angry","أنجري","غاضب"],["😴","sleepy","سليبي","نعسان"],["🍔","hungry","هانجري","جائع"],["😨","scared","سكيرد","خائف"],["🤩","excited","إكسايتد","متحمس"],["😌","calm","كام","هادئ"]]}
 };
 var SONGS=[
@@ -864,6 +866,19 @@ function kidQuizQs(kind){
   var wrong=shuffle("abcdefghijklmnopqrstuvwxyz".split("").filter(function(c){return c!==w[i]})).slice(0,2);
   return {q:"أكمل الحرف الناقص: "+w.slice(0,i).toUpperCase()+" _ "+w.slice(i+1).toUpperCase()+"  ("+x[2]+")",
    emoji:x[0],big:1,options:[w[i]].concat(wrong),answer:0}});
+ if(kind==="opposites"){
+  var OPP=[["big","small","كبير"],["small","big","صغير"],["fast","slow","سريع"],["slow","fast","بطيء"],
+   ["hot","cold","ساخن"],["cold","hot","بارد"],["happy","sad","سعيد"],["sad","happy","حزين"],
+   ["up","down","فوق"],["down","up","تحت"],["open","closed","مفتوح"],["closed","open","مغلق"]];
+  return shuffle(OPP).slice(0,8).map(function(x){
+   var wrong=shuffle(OPP.filter(function(y){return y[1]!==x[1]})).slice(0,2);
+   return {q:"ما ضد كلمة "+x[0]+" ("+x[2]+")؟",big:1,speak:"What is the opposite of "+x[0]+"?",
+    options:[x[1]].concat(wrong.map(function(y){return y[1]})),answer:0}});}
+ if(kind==="first-letter")return shuffle(KID_WORDS.filter(function(x){return x[1].indexOf(" ")<0})).slice(0,8).map(function(x){
+  var first=x[1][0].toUpperCase();
+  var wrong=shuffle("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function(c){return c!==first})).slice(0,2);
+  return {q:"بأي حرف تبدأ كلمة "+x[1]+" ("+x[2]+")؟",emoji:x[0],big:1,speak:x[1],
+   options:[first].concat(wrong),answer:0}});
  return [];
 }
 function runMemory(){
@@ -1050,7 +1065,11 @@ var KIDS=[
  {id:"flash-jobs",icon:"👩‍🏫",title:"بطاقات المهن",en:"Jobs Cards",kw:"مهن وظائف بطاقات"},
  {id:"flash-weather",icon:"🌞",title:"بطاقات الطقس",en:"Weather Cards",kw:"طقس مطر شمس بطاقات"},
  {id:"flash-feelings",icon:"😊",title:"بطاقات المشاعر",en:"Feelings Cards",kw:"مشاعر سعيد حزين بطاقات"},
- {id:"stories",icon:"📖",title:"قصص إنجليزية قصيرة",en:"Short Stories",kw:"قصص حكايات قراءة أطفال"}
+ {id:"stories",icon:"📖",title:"قصص إنجليزية قصيرة",en:"Short Stories",kw:"قصص حكايات قراءة أطفال"},
+ {id:"flash-food",icon:"🍎",title:"بطاقات الطعام",en:"Food Cards",kw:"طعام أكل فواكه بطاقات كلمات مصورة"},
+ {id:"flash-body",icon:"🧍",title:"بطاقات جسمي",en:"My Body Cards",kw:"جسم عين أذن يد بطاقات كلمات مصورة"},
+ {id:"opposites",icon:"↔️",title:"الأضداد بالإنجليزية",en:"Opposites",kw:"أضداد كبير صغير سريع بطيء تأسيس"},
+ {id:"first-letter",icon:"🔡",title:"الحرف الأول بالإنجليزية",en:"First Letter",kw:"حرف أول كلمة صورة تأسيس أطفال"}
 ];
 function openKids(id){
  var k=KIDS.filter(function(x){return x.id===id})[0];if(!k)return;
