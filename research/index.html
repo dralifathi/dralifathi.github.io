@@ -764,7 +764,7 @@ function norm(s){return String(s==null?'':s).toLowerCase()
  .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
- .replace(/[^a-z0-9\u0621-\u064A]+/g,' ').replace(/\s+/g,' ').trim();}
+ .replace(/[^a-z0-9\u0621-\u064A]+/g,' ').replace(/\s+/g,' ').replace(/عبد ال/g,'عبدال').trim();}
 window.__aliSmartNorm=norm;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function stripAl(t){return t.length>3&&t.indexOf('ال')===0?t.slice(2):t;}
@@ -787,6 +787,7 @@ function prepare(it){
 function score(it,qtokens,phrase){
  var total=0,missing=0;
  if(phrase&&it._title.indexOf(phrase)>-1)total+=90;
+ if(phrase&&phrase.indexOf(' ')>-1){for(var k=0;k<it._fields.length;k++){if(it._fields[k][0].indexOf(phrase)>-1)total+=it._fields[k][1]*4;}}
  for(var i=0;i<qtokens.length;i++){
   var best=0;
   for(var j=0;j<it._fields.length;j++){
