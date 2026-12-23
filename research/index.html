@@ -117,6 +117,11 @@ footer{text-align:center;padding:26px;line-height:2;color:#5b6b7c;font-weight:70
 .chip.type{background:#fff7e0;border-color:#c98a2d;color:#6b4a00}
 .chip.format{background:#eaf7ef;border-color:#25a35a;color:#14532d}
 .study-authors{font-weight:800;color:#0e5a6e;overflow-wrap:anywhere}
+.author-link{background:#eef6f8;border:1.5px solid #b9d9e2;color:#0a2540;border-radius:999px;padding:3px 13px;margin:2px;font-weight:900;font-size:15.5px;cursor:pointer;font-family:inherit;line-height:1.8}
+.author-link:hover,.author-link:focus{border-color:#0e5a6e;background:#dff0f4}
+.study-open-btn{display:inline-block;background:none;border:0;padding:0;font:inherit;font-weight:900;color:#843a5a;cursor:pointer;text-align:right}
+.author-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.author-stats span{background:rgba(255,255,255,.24);border-radius:999px;padding:4px 14px;font-weight:900;font-size:14.5px}
 .study-open{font-weight:900;color:#843a5a}
 .meta-table{display:grid;grid-template-columns:150px 1fr;gap:0;overflow:hidden;border-radius:18px;border:2px solid #dbe4ef;margin-top:14px}
 .meta-table div{padding:11px 14px;border-bottom:1px solid #e5edf5;line-height:1.8;overflow-wrap:anywhere}
@@ -512,6 +517,13 @@ html{overscroll-behavior-y:contain}
 <p style="text-align:center;font-weight:900;color:#0a2540;margin-top:24px">إعداد: دكتور علي فتحي</p>
 </div></section>
 
+<section class="view" id="authorView" style="z-index:125"><div class="wrap">
+<button class="back" data-back>→ العودة خطوة واحدة</button>
+<div id="authorHead"></div>
+<div class="studies-list" id="authorList"></div>
+<p style="text-align:center;font-weight:900;color:#0a2540;margin-top:24px">إعداد: دكتور علي فتحي</p>
+</div></section>
+
 <section class="view" id="uniqueView" style="z-index:105"><div class="wrap">
 <button class="back" data-back>→ العودة</button>
 <div id="uniqueBody"></div>
@@ -553,7 +565,7 @@ function updateProgress(){var ids=allItems().map(function(x){return x.item.id});
 var stack=[];
 function show(id){$(id).style.display='block';$(id).scrollTop=0;document.body.style.overflow='hidden'}
 function hide(id){var v=$(id);if(v)v.style.display='none';if(!stack.length)document.body.style.overflow=''}
-function openView(id){stack.push(id);show(id);try{history.pushState({v:id},'')}catch(e){}}
+function openView(id){stack.push(id);var v=$(id);if(v)v.style.zIndex=100+stack.length*5;show(id);try{history.pushState({v:id},'')}catch(e){}}
 window.addEventListener('popstate',function(){var id=stack.pop();if(id)hide(id);try{window.__aliStopSpeak&&window.__aliStopSpeak()}catch(e){}});
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){if(stack.length)history.back();else{document.querySelectorAll('.view').forEach(function(v){v.style.display='none'});document.body.style.overflow=''}})});
 function cardHTML(icon,title,desc,done,grad,attrs){
@@ -606,16 +618,74 @@ function openCat(cid){
 function studiesFor(field){return STUDIES.filter(function(st){return st.field===field})}
 function findStudy(id){var f=null;STUDIES.forEach(function(st){if(st.id===id)f=st});return f}
 function studyFormats(st){var f=[];if(st.pdfUrl)f.push('PDF');if(st.wordUrl)f.push('Word');if(!f.length)f.push(st.url?'صفحة المصدر':'بيانات موثقة بلا رابط ملف');return f}
+function authorNorm(name){return String(name==null?'':name).toLowerCase()
+ .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'')
+ .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[^a-z0-9\u0621-\u064A]+/g,' ').replace(/\s+/g,' ').replace(/عبد ال/g,'عبدال').trim()
+ .replace(/^(ا م د|ا د|د|الدكتور|دكتور|الاستاذ الدكتور|الاستاذه الدكتوره) /,'');}
+function authorKey(name){return authorNorm(name).replace(/ /g,'');}
+var _authorIndex=null;
+function authorIndex(){
+ if(_authorIndex)return _authorIndex;
+ var map={};
+ STUDIES.forEach(function(st){(st.authors||[]).forEach(function(a){
+  var k=authorKey(a);if(!k)return;
+  if(!map[k])map[k]={key:k,variants:{},works:[]};
+  map[k].variants[a]=(map[k].variants[a]||0)+1;
+  if(map[k].works.indexOf(st)<0)map[k].works.push(st);
+ });});
+ Object.keys(map).forEach(function(k){
+  var e=map[k],best=null;
+  Object.keys(e.variants).forEach(function(v){
+   if(!best||e.variants[v]>e.variants[best]||(e.variants[v]===e.variants[best]&&v.length>best.length))best=v;
+  });
+  e.name=best;e.count=e.works.length;
+ });
+ _authorIndex=map;return map;
+}
+window.__aliAuthorIndex=function(){var m=authorIndex();return Object.keys(m).map(function(k){return m[k];});};
+function authorLinksHTML(st){
+ return (st.authors||[]).map(function(a){
+  return '<button type="button" class="author-link" data-author="'+esc(a)+'" title="افتح صفحة أبحاث '+esc(a)+'">👨‍🏫 '+esc(a)+'</button>';
+ }).join(' ');
+}
+function bindAuthorLinks(scope){
+ (scope||document).querySelectorAll('[data-author]').forEach(function(b){
+  if(b._authorBound)return;b._authorBound=1;
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();openAuthor(b.dataset.author);});
+ });
+}
+var _currentAuthorKey=null;
+function openAuthor(name){
+ var k=authorKey(name),entry=authorIndex()[k];
+ if(!entry)return;
+ if(_currentAuthorKey===k&&stack[stack.length-1]==='authorView'){$('authorView').scrollTop=0;return;}
+ _currentAuthorKey=k;
+ var works=entry.works.slice().sort(function(a,b){return (b.year||0)-(a.year||0)||String(a.title).localeCompare(String(b.title),'ar');});
+ var solo=works.filter(function(st){return (st.authors||[]).length===1;}).length;
+ var types={};works.forEach(function(st){types[st.type]=(types[st.type]||0)+1;});
+ var typeChips=Object.keys(types).map(function(t){return '<span>'+esc(t)+': '+types[t]+'</span>';}).join('');
+ var unis=[];works.forEach(function(st){if(st.university&&unis.indexOf(st.university)<0)unis.push(st.university);});
+ $('authorHead').innerHTML='<div class="stage-title" style="background:linear-gradient(120deg,#0a2540,#0e5a6e 55%,#b7791f)">'
+  +'<div style="font-size:44px">👨‍🏫</div><h2 dir="auto">صفحة أبحاث '+esc(entry.name)+'</h2>'
+  +'<p>كل أعمال الدكتور الموجودة في المنصة: المستقلة باسمه وحده والمشتركة مع آخرين والرسائل. اضغط أي عمل لفتح بطاقته، واضغط اسم أي مؤلف مشارك لفتح صفحة أبحاثه.</p>'
+  +'<div class="author-stats"><span>📚 '+works.length+' عملًا في المنصة</span><span>✍️ مستقلة: '+solo+'</span><span>🤝 مشتركة: '+(works.length-solo)+'</span>'+typeChips
+  +(unis.length?'<span>🎓 '+esc(unis.join(' · '))+'</span>':'')+'</div></div>';
+ $('authorList').innerHTML=works.map(studyCardHTML).join('');
+ document.querySelectorAll('#authorList [data-study]').forEach(function(b){b.addEventListener('click',function(){openStudy(b.dataset.study);});});
+ bindAuthorLinks($('authorList'));
+ openView('authorView');
+}
+window.openAuthor=openAuthor;
 function studyCardHTML(st){
- var authors=(st.authors||[]).join('، ');
- return '<button class="study-card" data-study="'+esc(st.id)+'">'
+ return '<article class="study-card">'
   +'<span class="study-meta"><span class="chip type">'+esc(st.type)+'</span><span class="chip">'+esc(st.year)+'</span>'
-  +studyFormats(st).map(function(f){return '<span class="chip format">'+esc(f)+'</span>'}).join('')
+  +studyFormats(st).map(function(f){return '<span class="chip format">'+esc(f)+'</span>';}).join('')
   +'<span class="chip">'+esc(st.access||'مفتوح')+'</span>'+(st.university?'<span class="chip uni">🎓 '+esc(st.university)+'</span>':'')+'</span>'
   +'<h3 dir="auto">'+esc(st.title)+'</h3>'
-  +(authors?'<div class="study-authors" dir="auto">'+esc(authors)+'</div>':'')
+  +((st.authors||[]).length?'<div class="study-authors" dir="auto">'+authorLinksHTML(st)+'</div>':'')
   +(st.venue?'<div dir="auto">'+esc(st.venue)+'</div>':'')
-  +'<p>'+esc(st.summaryAr)+'</p><span class="study-open">افتح بطاقة الدراسة ←</span></button>';
+  +'<p>'+esc(st.summaryAr)+'</p><button type="button" class="study-open-btn" data-study="'+esc(st.id)+'">افتح بطاقة الدراسة ←</button></article>';
 }
 function openStudies(cid,filter,uni){
  var c=findCat(cid);if(!c)return;
@@ -635,6 +705,7 @@ function openStudies(cid,filter,uni){
    var y=$('studiesView').scrollTop;openStudies(cid,filter,b.dataset.studyUni);stack.pop();try{history.replaceState({v:'studiesView'},'')}catch(e){}$('studiesView').scrollTop=y;
  })});
  document.querySelectorAll('#studiesList [data-study]').forEach(function(b){b.addEventListener('click',function(){openStudy(b.dataset.study)})});
+ bindAuthorLinks($('studiesList'));
  openView('studiesView');
 }
 function openStudy(id){
@@ -649,7 +720,7 @@ function openStudy(id){
   +'<button class="listen-all" id="listenStudy">🎧 استمع لملخص الدراسة</button>'
   +'<div class="block intro"><h3>📖 نبذة مختصرة</h3>'+esc(st.summaryAr)
   +'<div class="meta-table">'
-  +'<div>المؤلف</div><div dir="auto">'+esc(authors||'غير مذكور في المصدر')+'</div>'
+  +'<div>المؤلف</div><div dir="auto">'+((st.authors||[]).length?authorLinksHTML(st):'غير مذكور في المصدر')+'</div>'
   +'<div>السنة</div><div>'+esc(st.year)+'</div>'
   +'<div>النوع</div><div>'+esc(st.type)+'</div>'
   +(st.university?'<div>الجامعة</div><div>🎓 '+esc(st.university)+'</div>':'')
@@ -663,6 +734,7 @@ function openStudy(id){
   +'<div class="block warn"><h3>⚠️ حقوق الوصول</h3>المنصة لا تستضيف النص الكامل ولا تنسخه؛ الرابط ينقلك إلى مصدر الدراسة الرسمي. قد يتطلب بعض المصادر حسابًا مؤسسيًا عبر جامعتك أو بنك المعرفة أو دار المنظومة، وتخضع إعادة الاستخدام لترخيص المصدر وحقوق المؤلف والناشر.</div>'
   +'<div class="disclaimer">🎓 الأمانة العلمية: تحقق من بيانات الدراسة في مصدرها الأصلي، وانسب كل فكرة أو نتيجة إلى صاحبها، ولا تستشهد بدراسة لم تقرأها بنفسك.</div>';
  $('studyBody').innerHTML=html;
+ bindAuthorLinks($('studyBody'));
  var slb=$('listenStudy'),sSpeaking=false;
  if(slb)slb.addEventListener('click',function(){
   if(sSpeaking){window.__aliStopSpeak&&window.__aliStopSpeak();sSpeaking=false;slb.textContent='🎧 استمع لملخص الدراسة';return;}
@@ -916,6 +988,13 @@ attach('search','searchResults',function(){
    open:function(){openStudy(st.id);},
    fields:[[st.title,12],[(st.authors||[]).join(' '),11],[st.university,10],[c?c.title:'',8],
     [st.type+' '+st.year+' '+(st.venue||'')+' '+(st.sourceName||''),6],[st.summaryAr,5]]});
+ });
+ (typeof window.__aliAuthorIndex==='function'?window.__aliAuthorIndex():[]).forEach(function(e){
+  out.push({title:'👨‍🏫 صفحة أبحاث '+e.name,
+   sub:'اضغط لفتح أعمال الدكتور كلها في المنصة · '+e.count+' عملًا (مستقلة ومشتركة ورسائل)',
+   suggest:[e.name],
+   open:function(){openAuthor(e.name);},
+   fields:[[e.name,22],['صفحة أبحاث الدكتور مؤلف باحث',8]]});
  });
  if(typeof UNIQUE!=='undefined')Object.keys(UNIQUE).forEach(function(k){
   var u=UNIQUE[k];
