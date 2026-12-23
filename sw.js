@@ -1,7 +1,7 @@
 // منصات دكتور علي فتحي — تحديث تلقائي عند وجود إنترنت، وعمل دون إنترنت بعد أول زيارة.
 // Network-first for same-origin pages/assets so visitors always get the newest
 // version when online; the cache below is the offline fallback.
-const CACHE = 'dr-ali-platforms-v34';
+const CACHE = 'dr-ali-platforms-v35';
 const CORE = [
   '/',
   '/arabic/',

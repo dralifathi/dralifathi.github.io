@@ -890,13 +890,15 @@ function lev(a,b){
  }
  return prev[b.length];
 }
+function suggestEntry(x){return (x&&typeof x==='object')?{label:x.label,author:x.author||null}:{label:x,author:null};}
 function suggestions(items,query,results){
  var q=norm(query),qt=q.split(' ').filter(Boolean),seen={},out=[];
- function consider(label){
+ function consider(x){
+  var e=suggestEntry(x),label=e.label;
   if(!label||out.length>=6)return;
   var n=norm(label);if(!n||seen[n]||n===q)return;
   var hit=qt.some(function(t){return level(n,t)>=4;});
-  if(hit){seen[n]=1;out.push(label);}
+  if(hit){seen[n]=1;out.push(e);}
  }
  (results||[]).forEach(function(it){(it.suggest||[]).forEach(consider);});
  if(out.length<6){
@@ -907,7 +909,8 @@ function suggestions(items,query,results){
 function closeSuggestions(items,query){
  var q=norm(query),qt=q.split(' ').filter(Boolean),seen={},cands=[];
  items.forEach(function(it){
-  (it.suggest||[]).forEach(function(label){
+  (it.suggest||[]).forEach(function(x){
+   var e=suggestEntry(x),label=e.label;
    if(!label)return;var n=norm(label);if(!n||seen[n])return;seen[n]=1;
    var lt=n.split(' '),best=99;
    qt.forEach(function(t){lt.forEach(function(w){
@@ -916,11 +919,11 @@ function closeSuggestions(items,query){
     if(d<best)best=d;
    });});
    var maxD=q.length>=6?2:1;
-   if(best<=maxD)cands.push({label:label,d:best});
+   if(best<=maxD)cands.push({label:label,author:e.author,d:best});
   });
  });
  cands.sort(function(a,b){return a.d-b.d||a.label.length-b.label.length;});
- return cands.slice(0,6).map(function(c){return c.label;});
+ return cands.slice(0,6).map(function(c){return {label:c.label,author:c.author};});
 }
 function attach(inputId,boxId,build,opts){
  opts=opts||{};
@@ -934,7 +937,10 @@ function attach(inputId,boxId,build,opts){
  function chips(labels,label){
   if(!labels.length)return '';
   return '<div class="ali-suggests"><span class="ali-suggest-label">'+esc(label)+'</span>'
-   +labels.map(function(s){return '<button type="button" class="ali-suggest-chip" data-ali-suggest="'+esc(s)+'">'+esc(s)+'</button>';}).join('')+'</div>';
+   +labels.map(function(x){var e=suggestEntry(x);
+     return '<button type="button" class="ali-suggest-chip" data-ali-suggest="'+esc(e.label)+'"'
+      +(e.author?' data-ali-author="'+esc(e.author)+'" title="افتح صفحة أبحاث '+esc(e.author)+'"':'')
+      +'>'+(e.author?'👨‍🏫 ':'')+esc(e.label)+'</button>';}).join('')+'</div>';
  }
  function render(){
   var raw=input.value,q=norm(raw);
@@ -970,7 +976,10 @@ function attach(inputId,boxId,build,opts){
  });
  box.addEventListener('click',function(e){
   var chip=e.target.closest?e.target.closest('[data-ali-suggest]'):null;
-  if(chip){e.preventDefault();input.value=chip.getAttribute('data-ali-suggest');render();input.focus();return;}
+  if(chip){e.preventDefault();
+   var authorName=chip.getAttribute('data-ali-author');
+   if(authorName&&typeof window.openAuthor==='function'){window.openAuthor(authorName);return;}
+   input.value=chip.getAttribute('data-ali-suggest');render();input.focus();return;}
   var b=e.target.closest?e.target.closest('[data-ali-idx]'):null;
   if(b){var it=current[+b.getAttribute('data-ali-idx')];if(it&&it.open)it.open();}
  });
@@ -984,7 +993,7 @@ attach('search','searchResults',function(){
   var authors=(st.authors||[]).join('، ');
   out.push({title:'📚 '+st.title,
    sub:st.type+' · '+st.year+(authors?' · '+authors:'')+(st.university?' · '+st.university:'')+(c?' · '+c.title:''),
-   suggest:(st.authors||[]).concat([st.university,st.title,c?c.title:null]),
+   suggest:(st.authors||[]).map(function(a){return {label:a,author:a};}).concat([st.university,st.title,c?c.title:null]),
    open:function(){openStudy(st.id);},
    fields:[[st.title,12],[(st.authors||[]).join(' '),11],[st.university,10],[c?c.title:'',8],
     [st.type+' '+st.year+' '+(st.venue||'')+' '+(st.sourceName||''),6],[st.summaryAr,5]]});
@@ -992,7 +1001,7 @@ attach('search','searchResults',function(){
  (typeof window.__aliAuthorIndex==='function'?window.__aliAuthorIndex():[]).forEach(function(e){
   out.push({title:'👨‍🏫 صفحة أبحاث '+e.name,
    sub:'اضغط لفتح أعمال الدكتور كلها في المنصة · '+e.count+' عملًا (مستقلة ومشتركة ورسائل)',
-   suggest:[e.name],
+   suggest:[{label:e.name,author:e.name}],
    open:function(){openAuthor(e.name);},
    fields:[[e.name,22],['صفحة أبحاث الدكتور مؤلف باحث',8]]});
  });
