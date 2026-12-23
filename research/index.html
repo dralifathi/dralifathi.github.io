@@ -480,7 +480,7 @@ html{overscroll-behavior-y:contain}
 </div>
 
 
-<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين</footer>
+<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v36</span></footer>
 
 <section class="view" id="sectionView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
@@ -974,11 +974,46 @@ function attach(inputId,boxId,build,opts){
    else{var b=box.querySelector('[data-ali-idx="0"]');if(b)b.click();}
   }else if(e.key==='Escape'){input.value='';render();}
  });
+ var downInfo=null,handledAt=0;
+ function openChip(chip){
+  var authorName=chip.getAttribute('data-ali-author');
+  if(authorName&&typeof window.openAuthor==='function'){
+   handledAt=Date.now();try{input.blur();}catch(err){}
+   window.openAuthor(authorName);return true;}
+  return false;
+ }
+ /* Phone tap fix (v36): tapping a suggestion while the keyboard is open
+    blurs the input, the keyboard closes and the page shifts before the
+    click lands, so the click can miss the chip entirely on a real phone
+    even though a simulated click works. Act on pointerup/touchend, whose
+    target stays the element the finger first touched, and preventDefault
+    on pointerdown so focus and layout do not shift under the finger. */
+ box.addEventListener('pointerdown',function(e){
+  var chip=e.target.closest?e.target.closest('[data-ali-suggest]'):null;
+  var b=e.target.closest?e.target.closest('[data-ali-idx]'):null;
+  if(!chip&&!b){downInfo=null;return;}
+  downInfo={x:e.clientX,y:e.clientY,chip:chip,btn:b};
+  e.preventDefault();
+ });
+ box.addEventListener('pointerup',function(e){
+  if(!downInfo)return;
+  var d=downInfo;downInfo=null;
+  if(Math.abs(e.clientX-d.x)>14||Math.abs(e.clientY-d.y)>14)return;
+  if(d.chip&&openChip(d.chip)){e.preventDefault();return;}
+  if(d.chip){handledAt=Date.now();input.value=d.chip.getAttribute('data-ali-suggest');render();input.focus();return;}
+  if(d.btn){var it=current[+d.btn.getAttribute('data-ali-idx')];if(it&&it.open){handledAt=Date.now();try{input.blur();}catch(err){}it.open();}}
+ });
+ box.addEventListener('touchend',function(e){
+  var chip=e.target.closest?e.target.closest('[data-ali-suggest]'):null;
+  if(chip&&chip.getAttribute('data-ali-author')&&Date.now()-handledAt>700){
+   if(openChip(chip))e.preventDefault();
+  }
+ },{passive:false});
  box.addEventListener('click',function(e){
+  if(Date.now()-handledAt<700)return;
   var chip=e.target.closest?e.target.closest('[data-ali-suggest]'):null;
   if(chip){e.preventDefault();
-   var authorName=chip.getAttribute('data-ali-author');
-   if(authorName&&typeof window.openAuthor==='function'){window.openAuthor(authorName);return;}
+   if(openChip(chip))return;
    input.value=chip.getAttribute('data-ali-suggest');render();input.focus();return;}
   var b=e.target.closest?e.target.closest('[data-ali-idx]'):null;
   if(b){var it=current[+b.getAttribute('data-ali-idx')];if(it&&it.open)it.open();}
