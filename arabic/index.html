@@ -878,6 +878,7 @@ window.addEventListener('load',function(){
     lessonsEl.appendChild(grid);
   }
   window.__openArabicStage=function(id){var st=STAGES.find(function(x){return x.id===id;});if(st)showGrades(st);};
+  window.__openArabicGrade=function(g,label){showLessons(g,label);};
 });
 </script>
 
@@ -1840,12 +1841,17 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-</footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v46</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
- <div class="sec-head"><span class="kicker">مرحلة دراسية</span><h2 id="homeStageTitle"></h2><p>اختر المادة داخل هذه المرحلة، ثم الصف، ثم الدرس.</p></div>
- <div id="homeStageSubjects" class="subject-grid"></div>
+ <div class="sec-head"><span class="kicker">مرحلة دراسية</span><h2 id="homeStageTitle"></h2><p id="homeStageHint">اختر الصف داخل هذه المرحلة، ثم المادة، ثم الدرس.</p></div>
+ <div id="homeStageSubjects" class="subj-square-grid"></div>
+</div></section>
+<section id="homeGradeView" class="subj-view" style="z-index:191"><div class="wrap">
+ <button type="button" class="subj-back" data-home-grade-back>→ العودة للصفوف</button>
+ <div class="sec-head"><span class="kicker">مواد الصف</span><h2 id="homeGradeTitle"></h2><p>اختر المادة داخل هذا الصف، ثم الدرس.</p></div>
+ <div id="homeGradeSubjects" class="subj-square-grid"></div>
 </div></section>
 <section id="subjectView" class="subj-view" style="z-index:190"><div class="wrap">
  <button type="button" class="subj-back" data-subj-back>→ العودة للمواد</button>
@@ -2649,7 +2655,7 @@ document.addEventListener("click",e=>{
    var name=stack.pop();
    if(name==='uniqueHost'){var uh=document.getElementById('uniqueHost');if(uh)uh.style.display='none';document.body.style.overflow='';}else if(name==='reader'){var r=document.getElementById('reader');if(r)r.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
    else if(name==='catView'){var v=document.getElementById('catView');if(v)v.style.display='none';document.body.style.overflow='';}
-   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesSection'){if(window.__allGamesBackToSections)window.__allGamesBackToSections();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='arabicHome'){if(window.__closeArabicHome)window.__closeArabicHome();}else if(name==='homeStageView'||name==='subjectView'||name==='subjectStageView'||name==='subjectGradeView'||name==='subjectLessonView'||name==='kidsView'||name==='kidsSectionView'||name==='kidsItemView'||name==='lawView'||name==='lawTopicView'||name==='qudratView'||name==='qudratSectionView'||name==='qudratLessonsView'||name==='qudratLessonView'||name==='qudratDrillsView'||name==='qudratDrillView'){var sv=document.getElementById(name);if(sv)sv.style.display='none';if(name==='subjectLessonView'||name==='kidsItemView'||name==='lawTopicView'||name==='qudratLessonView'){window.__aliStopSpeak&&window.__aliStopSpeak();}document.body.style.overflow=stack.length?'hidden':'';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
+   else if(name==='gameInner'){var fp=document.getElementById('fgPanel');var sp=document.getElementById('sgPlay');if(fp&&fp.style.display!=='none'&&fp.offsetParent!==null){var c=document.getElementById('fgClose');if(c)c.click();}else if(sp&&sp.offsetParent!==null){var b=document.getElementById('sgBackGames');if(b)b.click();}}else if(name==='allGamesInner'){if(window.__allGamesBackToGrid)window.__allGamesBackToGrid();}else if(name==='allGamesSection'){if(window.__allGamesBackToSections)window.__allGamesBackToSections();}else if(name==='allGamesHost'){var ah=document.getElementById('allGamesHost');if(ah)ah.style.display='none';document.body.style.overflow='';}else if(name==='bioModal'){var bm=document.getElementById('bioModal');if(bm)bm.style.display='none';}else if(name==='lettersHost'){var lh=document.getElementById('lettersHost');if(lh)lh.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='gamesHost'){var h=document.getElementById('gamesHost');if(h)h.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='generalGame'){if(window.__exitGeneralGame)window.__exitGeneralGame();}else if(name==='gradeView'){var g=document.getElementById('gradeView');if(g)g.style.display='none';document.body.style.overflow=stack.length?'hidden':'';}else if(name==='stageView'){var v=document.getElementById('stageView');if(v)v.style.display='none';document.body.style.overflow='';}else if(name==='arabicHome'){if(window.__closeArabicHome)window.__closeArabicHome();}else if(name==='homeStageView'||name==='homeGradeView'||name==='subjectView'||name==='subjectStageView'||name==='subjectGradeView'||name==='subjectLessonView'||name==='kidsView'||name==='kidsSectionView'||name==='kidsItemView'||name==='lawView'||name==='lawTopicView'||name==='qudratView'||name==='qudratSectionView'||name==='qudratLessonsView'||name==='qudratLessonView'||name==='qudratDrillsView'||name==='qudratDrillView'){var sv=document.getElementById(name);if(sv)sv.style.display='none';if(name==='subjectLessonView'||name==='kidsItemView'||name==='lawTopicView'||name==='qudratLessonView'){window.__aliStopSpeak&&window.__aliStopSpeak();}document.body.style.overflow=stack.length?'hidden':'';}else if(name==='lesson'){var o=document.querySelector('.lesson-overlay.open,#lessonOverlay.open');if(o)o.classList.remove('open');document.body.style.overflow=stack.length?'hidden':'';}
  });
 })();
 </script><script>document.getElementById('stageBack').addEventListener('click',function(){if(window.history&&history.state&&history.state.museStep==='stageView')history.back();else{document.getElementById('stageView').style.display='none';document.body.style.overflow='';}});</script><script>document.getElementById('gradeBack').addEventListener('click',function(){if(window.history&&history.state&&history.state.museStep==='gradeView')history.back();else document.getElementById('gradeView').style.display='none';});</script><script>
@@ -3486,6 +3492,7 @@ document.addEventListener('click',function(e){
    renderQ();
  }
  window.__openSubjectStage=function(subj,stageId){var st=STAGES.find(function(x){return x.id===stageId;});if(st&&META[subj])openStage(subj,st);};
+ window.__openSubjectGrade=function(subj,g){if(META[subj])openGrade(subj,g);};
  document.querySelectorAll('[data-open-subject]').forEach(function(b){
    b.onclick=function(){var v=b.getAttribute('data-open-subject');if(v==='arabic')openArabic();else openSubject(v);};
  });
@@ -4472,34 +4479,68 @@ attach('topSearch','topSearchResults',function(){
    b.innerHTML='<span class="s-ico">'+icon+'</span><b>'+name+'</b><span>'+desc+'</span>';
    b.onclick=fn;return b;
  }
- function openHomeStage(st){
-   document.getElementById('homeStageTitle').textContent=st.icon+' '+st.name;
-   var box=document.getElementById('homeStageSubjects');box.innerHTML='';
-   box.appendChild(card('📖','اللغة العربية',
-     st.id==='foundation'?'الحروف والحركات والقراءة الأولى بالصور وألعاب التأسيس':'دروس اللغة العربية لهذه المرحلة: اختر الصف ثم الدرس',
+ var GN2={1:'الصف الأول الابتدائي',2:'الصف الثاني الابتدائي',3:'الصف الثالث الابتدائي',4:'الصف الرابع الابتدائي',5:'الصف الخامس الابتدائي',6:'الصف السادس الابتدائي',7:'الصف السابع (الأول الإعدادي)',8:'الصف الثامن (الثاني الإعدادي)',9:'الصف التاسع (الثالث الإعدادي)',10:'الصف الأول الثانوي',11:'الصف الثاني الثانوي',12:'الصف الثالث الثانوي'};
+ var GRADS2=['linear-gradient(135deg,#0a2540,#0e5a6e)','linear-gradient(135deg,#843a5a,#b5527a)','linear-gradient(135deg,#0d5c63,#12808a)','linear-gradient(135deg,#9a6414,#c98a2d)','linear-gradient(135deg,#35506e,#5b7fa6)','linear-gradient(135deg,#4a3a7a,#6d5aa8)'];
+ function sqCard(icon,name,desc,grad,fn){
+   var b=document.createElement('button');b.type='button';b.className='subj-square';b.style.background=grad;
+   b.innerHTML='<span class="q-ico">'+icon+'</span><b>'+name+'</b><span>'+desc+'</span>';
+   b.onclick=fn;return b;
+ }
+ function showView(id){
+   var v=document.getElementById(id);
+   if(v.style.display!=='block'&&window.__musePush)window.__musePush(id);
+   v.style.display='block';v.scrollTop=0;document.body.style.overflow='hidden';
+ }
+ function openHomeGrade(st,g){
+   var label=g===0?'مرحلة التأسيس':GN2[g];
+   document.getElementById('homeGradeTitle').textContent=st.icon+' '+label;
+   var box=document.getElementById('homeGradeSubjects');box.innerHTML='';
+   box.appendChild(sqCard('📖','اللغة العربية',
+     g===0?'الحروف والحركات والقراءة الأولى بالصور وألعاب التأسيس':'دروس اللغة العربية لهذا الصف — افتح الآن ←',
      'linear-gradient(135deg,#0a2540,#0e5a6e)',
-     function(){if(window.__openArabicStage)window.__openArabicStage(st.id);}));
-   if(st.id==='foundation'){
-     box.appendChild(card('🧒🎈','ركن الأطفال','قصص وأناشيد وألعاب تعليمية وتلوين وآداب جميلة للأطفال',
+     function(){if(g===0){if(window.__openArabicStage)window.__openArabicStage('foundation');}
+       else if(window.__openArabicGrade)window.__openArabicGrade(g,label);}));
+   if(g===0){
+     box.appendChild(sqCard('🧒🎈','ركن الأطفال','قصص وأناشيد وألعاب وتلوين وآداب — افتح الآن ←',
        'linear-gradient(135deg,#ff8a5c,#ff5c8a 55%,#7a5cff)',
        function(){var k=document.getElementById('kidsCard');if(k)k.click();}));
    }else{
      var lessons=window.__subjectLessons||[];
      Object.keys(META).forEach(function(subj){
-       var n=lessons.filter(function(l){return l.subject===subj&&st.grades.indexOf(l.grade)>-1;}).length;
+       var n=lessons.filter(function(l){return l.subject===subj&&l.grade===g;}).length;
        if(!n)return;
-       box.appendChild(card(META[subj].icon,META[subj].name,
-         n+' درسًا في '+st.name+': اختر الصف ثم الدرس',META[subj].grad,
-         function(){if(window.__openSubjectStage)window.__openSubjectStage(subj,st.id);}));
+       box.appendChild(sqCard(META[subj].icon,META[subj].name,
+         n+' دروس في هذا الصف — افتح الآن ←',META[subj].grad,
+         function(){if(window.__openSubjectGrade)window.__openSubjectGrade(subj,g);}));
      });
    }
-   box.appendChild(card('🎮','ركن الألعاب التعليمية','ألعاب تعليمية لكل المراحل — العب وتعلّم واجمع النجوم ⭐',
+   box.appendChild(sqCard('🎮','ركن الألعاب التعليمية','ألعاب تعليمية — العب وتعلّم ⭐',
      'linear-gradient(135deg,#843a5a,#ff5c8a 55%,#c98a2d)',
-     function(){var g=document.getElementById('allGamesBtn');if(g)g.click();}));
-   var v=document.getElementById('homeStageView');
-   if(v.style.display!=='block'&&window.__musePush)window.__musePush('homeStageView');
-   v.style.display='block';v.scrollTop=0;document.body.style.overflow='hidden';
+     function(){var gg=document.getElementById('allGamesBtn');if(gg)gg.click();}));
+   showView('homeGradeView');
  }
+ function openHomeStage(st){
+   document.getElementById('homeStageTitle').textContent=st.icon+' '+st.name;
+   var hint=document.getElementById('homeStageHint');
+   if(hint)hint.textContent=st.id==='foundation'?'اختر مرحلة التأسيس، ثم المادة، ثم الدرس.':'اختر الصف داخل هذه المرحلة، ثم المادة، ثم الدرس.';
+   var box=document.getElementById('homeStageSubjects');box.innerHTML='';
+   if(st.id==='foundation'){
+     box.appendChild(sqCard('🌱','مرحلة التأسيس','الحروف والقراءة الأولى — افتح الآن ←',
+       'linear-gradient(135deg,#0d5c63,#2fa35e)',
+       function(){openHomeGrade(st,0);}));
+   }else{
+     st.grades.forEach(function(g,i){
+       box.appendChild(sqCard(st.icon,GN2[g],'مواد هذا الصف — افتح الآن ←',
+         GRADS2[i%GRADS2.length],
+         function(){openHomeGrade(st,g);}));
+     });
+   }
+   showView('homeStageView');
+ }
+ document.querySelectorAll('[data-home-grade-back]').forEach(function(b){
+   b.onclick=function(){if(window.history&&history.state&&history.state.museStep)history.back();
+     else{document.getElementById('homeGradeView').style.display='none';document.body.style.overflow='';}};
+ });
  document.querySelectorAll('[data-open-home-stage]').forEach(function(b){
    b.onclick=function(){var st=STAGES.find(function(x){return x.id===b.getAttribute('data-open-home-stage');});if(st)openHomeStage(st);};
  });
