@@ -490,7 +490,7 @@ header h1,header .brand b{text-align:center!important}
 <div style="font-size:32px">🟢</div>
 <h3 style="margin:4px 0 6px;font-size:21px">الجزء المجاني</h3>
 <p style="margin:0 0 12px;line-height:1.8;font-size:15px">عيّنة كافية من المنصة، مفتوحة للجميع بدون كلمة سر.</p>
-<a href="#main-cats" onclick="return drEnterFree(\'main-cats\')" style="display:block;background:#1e9e6a;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:13px 10px;font-size:16px">ادخل الجزء المجاني ↓</a>
+<a href="#main-cats" onclick="return drEnterFree('main-cats')" style="display:block;background:#1e9e6a;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:13px 10px;font-size:16px">ادخل الجزء المجاني ↓</a>
 </div>
 <div style="background:#fff8e6;color:#0a2540;border-radius:20px;padding:16px;border-top:8px solid #d9a441">
 <div style="font-size:32px">🔐</div>
@@ -538,8 +538,8 @@ body.dr-closed>*:not(header):not(main):not(.top-search):not(#aliSupportBtn):not(
  }
  window.drEnterFree=function(target){
   document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');
-  sample();banner(false);
-  var t=document.getElementById(target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  sample();banner(false);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';
+  var t=document.getElementById(target);if(t)t.scrollIntoView({behavior:'auto',block:'start'});
   return false;
  };
  document.addEventListener('DOMContentLoaded',function(){
@@ -2228,6 +2228,6 @@ attach('topSearch','topSearchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v53</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v54</p>
 </body>
 </html>
