@@ -222,20 +222,20 @@ header h1,header .brand b{text-align:center!important}
 <input class="search" id="search" type="search" placeholder="🔍 ابحث عن مسألة أو موضوع في الآداب وافتحه مباشرة…">
 <div id="searchResults"></div>
 <!-- dr-lock-start -->
-<section dir="rtl" aria-label="الجزء المجاني والجزء الخاص" style="max-width:980px;margin:14px auto 18px;padding:0 14px;font-family:inherit">
+<section class="dr-choice" dir="rtl" aria-label="الجزء المجاني والجزء الخاص" style="max-width:980px;margin:14px auto 18px;padding:0 14px;font-family:inherit">
 <div style="background:linear-gradient(160deg,#0a2540,#0d3a5c);border:3px solid #d9a441;border-radius:26px;padding:18px 14px;color:#fff;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.25)">
 <h2 style="margin:0 0 14px;font-size:24px;line-height:1.6">اختر الجزء الذي تريد دخوله</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;text-align:center">
 <div style="background:#fff;color:#0a2540;border-radius:20px;padding:16px;border-top:8px solid #1e9e6a">
 <div style="font-size:32px">🟢</div>
 <h3 style="margin:4px 0 6px;font-size:21px">الجزء المجاني</h3>
-<p style="margin:0 0 12px;line-height:1.8;font-size:15px">مفتوح للجميع بدون كلمة سر.</p>
-<a href="#cats" onclick="var t=document.getElementById('cats');if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}return false;" style="display:block;background:#1e9e6a;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:13px 10px;font-size:16px">ادخل الجزء المجاني ↓</a>
+<p style="margin:0 0 12px;line-height:1.8;font-size:15px">عيّنة كافية من المنصة، مفتوحة للجميع بدون كلمة سر.</p>
+<a href="#cats" onclick="return drEnterFree(\'cats\')" style="display:block;background:#1e9e6a;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:13px 10px;font-size:16px">ادخل الجزء المجاني ↓</a>
 </div>
 <div style="background:#fff8e6;color:#0a2540;border-radius:20px;padding:16px;border-top:8px solid #d9a441">
 <div style="font-size:32px">🔐</div>
 <h3 style="margin:4px 0 6px;font-size:21px">الجزء الخاص</h3>
-<p style="margin:0 0 12px;line-height:1.8;font-size:15px">توسعة في المعلومات، بكلمة سر من دكتور علي فتحي.</p>
+<p style="margin:0 0 12px;line-height:1.8;font-size:15px">المحتوى الكامل للمنصة والتوسعة، بكلمة سر من دكتور علي فتحي.</p>
 <a href="/private/?from=islamic" style="display:block;background:#0a2540;color:#ffd778;font-weight:900;text-decoration:none;border-radius:999px;padding:13px 10px;font-size:16px">🔐 دخول بكلمة السر</a>
 <p style="margin:12px 0 8px;font-size:14px;font-weight:700">ليس معك كلمة السر؟ اطلبها من دكتور علي فتحي:</p>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -246,8 +246,53 @@ header h1,header .brand b{text-align:center!important}
 </div>
 </div>
 </div>
+<p style="margin:14px 0 0;color:#d7ecf5;font-size:15px;line-height:2;font-weight:800">أرقام التواصل: مصر <bdi dir="ltr">00201014311575</bdi> &nbsp;•&nbsp; السعودية <bdi dir="ltr">966502432644</bdi></p>
 </section>
 <!-- dr-lock-end -->
+<style>
+body.dr-closed .dr-choice ~ *{display:none!important}
+body.dr-closed>*:not(header):not(main):not(.top-search):not(#aliSupportBtn):not(#aliSupportMenu):not(script):not(style){display:none!important}
+.dr-sample-hidden{display:none!important}
+</style>
+<script>
+(function(){
+ document.body.classList.add('dr-closed');
+ function sample(){
+  var boxes=document.querySelectorAll('.cats,.subject-grid,#main-cats .wrap>div');
+  boxes.forEach(function(box){
+   var kids=Array.prototype.filter.call(box.children,function(e){return e.tagName!=='SCRIPT'&&e.tagName!=='STYLE';});
+   if(kids.length<3)return;
+   var keep=Math.max(2,Math.ceil(kids.length*0.4));
+   kids.forEach(function(e,i){if(i>=keep)e.classList.add('dr-sample-hidden');});
+  });
+ }
+ function banner(full){
+  if(document.getElementById('drModeBanner'))return;
+  var d=document.createElement('div');d.id='drModeBanner';d.dir='rtl';
+  d.style.cssText='max-width:980px;margin:14px auto;padding:14px 16px;border-radius:18px;text-align:center;font-weight:800;line-height:1.9;font-family:inherit';
+  if(full){d.style.background='#e9f8ef';d.style.color='#075e35';d.style.border='2px solid #9fd8b4';
+   d.innerHTML='🔓 أنت في الجزء الخاص: المحتوى الكامل للمنصة مفتوح لك، ومعه أقسام التوسعة في <a href="/private/" style="color:#0a2540">صفحة الجزء الخاص</a>.';}
+  else{d.style.background='#fff8e6';d.style.color='#0a2540';d.style.border='2px solid #d9a441';
+   d.innerHTML='🟢 أنت في الجزء المجاني: هذه عيّنة كافية من المنصة تفتح وتشتغل. باقي الأقسام والمحتوى الكامل والتوسعة في الجزء الخاص بكلمة سر من دكتور علي فتحي. <a href="/private/?from=islamic" style="color:#0a2540">دخول الجزء الخاص 🔐</a>';}
+  var sec=document.querySelector('.dr-choice');sec.parentNode.insertBefore(d,sec.nextSibling);
+ }
+ window.drEnterFree=function(target){
+  document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');
+  sample();banner(false);
+  var t=document.getElementById(target);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  return false;
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+  var full=false;try{full=new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1';}catch(e){}
+  if(full){document.body.classList.remove('dr-closed');banner(true);}
+  ['searchResults','topSearchResults'].forEach(function(id){
+   var el=document.getElementById(id);
+   if(el)el.addEventListener('click',function(){if(document.body.classList.contains('dr-closed')){document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');sample();banner(false);}},true);
+  });
+ });
+})();
+</script>
+
 
 <div class="cats" id="cats"></div>
 <div class="smallrow">
@@ -849,6 +894,6 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v52</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v53</p>
 </body>
 </html>
