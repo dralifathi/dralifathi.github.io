@@ -607,10 +607,11 @@ function openStage(sid){var s=stageOf(sid),done=doneSet();
  openView("stageView");
 }
 function runQuiz(box,questions,onDone){
- var i=0;
+ var i=0,answered=false;
  function render(){
   if(i>=questions.length){box.innerHTML='<div class="stars">⭐⭐⭐</div><p class="feed" style="color:#15803d">أحسنت! أكملت التدريب بنجاح 🎉</p>';
    if(onDone)onDone();return}
+  answered=false;
   var q=questions[i];
   var opts=q.options.map(function(o,idx){return {t:o,ok:idx===q.answer}});
   opts.sort(function(){return Math.random()-.5});
@@ -619,10 +620,12 @@ function runQuiz(box,questions,onDone){
    +'<div class="opts">'+opts.map(function(o){return '<button data-ok="'+(o.ok?1:0)+'">'+esc(o.t)+'</button>'}).join("")+'</div>'
    +'<div class="feed"></div>';
   box.querySelectorAll(".opts button").forEach(function(b){b.addEventListener("click",function(){
-   if(b.dataset.ok==="1"){b.classList.add("right");box.querySelector(".feed").innerHTML='<span style="color:#15803d">✅ إجابة صحيحة! أحسنت</span>';
+   if(answered||b.disabled)return;
+   if(b.dataset.ok==="1"){answered=true;b.classList.add("right");
+    box.querySelectorAll(".opts button").forEach(function(x){x.disabled=true;});
+    box.querySelector(".feed").innerHTML='<span style="color:#15803d">✅ إجابة صحيحة! أحسنت</span>';
     setTimeout(function(){i++;render()},750)}
-   else{b.classList.add("wrong");box.querySelector(".feed").innerHTML='<span style="color:#b91c1c">❌ ليست هذه، حاول مرة أخرى</span>';
-    setTimeout(function(){b.classList.remove("wrong")},450)}
+   else{b.classList.add("wrong");b.disabled=true;box.querySelector(".feed").innerHTML='<span style="color:#b91c1c">❌ ليست هذه، حاول مرة أخرى في السؤال نفسه 💪</span>';}
   })});
  }
  render();
@@ -708,7 +711,9 @@ function runOrder(){
     if(built.length===target.length){
      if(built.join("|")===target.join("|")){$("orderFeed").innerHTML='<span style="color:#15803d">✅ ترتيب صحيح! أحسنت</span>';
       setTimeout(function(){r++;render()},1100)}
-     else{$("orderFeed").innerHTML='<span style="color:#b91c1c">❌ الترتيب غير صحيح، اضغط ابدأ من جديد وحاول مرة أخرى</span>'}
+     else{$("orderFeed").innerHTML='<span style="color:#b91c1c">❌ الترتيب غير صحيح، رتّب الخطوات نفسها مرة أخرى 💪</span>';
+      setTimeout(function(){built=[];$("built").textContent='…';
+       words.querySelectorAll('button').forEach(function(x){x.disabled=false;x.style.opacity='';});},1100)}
     }});
    words.appendChild(b)});
   $("orderReset").addEventListener("click",render);
@@ -746,17 +751,18 @@ function runPlacement(){
    var lv=0;for(var k=0;k<4;k++){if(score[k]>=1)lv=k}
    var names=["التأسيس من الصفر","ويندوز خطوة بخطوة","برامج أوفيس","حلول المشاكل والهاتف الذكي والمهارات المتقدمة"];
    box.innerHTML='<div class="stars">🎯</div><p class="feed" style="color:#1e3a8a">القسم المقترح للبدء: '+names[lv]+'</p><p style="text-align:center;line-height:2">ارجع للأقسام الرئيسية وابدأ من هناك، وتدرّج درسًا بعد درس. بالتوفيق يا بطل! 🌟</p>';return}
-  var q=qs[i],tried=false;
+  var q=qs[i],tried=false,answered=false;
   var opts=q.options.map(function(o,idx){return {t:o,ok:idx===q.answer}}).sort(function(){return Math.random()-.5});
   box.innerHTML='<div class="q">السؤال '+(i+1)+' من '+qs.length+': '+esc(q.q)+'</div><div class="opts">'
    +opts.map(function(o){return '<button data-ok="'+(o.ok?1:0)+'">'+esc(o.t)+'</button>'}).join("")+'</div><div class="feed"></div>';
   box.querySelectorAll(".opts button").forEach(function(b){b.addEventListener("click",function(){
-   if(b.dataset.ok==="1"){b.classList.add("right");if(!tried)score[q.lv]++;
+   if(answered||b.disabled)return;
+   if(b.dataset.ok==="1"){answered=true;b.classList.add("right");if(!tried)score[q.lv]++;
+    box.querySelectorAll(".opts button").forEach(function(x){x.disabled=true;});
     box.querySelector(".feed").innerHTML='<span style="color:#15803d">✅ صحيحة</span>';
     setTimeout(function(){i++;render()},700)}
-   else{tried=true;b.classList.add("wrong");
-    box.querySelector(".feed").innerHTML='<span style="color:#b91c1c">❌ حاول مرة أخرى</span>';
-    setTimeout(function(){b.classList.remove("wrong")},450)}
+   else{tried=true;b.classList.add("wrong");b.disabled=true;
+    box.querySelector(".feed").innerHTML='<span style="color:#b91c1c">❌ حاول مرة أخرى في السؤال نفسه 💪</span>';}
   })});
  }
  render();
@@ -1227,6 +1233,6 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v62</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v63</p>
 </body>
 </html>

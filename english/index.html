@@ -701,10 +701,11 @@ function openStage(sid){var s=stageOf(sid),done=doneSet();
 
 /* shared quiz engine: correct advances, wrong stays */
 function runQuiz(box,questions,onDone){
- var i=0,score=0;
+ var i=0,score=0,answered=false;
  function render(){
   if(i>=questions.length){box.innerHTML='<div class="stars">⭐⭐⭐</div><p class="feed" style="color:#15803d">أحسنت! أكملت التدريب بنجاح 🎉</p>';
    if(onDone)onDone();return}
+  answered=false;
   var q=questions[i];
   var opts=q.options.map(function(o,idx){return {t:o,ok:idx===q.answer}});
   opts.sort(function(){return Math.random()-.5});
@@ -715,10 +716,12 @@ function runQuiz(box,questions,onDone){
    +'<div class="feed"></div>';
   if(q.speak){$("qSpeak").addEventListener("click",function(){speak(q.speak)});speak(q.speak)}
   box.querySelectorAll(".opts button").forEach(function(b){b.addEventListener("click",function(){
-   if(b.dataset.ok==="1"){b.classList.add("right");box.querySelector(".feed").innerHTML='<span style="color:#15803d">✅ إجابة صحيحة! أحسنت</span>';
+   if(answered||b.disabled)return;
+   if(b.dataset.ok==="1"){answered=true;b.classList.add("right");
+    box.querySelectorAll(".opts button").forEach(function(x){x.disabled=true;});
+    box.querySelector(".feed").innerHTML='<span style="color:#15803d">✅ إجابة صحيحة! أحسنت</span>';
     score++;setTimeout(function(){i++;render()},750)}
-   else{b.classList.add("wrong");box.querySelector(".feed").innerHTML='<span style="color:#b91c1c">❌ ليست هذه، حاول مرة أخرى</span>';
-    setTimeout(function(){b.classList.remove("wrong")},450)}
+   else{b.classList.add("wrong");b.disabled=true;box.querySelector(".feed").innerHTML='<span style="color:#b91c1c">❌ ليست هذه، حاول مرة أخرى في السؤال نفسه 💪</span>';}
   })});
  }
  render();
@@ -807,7 +810,9 @@ function runOrder(){
     if(built.length===target.length){
      if(built.join(" ")===target.join(" ")){$("orderFeed").innerHTML='<span style="color:#15803d">✅ جملة صحيحة! أحسنت</span>';speak(target.join(" "));
       setTimeout(function(){r++;render()},1100)}
-     else{$("orderFeed").innerHTML='<span style="color:#b91c1c">❌ الترتيب غير صحيح، حاول مرة أخرى</span>'}
+     else{$("orderFeed").innerHTML='<span style="color:#b91c1c">❌ الترتيب غير صحيح، رتّب الجملة نفسها مرة أخرى 💪</span>';
+      setTimeout(function(){built=[];$("built").textContent='…';
+       words.querySelectorAll('button').forEach(function(x){x.disabled=false;x.style.opacity='';});},1100)}
     }});
    words.appendChild(b)});
   $("orderReset").addEventListener("click",render);
@@ -1653,6 +1658,6 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v62</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v63</p>
 </body>
 </html>
