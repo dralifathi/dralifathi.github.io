@@ -681,7 +681,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
    +'<div style="font-size:54px">🔐</div>'
    +'<h2 style="margin:4px 0 10px;font-size:26px">هذا في الجزء الخاص</h2>'
    +(title?'<p style="font-weight:900;line-height:1.9;margin:0 0 8px">«'+String(title).replace(/</g,'&lt;')+'»</p>':'')
-   +'<p style="line-height:2;font-size:17px;margin:0 0 14px">المجاني عندك أساسيات مختارة تشويقية، والمنصة كاملة بموسوعتها في الجزء الخاص.<br>تواصل مع دكتور علي ليعطيك الرقم السري وتفتح كل شيء.</p>'
+   +'<p style="line-height:2;font-size:17px;margin:0 0 14px">رجاءً ادخل كلمة السر.<br>تواصل مع الدكتور علي ليعطيك كلمة السر لتتمكن من فتح هذه الصفحة، والمنصة كاملة بموسوعتها في الجزء الخاص.</p>'
    +'<a style="'+btn+';background:#1faa55" target="_blank" rel="noopener" href="https://wa.me/201014311575?text='+msg+'">💬 واتساب مصر — اطلب كلمة السر</a>'
    +'<a style="'+btn+';background:#128c4a" target="_blank" rel="noopener" href="https://wa.me/966502432644?text='+msg+'">💬 واتساب السعودية — اطلب كلمة السر</a>'
    +'<a style="'+btn+';background:#006aff" target="_blank" rel="noopener" href="https://m.me/AliFathykhaled">💬 ماسنجر — اطلب كلمة السر</a>'
@@ -4724,7 +4724,7 @@ function attach(inputId,boxId,build,opts){
    html+=current.map(function(it,i){
     var attrs='';
     if(it.attrs)Object.keys(it.attrs).forEach(function(k){attrs+=' '+k+'="'+esc(it.attrs[k])+'"';});
-    var drLocked=it.locked&&!drIsFull();
+    var drLocked=!drIsFull();
     return '<button type="button" class="'+esc(opts.itemClass||'')+(drLocked?' dr-locked-result':'')+'" data-ali-idx="'+i+'"'+(drLocked?' data-dr-locked="1" aria-label="'+esc(it.title)+' — في الجزء الخاص، يحتاج كلمة سر"':'')+attrs+'><b>'+(drLocked?'🔐 ':'')+esc(it.title)+'</b>'
      +(it.sub?'<span class="ali-result-sub">'+esc(it.sub)+(drLocked?' — 🔐 في الجزء الخاص، اضغط لطلب كلمة السر':'')+'</span>':'')+'</button>';
    }).join('');
@@ -4744,7 +4744,7 @@ function attach(inputId,boxId,build,opts){
  input.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&current.length){
    e.preventDefault();
-   if(current[0].locked&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
+   if(!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
    else if(current[0].open)current[0].open();
    else{var b=box.querySelector('[data-ali-idx="0"]');if(b)b.click();}
   }else if(e.key==='Escape'){input.value='';render();}
@@ -4759,7 +4759,7 @@ function attach(inputId,boxId,build,opts){
   var it=current[+b.getAttribute('data-ali-idx')];
   handledAt=Date.now();
   try{input.blur();}catch(err){}
-  if(it&&it.locked&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}
+  if(it&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}
   else if(it&&it.open){it.open();}
   else{b.click();}
  }
