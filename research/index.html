@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>/* dr-perf: open instantly for a saved password (verified again below); no gate flash */
+try{var _p=localStorage.getItem('drSavedPw'),_a=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
+if(_p&&_a>0&&Date.now()>=_a&&(Date.now()-_a)<7*24*60*60*1000)document.documentElement.classList.add('dr-early-unlock');}catch(e){}</script>
+<style>html.dr-early-unlock .dr-choice{display:none!important}</style>
+
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9866911394826392" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,6 +152,7 @@ header h1,header .brand b{text-align:center!important}
 .unified-nav-wrap nav{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;margin:14px auto 0!important}
 .unified-nav-wrap nav a{display:inline-block;padding:9px 16px;border:1.5px solid #d8cfae;border-radius:999px;background:#fff;color:#0a2540;text-decoration:none;font-weight:800;font-size:14.5px}
 </style>
+<link rel="preload" as="image" href="/icon-192.png">
 </head>
 <body>
 <script>
@@ -338,7 +344,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
 </style>
 <script>
 (function(){
- document.body.classList.add('dr-closed');
+ if(!document.documentElement.classList.contains('dr-early-unlock'))document.body.classList.add('dr-closed');
  function sample(){
   var boxes=document.querySelectorAll('.cats,.subject-grid,#main-cats .wrap>div');
   boxes.forEach(function(box){
@@ -373,7 +379,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
    var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
    var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
    if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
-   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
    else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
@@ -529,7 +535,7 @@ html{overscroll-behavior-y:contain}
 </div>
 
 
-<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v61</span></footer>
+<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v62</span></footer>
 
 <section class="view" id="sectionView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
