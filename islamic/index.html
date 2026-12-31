@@ -4,7 +4,8 @@
 <script>/* dr-perf: open instantly for a saved password (verified again below); no gate flash */
 try{var _p=localStorage.getItem('drSavedPw'),_a=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
 if(_p&&_a>0&&Date.now()>=_a&&(Date.now()-_a)<7*24*60*60*1000)document.documentElement.classList.add('dr-early-unlock');}catch(e){}</script>
-<style>html.dr-early-unlock .dr-choice{display:none!important}</style>
+<style>html.dr-early-unlock .dr-choice{display:none!important}.dr-locked-card{position:relative!important;opacity:.92}.dr-lock-badge{display:inline-block;margin:8px auto 2px;background:#0a2540;color:#ffd76a;border:2px solid #d9a441;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:900}.dr-locked-result{border-color:#d9a441!important;background:#fff8e6!important}
+</style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9866911394826392" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
@@ -235,7 +236,7 @@ header h1,header .brand b{text-align:center!important}
 <div style="background:#fff;color:#0a2540;border-radius:20px;padding:16px;border-top:8px solid #1e9e6a">
 <div style="font-size:32px">🟢</div>
 <h3 style="margin:4px 0 6px;font-size:21px">الجزء المجاني</h3>
-<p style="margin:0 0 12px;line-height:1.8;font-size:15px">عيّنة كافية من المنصة، مفتوحة للجميع بدون كلمة سر.</p>
+<p style="margin:0 0 12px;line-height:1.8;font-size:15px">أساسيات مختارة تشويقية، حوالي 30% من المنصة، مفتوحة للجميع بدون كلمة سر.</p>
 <a href="#cats" onclick="return drEnterFree('cats')" style="display:block;background:#1e9e6a;color:#fff;font-weight:900;text-decoration:none;border-radius:999px;padding:13px 10px;font-size:16px">ادخل الجزء المجاني ↓</a>
 </div>
 <div style="background:#fff8e6;color:#0a2540;border-radius:20px;padding:16px;border-top:8px solid #d9a441">
@@ -263,15 +264,80 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
 <script>
 (function(){
  if(!document.documentElement.classList.contains('dr-early-unlock'))document.body.classList.add('dr-closed');
- function sample(){
-  var boxes=document.querySelectorAll('.cats,.subject-grid,#main-cats .wrap>div');
-  boxes.forEach(function(box){
-   var kids=Array.prototype.filter.call(box.children,function(e){return e.tagName!=='SCRIPT'&&e.tagName!=='STYLE';});
-   if(kids.length<3)return;
-   var keep=Math.max(2,Math.ceil(kids.length*0.4));
-   kids.forEach(function(e,i){if(i>=keep)e.classList.add('dr-sample-hidden');});
+
+ /* dr-teaser-30: free = most attractive basics, about 30% in each group */
+ window.drAttractScore=function(text){
+  var t=String(text||'').toLowerCase(),s=0;
+  var hot=[['تأسيس',18],['أطفال',16],['طفل',12],['حروف',16],['أعداد',15],['أرقام',14],['جمع',13],['طرح',13],['ضرب',11],['قصة',14],['قصص',14],['لعبة',15],['ألعاب',15],['بالصور',14],['صور',8],['أساسيات',16],['مقدمة',12],['مدخل',12],['للمبتدئين',16],['مبتدئ',14],['بسيط',12],['سهل',12],['خطوة بخطوة',13],['كيف',9],['تدريب',10],['اختبار تحديد المستوى',16],['الفاتحة',20],['آية الكرسي',20],['الكهف',17],['يس',15],['الملك',16],['الإخلاص',16],['الفلق',15],['الناس',14],['البقرة',15],['الرحمن',15],['الواقعة',14],['أذكار الصباح',17],['أذكار المساء',17],['الوضوء',17],['الصلاة',16],['الصيام',14],['الزكاة',13],['التوبة',14],['قلق',16],['اكتئاب',15],['نوم',14],['توتر',14],['ثقة',13],['تنمر',13],['غضب',12],['سكري',16],['ضغط الدم',15],['إسعافات',17],['صداع',13],['حرارة',13],['أسنان',13],['معدة',12],['hello',16],['colors',16],['numbers',16],['family',14],['animals',14],['food',13],['school',13],['ielts',10],['ويندوز',15],['windows',15],['وورد',15],['word',14],['إكسل',15],['excel',15],['إنترنت',14],['أمان',13],['كلمات المرور',14],['spss',17],['استبيان',16],['عنوان البحث',16],['مراجع',14],['توثيق',13],['عينة',12],['قدرات',13],['تحصيلي',13],['لفظي',13],['تنوين',15],['همزة',13],['قراءة',12],['كتابة',12],['نحو',11],['مغناطيس',12],['نبات',12],['غذاء',12],['ساعة',12],['كسور',11],['مساحة',11],['محيط',11]];
+  hot.forEach(function(x){if(t.indexOf(x[0])>-1)s+=x[1];});
+  var cold=[['متقدم',-16],['احترافي',-12],['متخصص',-10],['معقد',-14],['نادر',-12],['b2',-14],['c1',-16],['c2',-16],['advanced',-16],['professional',-10]];
+  cold.forEach(function(x){if(t.indexOf(x[0])>-1)s+=x[1];});
+  if(t.length>0&&t.length<55)s+=4;
+  return s;
+ };
+ window.drFreeKeep=function(n){return Math.max(1,Math.round(n*0.3));};
+ function drClearLocks(){
+  document.querySelectorAll('.dr-locked-card').forEach(function(e){e.classList.remove('dr-locked-card');e.removeAttribute('data-dr-locked');});
+  document.querySelectorAll('.dr-lock-badge').forEach(function(e){e.remove();});
+ }
+ function drApplyLocks(){
+  if(!document.body.classList.contains('dr-sample'))return;
+  document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});drClearLocks();
+  var sel='#recitersGrid,#surahsGrid,#pickerGrid,#mushafGrid,#tafsirGrid,#tajweedGrid,#scienceItemsGrid,#kidsGrid,#catGrid,#cardsGrid,#subjectLessons,#kidsItems,#lawTopics,#qudratLessons,#allGamesGrid,.agGrid,#sgGameGrid,#fgMenu,#itemsGrid,#sectionGrid,#studiesList,#authorList,#cards,#topicsGrid,#lessonsGrid,#gamesGrid,#qudratDrillsView .subj-square-grid';
+  document.querySelectorAll(sel).forEach(function(box){
+   var kids=Array.prototype.filter.call(box.children,function(e){
+    return e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'&&!e.classList.contains('dr-lock-badge')&&(box.id!=='sectionGrid'||e.hasAttribute('data-item'))&&!e.hasAttribute('data-studies')&&!e.hasAttribute('data-cat')&&!e.hasAttribute('data-section')&&
+     (e.tagName==='BUTTON'||e.tagName==='A'||e.tagName==='ARTICLE'||e.querySelector('button,a'));
+   });
+   if(kids.length<4)return;
+   var keep=window.drFreeKeep(kids.length);
+   var ranked=kids.map(function(e,i){return {e:e,i:i,s:window.drAttractScore(e.textContent)};})
+    .sort(function(a,b){return b.s-a.s||a.i-b.i;});
+   var free={};ranked.slice(0,keep).forEach(function(x){free[x.i]=1;});
+   kids.forEach(function(e,i){
+    var badge=e.querySelector(':scope > .dr-lock-badge');
+    if(free[i]){e.classList.remove('dr-locked-card');e.removeAttribute('data-dr-locked');if(badge)badge.remove();}
+    else{
+     e.classList.add('dr-locked-card');e.setAttribute('data-dr-locked','1');
+     if(!badge){badge=document.createElement('span');badge.className='dr-lock-badge';badge.textContent='🔐 في الجزء الخاص';e.appendChild(badge);}
+    }
+   });
   });
  }
+ window.drApplySampleLocks=drApplyLocks;
+ var drLockTimer=null;
+ function drScheduleLocks(){clearTimeout(drLockTimer);drLockTimer=setTimeout(drApplyLocks,60);}
+ try{new MutationObserver(function(){if(document.body.classList.contains('dr-sample'))drScheduleLocks();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+ document.addEventListener('click',function(e){
+  if(!document.body.classList.contains('dr-sample'))return;
+  var card=e.target.closest?e.target.closest('.dr-locked-card'):null;
+  if(!card||e.target.closest('#drLockedModal'))return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var title=(card.textContent||'').replace('🔐 في الجزء الخاص','').trim().split('\n')[0].slice(0,120);
+  window.drLockedTeaser(title);
+ },true);
+ window.drLockedTeaser=function(title){
+  var old=document.getElementById('drLockedModal');if(old)old.remove();
+  var slug=(location.pathname.split('/').filter(Boolean)[0]||'');
+  var msg=encodeURIComponent('السلام عليكم دكتور علي، أريد كلمة سر الجزء الخاص في منصاتك لفتح: '+(title||'المحتوى المقفول'));
+  var d=document.createElement('div');d.id='drLockedModal';d.dir='rtl';
+  d.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(10,37,64,.62);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit';
+  var btn='display:block;margin:10px 0;padding:14px 18px;border-radius:999px;color:#fff;text-decoration:none;font-weight:900;font-size:17px;text-align:center;border:0;cursor:pointer;font-family:inherit;width:100%;box-sizing:border-box';
+  d.innerHTML='<div role="dialog" aria-modal="true" style="background:#fff;color:#0a2540;max-width:520px;width:100%;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35)">'
+   +'<div style="font-size:54px">🔐</div>'
+   +'<h2 style="margin:4px 0 10px;font-size:26px">هذا في الجزء الخاص</h2>'
+   +(title?'<p style="font-weight:900;line-height:1.9;margin:0 0 8px">«'+String(title).replace(/</g,'&lt;')+'»</p>':'')
+   +'<p style="line-height:2;font-size:17px;margin:0 0 14px">المجاني عندك أساسيات مختارة تشويقية، والمنصة كاملة بموسوعتها في الجزء الخاص.<br>تواصل مع دكتور علي ليعطيك الرقم السري وتفتح كل شيء.</p>'
+   +'<a style="'+btn+';background:#1faa55" target="_blank" rel="noopener" href="https://wa.me/201014311575?text='+msg+'">💬 واتساب مصر — اطلب كلمة السر</a>'
+   +'<a style="'+btn+';background:#128c4a" target="_blank" rel="noopener" href="https://wa.me/966502432644?text='+msg+'">💬 واتساب السعودية — اطلب كلمة السر</a>'
+   +'<a style="'+btn+';background:#006aff" target="_blank" rel="noopener" href="https://m.me/AliFathykhaled">💬 ماسنجر — اطلب كلمة السر</a>'
+   +'<a style="'+btn+';background:#0a2540" href="/private/?from='+slug+'">🔐 عندي كلمة السر — دخول</a>'
+   +'<button type="button" id="drLockedClose" style="'+btn+';background:#eef2f7;color:#0a2540">رجوع</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener('click',function(e){if(e.target===d||e.target.id==='drLockedClose')d.remove();});
+  return false;
+ };
+ function sample(){drApplyLocks();setTimeout(drApplyLocks,80);setTimeout(drApplyLocks,350);}
  function banner(mode){
   if(mode===true)mode='full';if(mode===false)mode='free';
   var d=document.getElementById('drModeBanner');
@@ -282,9 +348,9 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   if(mode==='full'){d.style.background='#e9f8ef';d.style.color='#075e35';d.style.border='2px solid #9fd8b4';
    d.innerHTML='🔓 الجزء الخاص: المنصة كاملة مفتوحة لك.<br><button type="button" style="'+btn+'" onclick="return drPreviewFree()">👀 معاينة الجزء المجاني</button><br><span style="font-size:14px">شوف اللي يشوفه الزائر بدون كلمة سر، وكلمة سرك محفوظة كما هي.</span>';}
   else if(mode==='preview'){d.style.background='#fff8e6';d.style.color='#0a2540';d.style.border='2px solid #d9a441';
-   d.innerHTML='👀 أنت تعاين الجزء المجاني كما يراه الزائر بدون كلمة سر.<br><span style="font-size:14px">الزائر يرى أولًا بطاقتي الجزء المجاني والجزء الخاص، وهذا ما يظهر له بعد دخول المجاني: عيّنة من المنصة، والمنصة كاملة في الجزء الخاص. كلمة سرك محفوظة كما هي ولن تفقد الدخول الكامل.</span><br><button type="button" style="'+btn+'" onclick="return drBackFull()">🔓 رجوع للمنصة كاملة</button>';}
+   d.innerHTML='👀 أنت تعاين الجزء المجاني كما يراه الزائر بدون كلمة سر.<br><span style="font-size:14px">الزائر يرى أولًا بطاقتي الجزء المجاني والجزء الخاص، وهذا ما يظهر له بعد دخول المجاني: أساسيات مختارة تشويقية حوالي 30%، وما عليه 🔐 في الجزء الخاص، والمنصة كاملة هناك. كلمة سرك محفوظة كما هي ولن تفقد الدخول الكامل.</span><br><button type="button" style="'+btn+'" onclick="return drBackFull()">🔓 رجوع للمنصة كاملة</button>';}
   else{d.style.background='#fff8e6';d.style.color='#0a2540';d.style.border='2px solid #d9a441';
-   d.innerHTML='🟢 الجزء المجاني: عيّنة من المنصة. المنصة كاملة في الجزء الخاص. <a href="/private/?from=islamic" style="color:#0a2540">دخول بكلمة السر 🔐</a>';}
+   d.innerHTML='🟢 الجزء المجاني: أساسيات مختارة تشويقية حوالي 30%. وما عليه 🔐 في الجزء الخاص، والمنصة كاملة هناك. <a href="/private/?from=islamic" style="color:#0a2540">دخول بكلمة السر 🔐</a>';}
  }
  window.drPreviewFree=function(){
   document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');
@@ -308,7 +374,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  document.addEventListener('DOMContentLoaded',function(){
   /* dr-remember: saved password on this device; verifier hash must be updated when the password changes */
   var DR_VER='cb97f65378895d708b21abbaee4f04791886c1718b213624687f95840db3426e';
-  function drFull(){document.body.classList.remove('dr-closed');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
+  function drFull(){drClearLocks();document.body.classList.remove('dr-closed');document.body.classList.remove('dr-sample');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
   try{
    var savedPw=localStorage.getItem('drSavedPw');
    var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
@@ -865,13 +931,46 @@ function closeSuggestions(items,query){
  cands.sort(function(a,b){return a.d-b.d||a.label.length-b.label.length;});
  return cands.slice(0,6).map(function(c){return c.label;});
 }
+
+function drGroup(it){
+ var sub=String(it.sub||''),title=String(it.title||'');
+ if(sub.indexOf('افتح القسم مباشرة')>-1)return null;
+ if(/سورة/.test(title)&&/السورة رقم/.test(sub))return 'quran-surah';
+ if(/تفسير سورة/.test(title))return 'quran-tafsir';
+ if(/للأطفال/.test(title)&&/سورة|آية الكرسي/.test(title))return 'quran-kids';
+ if(/صفحة أبحاث/.test(title))return 'research-authors';
+ var attr=it.attrs?Object.keys(it.attrs)[0]:'open';
+ var head=sub.split('—')[0].trim();
+ if(attr==='open'&&sub.indexOf('·')>-1){
+  var parts=sub.split('·').map(function(x){return x.trim();});
+  head=parts[parts.length-1]||parts[0];
+ }
+ return attr+'|'+head;
+}
+function drAssignLocked(items){
+ var groups={};
+ items.forEach(function(it,i){
+  it._drGroup=drGroup(it);it._drIdx=i;
+  it._drScore=window.drAttractScore?window.drAttractScore(it.title+' '+it.sub):0;
+  if(it._drGroup){(groups[it._drGroup]=groups[it._drGroup]||[]).push(it);}
+ });
+ Object.keys(groups).forEach(function(g){
+  var arr=groups[g],keep=window.drFreeKeep?window.drFreeKeep(arr.length):Math.max(1,Math.round(arr.length*0.3));
+  var ranked=arr.slice().sort(function(a,b){return b._drScore-a._drScore||a._drIdx-b._drIdx;});
+  ranked.forEach(function(it,i){it.locked=i>=keep;});
+ });
+ items.forEach(function(it){if(!it._drGroup)it.locked=false;});
+ window.__drSearchItems=items;
+ window.__drLockedSearchCount=items.filter(function(it){return it.locked;}).length;
+}
+function drIsFull(){return !document.body.classList.contains('dr-sample')&&!document.body.classList.contains('dr-closed');}
 function attach(inputId,boxId,build,opts){
  opts=opts||{};
  var input=document.getElementById(inputId),box=document.getElementById(boxId);
  if(!input||!box)return;
  var cache=null,current=[];
  function items(){
-  if(!cache){try{cache=build()||[];}catch(e){cache=[];}cache.forEach(prepare);}
+  if(!cache){try{cache=build()||[];}catch(e){cache=[];}cache.forEach(prepare);drAssignLocked(cache);}
   return cache;
  }
  function chips(labels,label){
@@ -891,8 +990,9 @@ function attach(inputId,boxId,build,opts){
    html+=current.map(function(it,i){
     var attrs='';
     if(it.attrs)Object.keys(it.attrs).forEach(function(k){attrs+=' '+k+'="'+esc(it.attrs[k])+'"';});
-    return '<button type="button" class="'+esc(opts.itemClass||'')+'" data-ali-idx="'+i+'"'+attrs+'><b>'+esc(it.title)+'</b>'
-     +(it.sub?'<span class="ali-result-sub">'+esc(it.sub)+'</span>':'')+'</button>';
+    var drLocked=it.locked&&!drIsFull();
+    return '<button type="button" class="'+esc(opts.itemClass||'')+(drLocked?' dr-locked-result':'')+'" data-ali-idx="'+i+'"'+(drLocked?' data-dr-locked="1" aria-label="'+esc(it.title)+' — في الجزء الخاص، يحتاج كلمة سر"':'')+attrs+'><b>'+(drLocked?'🔐 ':'')+esc(it.title)+'</b>'
+     +(it.sub?'<span class="ali-result-sub">'+esc(it.sub)+(drLocked?' — 🔐 في الجزء الخاص، اضغط لطلب كلمة السر':'')+'</span>':'')+'</button>';
    }).join('');
   }else{
    var close=closeSuggestions(all,q);
@@ -910,7 +1010,8 @@ function attach(inputId,boxId,build,opts){
  input.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&current.length){
    e.preventDefault();
-   if(current[0].open)current[0].open();
+   if(current[0].locked&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
+   else if(current[0].open)current[0].open();
    else{var b=box.querySelector('[data-ali-idx="0"]');if(b)b.click();}
   }else if(e.key==='Escape'){input.value='';render();}
  });
@@ -924,7 +1025,8 @@ function attach(inputId,boxId,build,opts){
   var it=current[+b.getAttribute('data-ali-idx')];
   handledAt=Date.now();
   try{input.blur();}catch(err){}
-  if(it&&it.open){it.open();}
+  if(it&&it.locked&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}
+  else if(it&&it.open){it.open();}
   else{b.click();}
  }
  /* Phone tap fix: tapping a result while the keyboard is open blurs the
@@ -1045,9 +1147,9 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v67</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v68</p>
 <script src="../assets/lesson-visuals.js?v=65" defer></script>
-<script id="dr-view-stack-v67">
+<script id="dr-view-stack-v68">
 (function(){
  if(window.__drViewStack)return;window.__drViewStack=1;
  var counter=500,last=new WeakMap();
