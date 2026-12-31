@@ -3,14 +3,15 @@
 // the newest page downloads quietly in the background for the next open.
 // A versioned link (?v=..) always goes to the network first, so an explicit
 // fresh check never shows the old copy.
-const CACHE = 'dr-ali-platforms-v71';
+const CACHE = 'dr-ali-platforms-v72';
 const CORE = [
   '/',
   '/manifest.webmanifest',
   '/icon-192.png',
   '/assets/portrait-507beed5.svg',
   '/assets/portrait-fc84d1e4.svg',
-  '/assets/lesson-visuals.js?v=65'
+  '/assets/lesson-visuals.js?v=72',
+  '/assets/dr-smooth.js?v=72'
 ];
 
 self.addEventListener('install', e => {
@@ -56,13 +57,15 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = versioned ? null : await cache.match(e.request, { ignoreSearch: true });
+    const isPage = e.request.mode === 'navigate' || /\.html$|\/$/.test(url.pathname);
+    if (hit && !isPage) return hit; // shared assets: cache-first, no network competition
     const network = fetch(e.request, { cache: versioned ? 'no-store' : 'no-cache' })
       .then(res => {
         if (cacheable(e.request, res)) cache.put(e.request, res.clone()).catch(() => null);
         return res;
       });
     if (hit) {
-      // Instant open; refresh the stored copy in the background.
+      // Instant open; refresh the stored page copy in the background.
       e.waitUntil(network.catch(() => null));
       return hit;
     }

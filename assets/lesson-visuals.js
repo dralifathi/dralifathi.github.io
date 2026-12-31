@@ -241,17 +241,24 @@
     var style = document.createElement('style');
     style.textContent = css;
     document.head.appendChild(style);
-    var timer = null;
-    var observer = new MutationObserver(function () {
+    var pending = {}, timer = null;
+    function queue(box) {
+      if (!box) return;
+      pending[box.id || 'reader'] = box;
       clearTimeout(timer);
-      timer = setTimeout(scan, 90);
-    });
+      timer = setTimeout(function () {
+        var boxes = pending; pending = {};
+        Object.keys(boxes).forEach(function (k) {
+          if (k === 'readerTitle') enhanceReader(); else enhance(boxes[k]);
+        });
+      }, 40);
+    }
     CONTAINERS.forEach(function (id) {
       var box = document.getElementById(id);
-      if (box) observer.observe(box, { childList: true });
+      if (box) new MutationObserver(function () { queue(box); }).observe(box, { childList: true });
     });
     var readerTitle = document.getElementById('readerTitle');
-    if (readerTitle) observer.observe(readerTitle, { childList: true, characterData: true, subtree: true });
+    if (readerTitle) new MutationObserver(function () { queue(readerTitle); }).observe(readerTitle, { childList: true, characterData: true, subtree: true });
     scan();
   }
   if (document.readyState === 'loading') {
