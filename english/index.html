@@ -234,8 +234,11 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   function drFull(){document.body.classList.remove('dr-closed');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
   try{
    var savedPw=localStorage.getItem('drSavedPw');
-   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
-   else if(new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
+   var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
+   var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
+   if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
+   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
    var el=document.getElementById(id);
@@ -1492,6 +1495,6 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v59</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v60</p>
 </body>
 </html>
