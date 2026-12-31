@@ -1078,7 +1078,7 @@ var SCIENCES=[
 {title:'رب اغفر لي ولوالدي',sub:'نوح ٢٨',body:'<div class="ex hadith">﴿رَّبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَن دَخَلَ بَيْتِيَ مُؤْمِنًا وَلِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ﴾</div><p>ختم نوح عليه السلام دعوته الطويلة بالدعاء لنفسه ووالديه ومن دخل بيته مؤمنًا وللمؤمنين والمؤمنات عامة، فهو دعاء جامع لبر الوالدين ونفع المسلمين أحياءً وأمواتًا.</p><p class="src">المصدر: سورة نوح ٢٨.</p>'},
 {"title": "رب زدني علمًا", "sub": "طه ١١٤", "body": "<div class=\"ex hadith\">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><p>أمر الله نبيه صلى الله عليه وسلم أن يسأله الزيادة من العلم، وهو العلم النافع بالله وأسمائه وصفاته وشرعه، وما ينفع العبد في دنياه وآخرته، مقرونًا بالعمل به وتعليمه.</p><p>وفي الآية فضل العلم وفضل طلبه، وأن الإنسان مهما بلغ يبقى محتاجًا إلى الزيادة، فقد قال الله لنبيه: ﴿وَفَوْقَ كُلِّ ذِي عِلْمٍ عَلِيمٌ﴾.</p><h3>فائدة عملية</h3><p>ادعُ بهذا الدعاء قبل المذاكرة والدرس وقراءة القرآن، واسأل الله علمًا نافعًا، ثم اعمل بما تعلمت فإن العمل ثمرة العلم.</p><p class=\"src\">المصدر: سورة طه ١١٤، وسورة يوسف ٧٦.</p>"},
 {"title": "ربنا لا تجعلنا فتنة للقوم الظالمين", "sub": "يونس ٨٥-٨٦", "body": "<div class=\"ex hadith\">﴿فَقَالُوا عَلَى اللَّهِ تَوَكَّلْنَا ۚ رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ الظَّالِمِينَ * وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ﴾</div><p>هذا دعاء المؤمنين من قوم موسى عليه السلام حين خافوا من فرعون وملئه أن يفتنوهم عن دينهم أو يظهروا عليهم فيظن الظالمون أنهم على حق، فقدموا التوكل على الله، ثم سألوه ألا يجعلهم فتنة للظالمين، وأن ينجيهم برحمته.</p><p>وفيه أدب عظيم في الدعاء: البدء بالتوكل على الله والاعتماد عليه، ثم سؤاله النجاة والثبات عند الخوف والابتلاء.</p><h3>فائدة عملية</h3><p>إذا خفت ظلمًا أو فتنة في دينك أو دنياك، فتوكل على الله وادعُ بهذا الدعاء، وخذ بالأسباب المشروعة في دفع الظلم.</p><p class=\"src\">المصدر: سورة يونس ٨٤-٨٦.</p>"}
-]}
+,{"title": "دعاء ختم القرآن الكريم", "sub": "دعاء جامع عند إتمام الختمة", "body": "<p>يستحب عند ختم القرآن الإكثار من الدعاء وحمد الله على التوفيق، والدعاء للنفس والوالدين والمسلمين، وسؤال الله القبول والثبات على تلاوة كتابه والعمل به. ومن الدعاء الجامع: اللهم ارحمني بالقرآن، واجعله لي إمامًا ونورًا وهدى ورحمة، اللهم ذكّرني منه ما نسيت، وعلّمني منه ما جهلت، وارزقني تلاوته آناء الليل وأطراف النهار، واجعله لي حجة يا رب العالمين.</p><h3>فائدة عملية</h3><p>اختم بقلب حاضر، ثم ابدأ ختمة جديدة ولو بصفحة واحدة، واجعل لك وردًا ثابتًا لا ينقطع، واعمل بما تقرأ آية آية.</p><p class=\"src\">تنبيه: صيغ دعاء الختم المشهورة من أدعية السلف والعلماء، وليست حديثًا مرفوعًا ثابتًا بلفظها، فيدعو المسلم بما شاء من خير الدنيا والآخرة.</p>"}]}
 ];
 var sciencesGrid=document.getElementById('sciencesGrid');
 SCIENCES.forEach(function(sec,si){
@@ -1779,11 +1779,14 @@ function norm(s){return String(s==null?'':s).toLowerCase()
  .replace(/[إأآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
- .replace(/[^a-z0-9\u0621-\u064A]+/g,' ').replace(/\s+/g,' ').trim();}
+ .replace(/[پ]/g,'ب').replace(/[چ]/g,'ج').replace(/[ڤ]/g,'ف').replace(/(.)\1{2,}/g,'$1').replace(/[پ]/g,'ب').replace(/[چ]/g,'ج').replace(/[ڤ]/g,'ف').replace(/(.)\1{2,}/g,'$1').replace(/[پ]/g,'ب').replace(/[چ]/g,'ج').replace(/[ڤ]/g,'ف').replace(/(.)\1{2,}/g,'$1').replace(/[^a-z0-9\u0621-\u064A]+/g,' ').replace(/\s+/g,' ').trim();}
 window.__aliSmartNorm=norm;
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function stripAl(t){return t.length>3&&t.indexOf('ال')===0?t.slice(2):t;}
-var ALI_ALIASES={'فوبيا':['رهاب'],'رهاب':['فوبيا'],'سكر':['سكري'],'اكسيل':['excel','اكسل'],'وورد':['word'],'بوربوينت':['powerpoint'],'باوربوينت':['powerpoint'],'فوتوشوب':['photoshop'],'ايميل':['بريد','email'],'جوال':['هاتف'],'موبايل':['هاتف'],'كمبيوتر':['حاسب'],'نت':['انترنت'],'وايفاي':['واي','فاي'],'انفلونزا':['انفلونزا'],'كورونا':['كوفيد'],'مصحف':['قران','سوره'],'تلاوه':['قراءة','استمع'],'حفظ':['تحفيظ'],'اطفال':['اطفال'],'انجليزي':['english'],'انجليزية':['english'],'رياضيات':['حساب'],'حساب':['رياضيات'],'عربي':['لغه','عربيه'],'نحو':['قواعد'],'املاء':['املاء']};
+var ALI_ALIASES={"ازاي":["كيف"],"ليه":["لماذا"],"عشان":["لاجل"],"عاوز":["اريد"],"عايز":["اريد"],"ابغى":["اريد"],"ابغي":["اريد"],"درس":["دروس"],"دروس":["درس"],"موضوع":["مواضيع"],"مواضيع":["موضوع"],"لعبه":["العاب"],"العاب":["لعبه"],"اطفال":["طفل","صغار"],"طفل":["اطفال"],"اولاد":["اطفال","ابناء"],"عيال":["اطفال","ابناء"],"مذاكره":["دراسه","تعلم"],"مذاكرة":["دراسه"],"امتحان":["اختبار"],"اختبار":["امتحان","تدريب"],"واجب":["تدريب"],"تمارين":["تدريب","اسئله"],"اسئله":["تدريب","اختبار"],"حل":["اجابه","شرح"],"مصحف":["قران","سوره"],"قران":["مصحف","سوره"],"تلاوه":["قراءه","استمع","قارئ"],"قارئ":["شيخ","تلاوه"],"شيخ":["قارئ"],"حفظ":["تحفيظ"],"تحفيظ":["حفظ"],"تفسير":["معنى","شرح"],"معنى":["تفسير"],"دعاء":["ادعيه","اذكار"],"ادعيه":["دعاء","اذكار"],"اذكار":["دعاء"],"ذكر":["اذكار"],"وضوء":["طهاره"],"طهاره":["وضوء"],"صلاه":["صلوات"],"صلوات":["صلاه"],"صيام":["صوم","رمضان"],"صوم":["صيام"],"زكاه":["صدقه"],"صدقه":["زكاه"],"حج":["عمره"],"عمره":["حج"],"فتوى":["مساله","حكم"],"حكم":["مساله"],"حلال":["حكم"],"حرام":["حكم"],"سنه":["نبي","حديث"],"حديث":["سنه"],"نبي":["سيره","رسول"],"رسول":["نبي","سيره"],"تجويد":["احكام","نون","ميم","مد"],"مدود":["مد"],"غنه":["قلقله"],"ختمه":["ختم","قران"],"ختم":["قران"],"كرسي":["ايه","بقره"],"كهف":["سوره"],"يس":["سوره"],"ملك":["سوره"],"رحمن":["سوره"],"عربي":["لغه","عربيه"],"نحو":["قواعد","اعراب"],"اعراب":["نحو"],"قواعد":["grammar","نحو"],"املاء":["همزه","تنوين"],"قراءه":["نص","فهم"],"كتابه":["تعبير","املاء"],"تعبير":["كتابه"],"حروف":["حرف","هجائيه"],"حرف":["حروف"],"رياضيات":["حساب","عدد"],"حساب":["رياضيات"],"جمع":["اضافه"],"طرح":["ناقص"],"ضرب":["جدول"],"قسمه":["تقسيم"],"كسور":["كسر"],"كسر":["كسور","عظام"],"مساحه":["تخزين","قرص"],"محيط":["مستطيل","مربع","دائره","مساحه"],"هندسه":["اشكال","زوايا","مثلث"],"اشكال":["هندسه"],"علوم":["علم"],"فيزياء":["قوه","طاقه"],"كيمياء":["عناصر"],"احياء":["كائنات","جسم"],"قدرات":["لفظي","كمي"],"تحصيلي":["قدرات"],"لفظي":["قدرات","تناظر"],"كمي":["قدرات","حساب"],"تاسيس":["اطفال","حروف","اعداد"],"ابتدائي":["ابتدائيه"],"اعدادي":["متوسطه"],"ثانوي":["ثانويه"],"قلق":["احصائي","امتحانات"],"توتر":["قلق","ضغط"],"خوف":["رهاب","قلق"],"رهاب":["فوبيا","خوف"],"فوبيا":["رهاب"],"اكتئاب":["حزن","مزاج"],"حزن":["اكتئاب","فقد"],"وسواس":["قهري","افكار"],"نوم":["ارق"],"ارق":["نوم"],"غضب":["عصبيه","انفعال"],"عصبيه":["غضب"],"ثقه":["تقدير","ذات"],"خجل":["اجتماعي","ثقه"],"تنمر":["مدرسه","اطفال"],"عناد":["اطفال"],"كذب":["اطفال"],"غيره":["اخوه","زوجيه"],"طلاق":["زواج","انفصال"],"زواج":["زوجيه","زوجين"],"زوجتي":["زوجيه","زواج"],"زوجي":["زوجيه","زواج"],"مراهق":["مراهقه"],"مراهقه":["مراهق"],"توحد":["طيف"],"فرط":["حركه","تشتت"],"تشتت":["انتباه","تركيز"],"تركيز":["انتباه","ذاكره"],"نسيان":["ذاكره"],"تسويف":["اكاديمي"],"تاجيل":["تسويف"],"ادمان":["عادات","شاشات"],"هاتف":["جوال","شاشات","موبايل"],"جوال":["هاتف","شاشات"],"موبايل":["هاتف","جوال"],"شاشات":["هاتف","العاب"],"وحده":["عزله"],"عزله":["وحده"],"صدمه":["ما","بعد"],"هلع":["نوبات","قلق"],"انتحار":["ايذاء","النفس","مساعده"],"زهايمر":["خرف","ذاكره"],"خرف":["زهايمر","كبار"],"قياده":["رهاب","سفر"],"موسمي":["اكتئاب","شتاء"],"اكتياب":["اكتئاب"],"اكتاب":["اكتئاب"],"كابه":["اكتئاب","حزن"],"حزين":["حزن","اكتئاب"],"قلقان":["قلق"],"مخنوق":["قلق","ضيق","توتر"],"زهقان":["ملل","اكتئاب","وحده"],"تعبان":["ارهاق","ضغوط","نوم"],"مش قادر انام":["ارق","نوم"],"سكر":["سكري"],"سكري":["سكر"],"ضغط":["دم","ارتفاع"],"حراره":["حمى","سخونيه"],"سخونيه":["حمى"],"حمى":["حراره"],"وجع":["الم"],"الم":["وجع"],"صداع":["راس","شقيقه"],"راس":["صداع"],"بطن":["مغص","معده"],"مغص":["بطن","الم"],"معده":["حموضه","ارتجاع","جرثومه"],"حموضه":["ارتجاع","معده"],"قولون":["عصبي","انتفاخ"],"انتفاخ":["قولون","غازات"],"اسهال":["جفاف"],"امساك":["قولون"],"قيء":["غثيان","ترجيع"],"ترجيع":["قيء"],"غثيان":["قيء"],"سعال":["كحه","برد"],"كحه":["سعال"],"برد":["انفلونزا","نزلات"],"انفلونزا":["برد"],"حساسيه":["جيوب","جلد","طعام"],"ربو":["ضيق","تنفس"],"تنفس":["ضيق","ربو"],"قلب":["صدر","خفقان"],"خفقان":["قلب"],"جلطه":["قلب","دماغ"],"حرق":["حروق"],"حروق":["حرق"],"جرح":["نزيف","جروح"],"نزيف":["جرح","دم"],"عظام":["كسور","هشاشه"],"اسنان":["لثه","ضرس"],"ضرس":["اسنان","الم"],"لثه":["اسنان"],"عين":["عينين","نظر"],"نظر":["عينين"],"اذن":["سمع","التهاب"],"حلق":["لوز","التهاب"],"لوز":["حلق"],"جلد":["اكزيما","طفح","حكه"],"حكه":["جلد","حساسيه"],"شعر":["تساقط"],"وزن":["سمنه","تغذيه"],"سمنه":["وزن"],"تخسيس":["وزن","سمنه"],"دايت":["تغذيه","وزن"],"حمل":["حامل","ولاده"],"ولاده":["حمل"],"رضاعه":["حليب","طفل"],"دوره":["شهريه","طمث"],"طمث":["دوره"],"بروستاتا":["رجل","بول"],"مبايض":["تكيس","دوره"],"تكيس":["مبايض"],"جرثومه":["معده"],"شخير":["نوم","تنفس"],"فيتامين":["نقص"],"انيميا":["فقر","دم","حديد"],"حديد":["انيميا"],"كوليسترول":["دهون","قلب"],"كبد":["دهني","التهاب"],"كلى":["حصوات","بول"],"بول":["مسالك","التهاب"],"بواسير":["شرج"],"نقرس":["مفاصل","حمض"],"انجليزي":["english","انجليزيه"],"انجليزيه":["english"],"english":["انجليزيه"],"كلمات":["مفردات","vocabulary"],"مفردات":["كلمات","vocabulary"],"نطق":["اصوات","pronunciation"],"محادثه":["conversation","تحدث"],"ماضي":["past"],"مستقبل":["future","will"],"مضارع":["present"],"grammar":["قواعد"],"الوان":["colors"],"colors":["الوان"],"ارقام":["numbers"],"numbers":["ارقام"],"حيوانات":["animals"],"طعام":["food"],"سفر":["travel","مطار"],"مطار":["airport","سفر"],"فندق":["hotel"],"مطعم":["restaurant"],"ايلتس":["ielts"],"ielts":["ايلتس"],"مقابله":["عمل","interview"],"interview":["مقابله"],"كمبيوتر":["حاسب","computer"],"حاسب":["كمبيوتر"],"لابتوب":["حاسب","محمول"],"ويندوز":["windows"],"وورد":["word"],"word":["وورد"],"اكسل":["excel"],"اكسيل":["excel","اكسل"],"excel":["اكسل"],"بوربوينت":["powerpoint","باوربوينت"],"باوربوينت":["powerpoint"],"powerpoint":["باوربوينت"],"فوتوشوب":["photoshop","تصميم"],"كانفا":["canva","تصميم"],"تصميم":["كانفا"],"ايميل":["بريد","email"],"بريد":["ايميل","email"],"email":["بريد"],"نت":["انترنت"],"انترنت":["نت","متصفح"],"وايفاي":["واي","فاي","wifi"],"wifi":["واي","فاي"],"فيروس":["حمايه","فيروسات"],"هكر":["حمايه","امان"],"كلمه":["سر","مرور"],"باسورد":["كلمه","سر"],"برمجه":["كود","برنامج"],"كود":["برمجه"],"ذكاء":["اصطناعي"],"اصطناعي":["ذكاء"],"ai":["ذكاء","اصطناعي"],"واتساب":["whatsapp","هاتف"],"طابعه":["طباعه","مشاكل"],"بطيء":["سرعه","مشاكل"],"بطاريه":["هاتف","طاقه"],"ملف":["ملفات","مجلدات"],"صوره":["صور","تصوير"],"فيديو":["تسجيل","شاشه"],"pdf":["ملف","تحويل"],"سيره":["ذاتيه","cv"],"cv":["سيره","ذاتيه"],"رساله":["ماجستير","دكتوراه","بحث"],"ماجستير":["رساله"],"دكتوراه":["رساله"],"بحث":["دراسه","علمي"],"دراسه":["بحث","دراسات"],"مراجع":["توثيق","apa"],"توثيق":["مراجع","apa"],"apa":["توثيق","مراجع"],"احصاء":["تحليل","spss"],"spss":["احصاء","تحليل","استبيان"],"استبيان":["اداه","مقياس","تحليل"],"مقياس":["اداه","صدق","ثبات"],"صدق":["ثبات","مقياس"],"ثبات":["صدق"],"عينه":["مجتمع","منهج"],"فرضيات":["فروض","اسئله"],"فروض":["فرضيات"],"مشكله":["بحث","اسئله"],"عنوان":["موضوع","بحث"],"مشرف":["رساله","مناقشه"],"مناقشه":["رساله","عرض"],"نشر":["مجله","بحث"],"مجله":["نشر"]};
+var ALI_PHRASES={"وجع ضرس":["الم","اسنان"],"الم اسنان":["اسنان","لثه"],"ضغط الدم":["ارتفاع","ضغط"],"وجع بطن":["الم","بطن"],"وجع راس":["صداع"],"سخونيه الاطفال":["حمى","اطفال"],"حراره الاطفال":["حمى","اطفال"],"قلق الامتحان":["قلق","امتحانات"],"خوف من الموت":["خوف","موت"],"ضعف التركيز":["تركيز","انتباه"],"فرط حركه":["فرط","الحركه","تشتت"],"صعوبات تعلم":["صعوبات","التعلم"],"حفظ القران":["حفظ","قران","اطفال"],"دعاء ختم":["دعاء","ختم","قران"],"صلاه الفجر":["فجر","صلاه"],"قيام الليل":["ليل","تراويح","صلاه"],"جدول الضرب":["ضرب","جدول"],"مساحه المستطيل":["محيط","مساحه","مستطيل"],"تحليل الاستبيان":["spss","احصاء","استبيان"],"اختيار عنوان":["عنوان","موضوع","بحث"],"كلمه السر":["كلمات","مرور","حمايه"],"نسيت كلمه السر":["كلمات","مرور","حمايه"],"تحويل pdf":["pdf","ملف","تحويل"],"تعديل pdf":["pdf","ملف"],"سيره ذاتيه":["سيره","ذاتيه","cv"],"مقابله عمل":["مقابله","عمل","interview"],"تعلم الانجليزيه":["انجليزيه","دروس"],"محادثه انجليزي":["محادثه","انجليزيه"]};
+var ALI_PHRASES={"وجع ضرس":["الم","اسنان"],"الم اسنان":["اسنان","لثه"],"ضغط الدم":["ارتفاع","ضغط"],"وجع بطن":["الم","بطن"],"وجع راس":["صداع"],"سخونيه الاطفال":["حمى","اطفال"],"حراره الاطفال":["حمى","اطفال"],"قلق الامتحان":["قلق","امتحانات"],"خوف من الموت":["خوف","موت"],"ضعف التركيز":["تركيز","انتباه"],"فرط حركه":["فرط","الحركه","تشتت"],"صعوبات تعلم":["صعوبات","التعلم"],"حفظ القران":["حفظ","قران","اطفال"],"دعاء ختم":["دعاء","ختم","قران"],"صلاه الفجر":["فجر","صلاه"],"قيام الليل":["ليل","تراويح","صلاه"],"جدول الضرب":["ضرب","جدول"],"مساحه المستطيل":["محيط","مساحه","مستطيل"],"تحليل الاستبيان":["spss","احصاء","استبيان"],"اختيار عنوان":["عنوان","موضوع","بحث"],"كلمه السر":["كلمات","مرور","حمايه"],"نسيت كلمه السر":["كلمات","مرور","حمايه"],"تحويل pdf":["pdf","ملف","تحويل"],"تعديل pdf":["pdf","ملف"],"سيره ذاتيه":["سيره","ذاتيه","cv"],"مقابله عمل":["مقابله","عمل","interview"],"تعلم الانجليزيه":["انجليزيه","دروس"],"محادثه انجليزي":["محادثه","انجليزيه"]};
+var ALI_PHRASES={"وجع ضرس":["الم","اسنان"],"الم اسنان":["اسنان","لثه"],"ضغط الدم":["ارتفاع","ضغط"],"وجع بطن":["الم","بطن"],"وجع راس":["صداع"],"سخونيه الاطفال":["حمى","اطفال"],"حراره الاطفال":["حمى","اطفال"],"قلق الامتحان":["قلق","امتحانات"],"خوف من الموت":["خوف","موت"],"ضعف التركيز":["تركيز","انتباه"],"فرط حركه":["فرط","الحركه","تشتت"],"صعوبات تعلم":["صعوبات","التعلم"],"حفظ القران":["حفظ","قران","اطفال"],"دعاء ختم":["دعاء","ختم","قران"],"صلاه الفجر":["فجر","صلاه"],"قيام الليل":["ليل","تراويح","صلاه"],"جدول الضرب":["ضرب","جدول"],"مساحه المستطيل":["محيط","مساحه","مستطيل"],"تحليل الاستبيان":["spss","احصاء","استبيان"],"اختيار عنوان":["عنوان","موضوع","بحث"],"كلمه السر":["كلمات","مرور","حمايه"],"نسيت كلمه السر":["كلمات","مرور","حمايه"],"تحويل pdf":["pdf","ملف","تحويل"],"تعديل pdf":["pdf","ملف"],"سيره ذاتيه":["سيره","ذاتيه","cv"],"مقابله عمل":["مقابله","عمل","interview"],"تعلم الانجليزيه":["انجليزيه","دروس"],"محادثه انجليزي":["محادثه","انجليزيه"]};
 function level(hay,q){
  if(!hay||!q)return 0;
  var vs=[q],s=stripAl(q);
@@ -1812,7 +1815,7 @@ function prepare(it){
 }
 function score(it,qtokens,phrase){
  var total=0,missing=0;
- if(phrase&&it._title.indexOf(phrase)>-1)total+=90;
+ if(phrase&&it._title.indexOf(phrase)>-1)total+=90; /*aliasTitleBonus*/ qtokens.forEach(function(t){(ALI_ALIASES[t]||[]).forEach(function(a){if(it._title.indexOf(a)>-1)total+=25;});});
  for(var i=0;i<qtokens.length;i++){
   var best=0;
   for(var j=0;j<it._fields.length;j++){
@@ -1823,15 +1826,164 @@ function score(it,qtokens,phrase){
  }
  return {score:total-missing*1000,missing:missing};
 }
+function expandQuery(q){
+ var qt=q.split(' ').filter(Boolean),out=qt.slice();
+ Object.keys(ALI_PHRASES).forEach(function(p){
+  if(q.indexOf(p)>-1){ALI_PHRASES[p].forEach(function(t){if(out.indexOf(t)<0)out.push(t);});}
+ });
+ qt.forEach(function(t){(ALI_ALIASES[t]||[]).forEach(function(a){
+  a.split(' ').forEach(function(x){if(out.indexOf(x)<0)out.push(x);});
+ });});
+ return out;
+}
+function triSet(s){var o={},x='  '+s+' ';for(var i=0;i<x.length-2;i++)o[x.slice(i,i+3)]=1;return o;}
+function triSim(a,b){
+ if(a.length<3||b.length<3)return 0;
+ var A=triSet(a),B=triSet(b),hit=0,total=0,k;
+ for(k in A){total++;if(B[k])hit++;}
+ for(k in B){total++;}
+ return total?2*hit/total:0;
+}
+function fuzzyScore(it,qt){
+ var labels=[it.title||''];
+ (it.suggest||[]).forEach(function(x){labels.push(typeof x==='string'?x:(x&&x.label)||'');});
+ (it._fields||[]).slice(0,3).forEach(function(f){labels.push(f[0]);});
+ var words=[];
+ labels.forEach(function(x){norm(x).split(' ').forEach(function(w){w=stripAl(w);if(w.length>=2&&words.indexOf(w)<0)words.push(w);});});
+ var total=0;
+ qt.forEach(function(t){
+  var best=0;
+  words.forEach(function(w){
+   if(w===t)best=Math.max(best,100);
+   else if(t.length>=2&&(w.indexOf(t)===0||t.indexOf(w)===0))best=Math.max(best,70);
+   else{
+    var d=lev(t,w),maxD=t.length>=7?2:1;
+    if(t.length>=4&&d<=maxD)best=Math.max(best,80-d*18);
+    var sim=triSim(t,w);
+    if(sim>=0.34)best=Math.max(best,Math.round(sim*75));
+   }
+  });
+  total+=best;
+ });
+ return total;
+}
+function expandQuery(q){
+ var qt=q.split(' ').filter(Boolean),out=qt.slice();
+ Object.keys(ALI_PHRASES).forEach(function(p){
+  if(q.indexOf(p)>-1){ALI_PHRASES[p].forEach(function(t){if(out.indexOf(t)<0)out.push(t);});}
+ });
+ qt.forEach(function(t){(ALI_ALIASES[t]||[]).forEach(function(a){
+  a.split(' ').forEach(function(x){if(out.indexOf(x)<0)out.push(x);});
+ });});
+ return out;
+}
+function triSet(s){var o={},x='  '+s+' ';for(var i=0;i<x.length-2;i++)o[x.slice(i,i+3)]=1;return o;}
+function triSim(a,b){
+ if(a.length<3||b.length<3)return 0;
+ var A=triSet(a),B=triSet(b),hit=0,total=0,k;
+ for(k in A){total++;if(B[k])hit++;}
+ for(k in B){total++;}
+ return total?2*hit/total:0;
+}
+function fuzzyScore(it,qt){
+ var labels=[it.title||''];
+ (it.suggest||[]).forEach(function(x){labels.push(typeof x==='string'?x:(x&&x.label)||'');});
+ (it._fields||[]).slice(0,3).forEach(function(f){labels.push(f[0]);});
+ var words=[];
+ labels.forEach(function(x){norm(x).split(' ').forEach(function(w){w=stripAl(w);if(w.length>=2&&words.indexOf(w)<0)words.push(w);});});
+ var total=0;
+ qt.forEach(function(t){
+  var best=0;
+  words.forEach(function(w){
+   if(w===t)best=Math.max(best,100);
+   else if(t.length>=2&&(w.indexOf(t)===0||t.indexOf(w)===0))best=Math.max(best,70);
+   else{
+    var d=lev(t,w),maxD=t.length>=7?2:1;
+    if(t.length>=4&&d<=maxD)best=Math.max(best,80-d*18);
+    var sim=triSim(t,w);
+    if(sim>=0.34)best=Math.max(best,Math.round(sim*75));
+   }
+  });
+  total+=best;
+ });
+ return total;
+}
+function expandQuery(q){
+ var qt=q.split(' ').filter(Boolean),out=qt.slice();
+ Object.keys(ALI_PHRASES).forEach(function(p){
+  if(q.indexOf(p)>-1){ALI_PHRASES[p].forEach(function(t){if(out.indexOf(t)<0)out.push(t);});}
+ });
+ qt.forEach(function(t){(ALI_ALIASES[t]||[]).forEach(function(a){
+  a.split(' ').forEach(function(x){if(out.indexOf(x)<0)out.push(x);});
+ });});
+ return out;
+}
+function triSet(s){var o={},x='  '+s+' ';for(var i=0;i<x.length-2;i++)o[x.slice(i,i+3)]=1;return o;}
+function triSim(a,b){
+ if(a.length<3||b.length<3)return 0;
+ var A=triSet(a),B=triSet(b),hit=0,total=0,k;
+ for(k in A){total++;if(B[k])hit++;}
+ for(k in B){total++;}
+ return total?2*hit/total:0;
+}
+function fuzzyScore(it,qt){
+ var labels=[it.title||''];
+ (it.suggest||[]).forEach(function(x){labels.push(typeof x==='string'?x:(x&&x.label)||'');});
+ (it._fields||[]).slice(0,3).forEach(function(f){labels.push(f[0]);});
+ var words=[];
+ labels.forEach(function(x){norm(x).split(' ').forEach(function(w){w=stripAl(w);if(w.length>=2&&words.indexOf(w)<0)words.push(w);});});
+ var total=0;
+ qt.forEach(function(t){
+  var best=0;
+  words.forEach(function(w){
+   if(w===t)best=Math.max(best,100);
+   else if(t.length>=2&&(w.indexOf(t)===0||t.indexOf(w)===0))best=Math.max(best,70);
+   else{
+    var d=lev(t,w),maxD=t.length>=7?2:1;
+    if(t.length>=4&&d<=maxD)best=Math.max(best,80-d*18);
+    var sim=triSim(t,w);
+    if(sim>=0.34)best=Math.max(best,Math.round(sim*75));
+   }
+  });
+  total+=best;
+ });
+ return total;
+}
 function rank(items,query,limit){
  var q=norm(query),qt=q.split(' ').filter(Boolean);
  if(!qt.length)return {results:[],partial:false,total:0};
+ var expanded=expandQuery(q);
  var scored=items.map(function(it,idx){var r=score(it,qt,q);return {it:it,score:r.score,missing:r.missing,idx:idx};});
  var full=scored.filter(function(x){return x.missing===0;});
  var partial=false;
  if(!full.length){full=scored.filter(function(x){return x.missing<qt.length;});partial=full.length>0;}
- full.sort(function(a,b){return b.score-a.score||a.idx-b.idx;});
- return {results:full.slice(0,limit||12).map(function(x){return x.it;}),partial:partial,total:full.length};
+ if(full.length){
+  full.sort(function(a,b){return b.score-a.score||a.idx-b.idx;});
+  var top=full[0],weak=(partial&&(top.missing>=Math.ceil(qt.length/2)||top.score<40))||(qt.length>=3&&full.length<=2&&top.it._title.indexOf(q)<0);
+  var chosen=full.slice(0,limit||12).map(function(x){return x.it;});
+  if(weak&&chosen.length<(limit||12)){
+   var extra=items.map(function(it,idx){return {it:it,score:fuzzyScore(it,expanded),idx:idx};})
+    .filter(function(x){return chosen.indexOf(x.it)<0;});
+   extra.sort(function(a,b){return b.score-a.score||a.idx-b.idx;});
+   extra.forEach(function(x){if(chosen.length<(limit||12))chosen.push(x.it);});
+  }
+  return {results:chosen,partial:partial,fuzzy:weak,total:full.length};
+ }
+ var fuzzy=items.map(function(it,idx){return {it:it,score:fuzzyScore(it,expanded),idx:idx};})
+  .filter(function(x){return x.score>0;});
+ fuzzy.sort(function(a,b){return b.score-a.score||a.idx-b.idx;});
+ if(fuzzy.length){
+  var chosen2=fuzzy.slice(0,limit||12).map(function(x){return x.it;});
+  if(chosen2.length<(limit||12)){
+   var guide2=items.filter(function(it){return chosen2.indexOf(it)<0;});
+   guide2.forEach(function(it){if(chosen2.length<(limit||12))chosen2.push(it);});
+  }
+  return {results:chosen2,partial:true,fuzzy:true,total:fuzzy.length};
+ }
+ var guide=items.filter(function(it){return /دليل|قسم|اختبار|تحديد المستوى|الفاتحة|التأسيس|القلق|الإسعافات|الوضوء|الحروف/.test(it.title||'');});
+ var rest=items.filter(function(it){return guide.indexOf(it)<0;});
+ var fallback=guide.concat(rest).slice(0,limit||12);
+ return {results:fallback,partial:true,fuzzy:true,fallback:true,total:fallback.length};
 }
 function lev(a,b){
  if(Math.abs(a.length-b.length)>2)return 99;
@@ -1860,7 +2012,7 @@ function suggestions(items,query,results){
 function closeSuggestions(items,query){
  var q=norm(query),qt=q.split(' ').filter(Boolean),seen={},cands=[];
  items.forEach(function(it){
-  (it.suggest||[]).forEach(function(label){
+  ([it.title].concat(it.suggest||[])).forEach(function(label){ if(label&&typeof label==='object')label=label.label;
    if(!label)return;var n=norm(label);if(!n||seen[n])return;seen[n]=1;
    var lt=n.split(' '),best=99;
    qt.forEach(function(t){lt.forEach(function(w){
@@ -1868,7 +2020,7 @@ function closeSuggestions(items,query){
     if(t.length>=3&&w.indexOf(t.slice(0,3))===0)d=Math.min(d,1);
     if(d<best)best=d;
    });});
-   var maxD=q.length>=6?2:1;
+   var maxD=q.length>=5?2:1;
    if(best<=maxD)cands.push({label:label,d:best});
   });
  });
@@ -1896,7 +2048,7 @@ function attach(inputId,boxId,build,opts){
   current=r.results;
   var html='';
   if(current.length){
-   html+='<div class="ali-search-head">'+(r.partial?'لم نجد تطابقًا كاملًا، وهذه أقرب النتائج:':'🔎 نتائج فورية ('+r.total+') — اضغط أي نتيجة لفتحها مباشرة')+'</div>';
+   html+='<div class="ali-search-head">'+(r.fuzzy?('ما لقيناش «'+esc(raw.trim())+'» بالظبط، يمكن تقصد واحد من دول؟ اضغط أي نتيجة لفتحها مباشرة:'):(r.partial?'لم نجد تطابقًا كاملًا، وهذه أقرب النتائج:':'🔎 نتائج فورية ('+r.total+') — اضغط أي نتيجة لفتحها مباشرة'))+'</div>';
    html+=chips(suggestions(all,q,current),'اقتراحات:');
    html+=current.map(function(it,i){
     var attrs='';
@@ -1906,7 +2058,7 @@ function attach(inputId,boxId,build,opts){
    }).join('');
   }else{
    var close=closeSuggestions(all,q);
-   html+='<div class="ali-search-empty">لا توجد نتائج مطابقة لـ «'+esc(raw.trim())+'». جرّب كلمة أقصر أو تحقق من الإملاء'+(close.length?'، أو اختر من الاقتراحات القريبة:':'.')+'</div>';
+   html+='<div class="ali-search-empty">ما لقيناش «'+esc(raw.trim())+'» بالظبط، يمكن تقصد واحد من دول؟</div>';
    html+=chips(close,'هل تقصد؟');
   }
   box.innerHTML=html;
@@ -2078,6 +2230,6 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v60</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v61</p>
 </body>
 </html>
