@@ -4,7 +4,7 @@
 <script>/* dr-perf: open instantly for a saved password (verified again below); no gate flash */
 try{var _p=localStorage.getItem('drSavedPw'),_a=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
 if(_p&&_a>0&&Date.now()>=_a&&(Date.now()-_a)<7*24*60*60*1000)document.documentElement.classList.add('dr-early-unlock');}catch(e){}</script>
-<style>html.dr-early-unlock .dr-choice{display:none!important}.dr-locked-card{position:relative!important;opacity:.92}.dr-lock-badge{display:inline-block;margin:8px auto 2px;background:#0a2540;color:#ffd76a;border:2px solid #d9a441;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:900}.dr-locked-result{border-color:#d9a441!important;background:#fff8e6!important}
+<style>html.dr-early-unlock .dr-choice{display:none!important}.dr-locked-card{position:relative!important;opacity:1;outline:3px solid #d9a441!important;outline-offset:-3px;box-shadow:0 12px 28px rgba(217,164,65,.5),inset 0 0 0 2px rgba(255,215,106,.7)!important;filter:saturate(1.15)}.dr-lock-badge{display:inline-block;margin:8px auto 2px;background:linear-gradient(135deg,#0a2540,#7a4d00);color:#ffd76a;border:2px solid #ffd76a;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:900;animation:drLockGlow 2.2s ease-in-out infinite}@keyframes drLockGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,215,106,0)}50%{box-shadow:0 0 18px 4px rgba(255,215,106,.8)}}@media (prefers-reduced-motion:reduce){.dr-lock-badge{animation:none}}.dr-locked-result{border:2px solid #d9a441!important;background:linear-gradient(135deg,#fff8e6,#ffeec2)!important;box-shadow:0 6px 18px rgba(217,164,65,.4)}
 </style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9866911394826392" crossorigin="anonymous"></script>
@@ -349,7 +349,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  function drApplyLocks(){
   if(!document.body.classList.contains('dr-sample'))return;
   document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});drClearLocks();
-  var sel='#recitersGrid,#surahsGrid,#pickerGrid,#mushafGrid,#tafsirGrid,#tajweedGrid,#scienceItemsGrid,#kidsGrid,#catGrid,#cardsGrid,#subjectLessons,#kidsItems,#lawTopics,#qudratLessons,#allGamesGrid,.agGrid,#sgGameGrid,#fgMenu,#itemsGrid,#sectionGrid,#studiesList,#authorList,#cards,#topicsGrid,#lessonsGrid,#gamesGrid,#qudratDrillsView .subj-square-grid';
+  var sel='#recitersGrid,#surahsGrid,#pickerGrid,#mushafGrid,#tafsirGrid,#tajweedGrid,#scienceItemsGrid,#kidsGrid,#catGrid,#cardsGrid,#subjectLessons,#kidsItems,#lawTopics,#qudratLessons,#allGamesGrid,.agGrid,#sgGameGrid,#fgMenu,#itemsGrid,#sectionGrid,#studiesList,#authorList,#cards,#topicsGrid,#lessonsGrid,#gamesGrid,#adhkarGrid,#kidsOptions,#catCards,#qudratDrillsView .subj-square-grid';
   document.querySelectorAll(sel).forEach(function(box){
    var kids=Array.prototype.filter.call(box.children,function(e){
     return e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'&&!e.classList.contains('dr-lock-badge')&&(box.id!=='sectionGrid'||e.hasAttribute('data-item'))&&!e.hasAttribute('data-studies')&&!e.hasAttribute('data-cat')&&!e.hasAttribute('data-section')&&
@@ -359,6 +359,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
    var keep=window.drFreeKeep(kids.length);
    if(box.id==='recitersGrid')keep=Math.min(2,kids.length);
    if(box.id==='mushafGrid'||box.id==='tafsirGrid')keep=0;
+   if(['allGamesGrid','sgGameGrid','fgMenu','gamesGrid'].indexOf(box.id)>-1||box.classList.contains('agGrid'))keep=0;
    var ranked=kids.map(function(e,i){return {e:e,i:i,s:window.drAttractScore(e.textContent)};})
     .sort(function(a,b){return b.s-a.s||a.i-b.i;});
    var free={};ranked.slice(0,keep).forEach(function(x){free[x.i]=1;});
@@ -367,9 +368,25 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
     if(free[i]){e.classList.remove('dr-locked-card');e.removeAttribute('data-dr-locked');if(badge)badge.remove();}
     else{
      e.classList.add('dr-locked-card');e.setAttribute('data-dr-locked','1');
-     if(!badge){badge=document.createElement('span');badge.className='dr-lock-badge';badge.textContent='🔐 في الجزء الخاص';e.appendChild(badge);}
+     if(!badge){badge=document.createElement('span');badge.className='dr-lock-badge';badge.textContent='🔐 في الجزء الخاص — اضغط لفتحه ✨';e.appendChild(badge);}
     }
    });
+  });
+  function lockEntry(e){
+   if(!e)return;
+   e.classList.add('dr-locked-card');e.setAttribute('data-dr-locked','1');
+   if(!e.querySelector(':scope > .dr-lock-badge')){
+    var b=document.createElement('span');b.className='dr-lock-badge';
+    b.textContent='🔐 في الجزء الخاص — اضغط لفتحه ✨';e.appendChild(b);
+   }
+  }
+  ['homeGamesCard','gamesCat'].forEach(function(id){lockEntry(document.getElementById(id));});
+  document.querySelectorAll('[data-unique="therapies"],[data-unique="exercises"],[data-unique="more-tools"]').forEach(lockEntry);
+  document.querySelectorAll('.tool-tab[data-tool]').forEach(function(e){
+   if(e.getAttribute('data-tool')!=='breath')lockEntry(e);
+  });
+  document.querySelectorAll('#kidsView .subj-square,#homeGradeSubjects button').forEach(function(e){
+   if(/ألعاب/.test(e.textContent))lockEntry(e);
   });
  }
  window.drApplySampleLocks=drApplyLocks;
@@ -381,7 +398,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   var card=e.target.closest?e.target.closest('.dr-locked-card'):null;
   if(!card||e.target.closest('#drLockedModal'))return;
   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  var title=(card.textContent||'').replace('🔐 في الجزء الخاص','').trim().split('\n')[0].slice(0,120);
+  var title=(card.textContent||'').replace('🔐 في الجزء الخاص — اضغط لفتحه ✨','').replace('🔐 في الجزء الخاص','').trim().split('\n')[0].slice(0,120);
   window.drLockedTeaser(title);
  },true);
  window.drLockedTeaser=function(title){
@@ -428,6 +445,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  };
  window.drBackFull=function(){
   document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});
+  if(typeof drClearLocks==='function')drClearLocks();
   document.body.classList.remove('dr-closed');document.body.classList.remove('dr-sample');
   banner('full');var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';
   var b=document.getElementById('drModeBanner');if(b)b.scrollIntoView({behavior:'auto',block:'start'});
@@ -1167,6 +1185,11 @@ function drAssignLocked(items){
   ranked.forEach(function(it,i){it.locked=i>=keep;});
  });
  items.forEach(function(it){if(!it._drGroup)it.locked=false;});
+ items.forEach(function(it){
+  var t=String(it.title||'')+' '+String(it.sub||'');
+  if(/ألعاب|لعبة|Games|game/i.test(t))it.locked=true;
+  if(/أنواع العلاج النفسي|تمارين تدريبية|أدوات عملية يومية/.test(t))it.locked=true;
+ });
  window.__drSearchItems=items;
  window.__drLockedSearchCount=items.filter(function(it){return it.locked;}).length;
 }
@@ -1197,7 +1220,7 @@ function attach(inputId,boxId,build,opts){
    html+=current.map(function(it,i){
     var attrs='';
     if(it.attrs)Object.keys(it.attrs).forEach(function(k){attrs+=' '+k+'="'+esc(it.attrs[k])+'"';});
-    var drLocked=!drIsFull();
+    var drLocked=!drIsFull()&&!!it.locked;
     return '<button type="button" class="'+esc(opts.itemClass||'')+(drLocked?' dr-locked-result':'')+'" data-ali-idx="'+i+'"'+(drLocked?' data-dr-locked="1" aria-label="'+esc(it.title)+' — في الجزء الخاص، يحتاج كلمة سر"':'')+attrs+'><b>'+(drLocked?'🔐 ':'')+esc(it.title)+'</b>'
      +(it.sub?'<span class="ali-result-sub">'+esc(it.sub)+(drLocked?' — 🔐 في الجزء الخاص، اضغط لطلب كلمة السر':'')+'</span>':'')+'</button>';
    }).join('');
@@ -1217,7 +1240,7 @@ function attach(inputId,boxId,build,opts){
  input.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&current.length){
    e.preventDefault();
-   if(!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
+   if(!drIsFull()&&current[0].locked){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
    else if(current[0].open)current[0].open();
    else{var b=box.querySelector('[data-ali-idx="0"]');if(b)b.click();}
   }else if(e.key==='Escape'){input.value='';render();}
@@ -1238,7 +1261,7 @@ function attach(inputId,boxId,build,opts){
   if(!best||bestScore<=0){var r=rank(all,label,1);best=r.results&&r.results[0];}
   if(!best)return false;
   input.value=label;try{input.blur();}catch(err){}
-  if(!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(best.title);return true;}
+  if(!drIsFull()&&best.locked){if(window.drLockedTeaser)window.drLockedTeaser(best.title);return true;}
   box.innerHTML='';current=[];if(opts.openClass)box.className=opts.baseClass||'';
   if(best.open){best.open();}
   else if(best.attrs){
@@ -1258,7 +1281,7 @@ function attach(inputId,boxId,build,opts){
   var it=current[+b.getAttribute('data-ali-idx')];
   handledAt=Date.now();
   try{input.blur();}catch(err){}
-  if(it&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}else if(it&&it.open){box.innerHTML='';current=[];if(opts.openClass)box.className=opts.baseClass||'';it.open();}
+  if(it&&!drIsFull()&&it.locked){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}else if(it&&it.open){box.innerHTML='';current=[];if(opts.openClass)box.className=opts.baseClass||'';it.open();}
   else{b.click();}
  }
  /* Phone tap fix: tapping a result while the keyboard is open blurs the
@@ -1382,7 +1405,7 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v68</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v69</p>
 <script src="../assets/lesson-visuals.js?v=65" defer></script>
 <script id="dr-view-stack-v68">
 (function(){
