@@ -2362,7 +2362,35 @@ attach('topSearch','topSearchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v65</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v66</p>
 <script src="../assets/lesson-visuals.js?v=65" defer></script>
+<script id="dr-view-stack-v66">
+(function(){
+ if(window.__drViewStack)return;window.__drViewStack=1;
+ var counter=500,last=new WeakMap();
+ function isFullView(el){
+  if(!el||el.nodeType!==1||el.id==='aliSupportBtn'||el.id==='aliSupportMenu'||el.id==='drPtr'||el.id==='drUpdateToast')return false;
+  var s=getComputedStyle(el);
+  return s.position==='fixed'&&s.display!=='none'&&s.top==='0px'&&s.bottom==='0px'&&s.left==='0px'&&s.right==='0px';
+ }
+ function check(el){
+  if(!el||el.nodeType!==1)return;
+  var vis=isFullView(el),was=last.get(el);
+  if(vis&&!was){counter+=1;el.style.zIndex=String(counter);}
+  last.set(el,vis);
+ }
+ function scan(root){
+  if(root.nodeType!==1)return;check(root);
+  root.querySelectorAll&&root.querySelectorAll('section,div').forEach(check);
+ }
+ scan(document.body);
+ new MutationObserver(function(muts){
+  muts.forEach(function(m){
+   if(m.type==='attributes')check(m.target);
+   else m.addedNodes.forEach(scan);
+  });
+ }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class']});
+})();
+</script>
 </body>
 </html>
