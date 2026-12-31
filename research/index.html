@@ -365,8 +365,14 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   return false;
  };
  document.addEventListener('DOMContentLoaded',function(){
-  var full=false;try{full=new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1';}catch(e){}
-  if(full){document.body.classList.remove('dr-closed');banner(true);}
+  /* dr-remember: saved password on this device; verifier hash must be updated when the password changes */
+  var DR_VER='cb97f65378895d708b21abbaee4f04791886c1718b213624687f95840db3426e';
+  function drFull(){document.body.classList.remove('dr-closed');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
+  try{
+   var savedPw=localStorage.getItem('drSavedPw');
+   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   else if(new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
+  }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
    var el=document.getElementById(id);
    if(el)el.addEventListener('click',function(){if(document.body.classList.contains('dr-closed')){document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');sample();banner(false);}},true);
@@ -520,7 +526,7 @@ html{overscroll-behavior-y:contain}
 </div>
 
 
-<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v56</span></footer>
+<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v57</span></footer>
 
 <section class="view" id="sectionView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
