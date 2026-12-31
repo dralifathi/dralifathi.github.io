@@ -338,16 +338,33 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
    kids.forEach(function(e,i){if(i>=keep)e.classList.add('dr-sample-hidden');});
   });
  }
- function banner(full){
-  if(document.getElementById('drModeBanner'))return;
-  var d=document.createElement('div');d.id='drModeBanner';d.dir='rtl';
-  d.style.cssText='max-width:980px;margin:14px auto;padding:14px 16px;border-radius:18px;text-align:center;font-weight:800;line-height:1.9;font-family:inherit';
-  if(full){d.style.background='#e9f8ef';d.style.color='#075e35';d.style.border='2px solid #9fd8b4';
-   d.innerHTML='🔓 الجزء الخاص: المنصة كاملة مفتوحة لك.';}
+ function banner(mode){
+  if(mode===true)mode='full';if(mode===false)mode='free';
+  var d=document.getElementById('drModeBanner');
+  if(!d){d=document.createElement('div');d.id='drModeBanner';d.dir='rtl';
+   d.style.cssText='max-width:980px;margin:14px auto;padding:14px 16px;border-radius:18px;text-align:center;font-weight:800;line-height:1.9;font-family:inherit';
+   var sec=document.querySelector('.dr-choice');sec.parentNode.insertBefore(d,sec.nextSibling);}
+  var btn='display:inline-block;margin:8px 4px 2px;background:#0a2540;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit';
+  if(mode==='full'){d.style.background='#e9f8ef';d.style.color='#075e35';d.style.border='2px solid #9fd8b4';
+   d.innerHTML='🔓 الجزء الخاص: المنصة كاملة مفتوحة لك.<br><button type="button" style="'+btn+'" onclick="return drPreviewFree()">👀 معاينة الجزء المجاني</button><br><span style="font-size:14px">شوف اللي يشوفه الزائر بدون كلمة سر، وكلمة سرك محفوظة كما هي.</span>';}
+  else if(mode==='preview'){d.style.background='#fff8e6';d.style.color='#0a2540';d.style.border='2px solid #d9a441';
+   d.innerHTML='👀 أنت تعاين الجزء المجاني كما يراه الزائر بدون كلمة سر.<br><span style="font-size:14px">الزائر يرى أولًا بطاقتي الجزء المجاني والجزء الخاص، وهذا ما يظهر له بعد دخول المجاني: عيّنة من المنصة، والمنصة كاملة في الجزء الخاص. كلمة سرك محفوظة كما هي ولن تفقد الدخول الكامل.</span><br><button type="button" style="'+btn+'" onclick="return drBackFull()">🔓 رجوع للمنصة كاملة</button>';}
   else{d.style.background='#fff8e6';d.style.color='#0a2540';d.style.border='2px solid #d9a441';
    d.innerHTML='🟢 الجزء المجاني: عيّنة من المنصة. المنصة كاملة في الجزء الخاص. <a href="/private/?from=computer" style="color:#0a2540">دخول بكلمة السر 🔐</a>';}
-  var sec=document.querySelector('.dr-choice');sec.parentNode.insertBefore(d,sec.nextSibling);
  }
+ window.drPreviewFree=function(){
+  document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');
+  sample();banner('preview');var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';
+  var b=document.getElementById('drModeBanner');if(b)b.scrollIntoView({behavior:'auto',block:'start'});
+  return false;
+ };
+ window.drBackFull=function(){
+  document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});
+  document.body.classList.remove('dr-closed');document.body.classList.remove('dr-sample');
+  banner('full');var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';
+  var b=document.getElementById('drModeBanner');if(b)b.scrollIntoView({behavior:'auto',block:'start'});
+  return false;
+ };
  window.drEnterFree=function(target){
   document.body.classList.remove('dr-closed');document.body.classList.add('dr-sample');
   sample();banner(false);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';
@@ -1233,9 +1250,9 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v66</p>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v67</p>
 <script src="../assets/lesson-visuals.js?v=65" defer></script>
-<script id="dr-view-stack-v66">
+<script id="dr-view-stack-v67">
 (function(){
  if(window.__drViewStack)return;window.__drViewStack=1;
  var counter=500,last=new WeakMap();
