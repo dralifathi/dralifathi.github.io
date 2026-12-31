@@ -1,4 +1,4 @@
-/* منصات دكتور علي فتحي — سلاسة التنقل والرجوع (v72).
+/* منصات دكتور علي فتحي — سلاسة التنقل والرجوع (v73).
    Replaces the old dr-view-stack MutationObserver, which watched every
    style/class change in the whole document and called getComputedStyle on
    each one — on large pages that made opening and swipe-back stutter.
