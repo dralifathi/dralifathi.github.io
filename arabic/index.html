@@ -1545,7 +1545,7 @@ function showGames(){
 function play(){
  document.getElementById('sgGames').style.display='none';
  var el=document.getElementById('sgPlay');el.style.display='block';
- var g=curGame,q=g.qs[qi%g.qs.length];built=[];
+ var g=curGame,q=g.qs[qi%g.qs.length];built=[];var answered=false;
  var html='<button class="sg-back" id="sgBackGames">→ العودة لألعاب المرحلة</button>'
  +'<div class="sg-play"><div style="font-size:34px">'+g.icon+'</div>'
  +'<div style="font-weight:900;color:#0d5c63">'+g.title+' · السؤال '+ar((qi%g.qs.length)+1)+' من '+ar(g.qs.length)+'</div>'
@@ -1566,19 +1566,23 @@ function play(){
   var tiles=document.getElementById('sgTiles');
   shuffle(q.words).forEach(function(w){
    var b=document.createElement('button');b.className='sg-tile';b.textContent=w;
-   b.onclick=function(){b.classList.add('sg-used');built.push(w);
+   b.onclick=function(){if(answered||b.classList.contains('sg-used'))return;b.classList.add('sg-used');built.push(w);
     document.getElementById('sgBuilt').textContent=built.join(' ');
     if(built.length===q.words.length){
-     if(built.join(' ')===q.words.join(' ')){win(q.why)}
-     else{document.getElementById('sgFeed').textContent='قريب! الترتيب الصحيح: '+q.words.join(' ')+' — '+q.why;document.getElementById('sgFeed').style.color='#8f3717'}
+     if(built.join(' ')===q.words.join(' ')){answered=true;win(q.why)}
+     else{var f=document.getElementById('sgFeed');f.textContent='قريب! رتّب الكلمات مرة أخرى في السؤال نفسه 💪';f.style.color='#8f3717';
+      setTimeout(function(){built=[];document.getElementById('sgBuilt').textContent='اضغط الكلمات بالترتيب…';
+       tiles.querySelectorAll('.sg-tile').forEach(function(x){x.classList.remove('sg-used');});},1100);}
     }};tiles.appendChild(b);});
  }else{
   var opts=document.getElementById('sgOpts');
   q.opts.forEach(function(o,i){
    var b=document.createElement('button');b.className='sg-opt';b.textContent=o;
    b.onclick=function(){
-    if(i===q.ans){b.classList.add('sg-ok');win(q.why)}
-    else{b.classList.add('sg-bad');var f=document.getElementById('sgFeed');f.textContent='قريب! حاول مرة أخرى 🌿';f.style.color='#8f3717'}
+    if(answered||b.disabled)return;
+    if(i===q.ans){answered=true;b.classList.add('sg-ok');
+     opts.querySelectorAll('.sg-opt').forEach(function(x){x.disabled=true;});win(q.why)}
+    else{b.classList.add('sg-bad');b.disabled=true;var f=document.getElementById('sgFeed');f.textContent='قريب! حاول مرة أخرى في السؤال نفسه 🌿';f.style.color='#8f3717'}
    };opts.appendChild(b);});
  }
 }
@@ -1896,7 +1900,7 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v62</p></footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v63</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
@@ -3049,7 +3053,8 @@ document.addEventListener('click',function(e){
    var ri=0,score=0;
    (function round(){
     var r=rounds[ri],items=r.items.map(function(x){return typeof x==='string'?{t:x,v:r.items.indexOf(x)+1}:x;});
-    var expect=1,placed=[];
+    var sortedVals=items.map(function(x){return x.v;}).sort(function(a,b){return a-b;});
+    var expect=sortedVals[0],placed=[];
     slot.innerHTML=funShell(id==='puzzle'?'🧩 بازل الصور':'📏 رتّب من الأصغر',
      'الجولة '+(ri+1)+' من 3 · '+r.label+' ⭐ '+score,
      '<div id="agSlots" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:76px;margin-bottom:16px"></div>'
@@ -3060,8 +3065,11 @@ document.addEventListener('click',function(e){
      var b=document.createElement('button');b.type='button';b.textContent=it.t;b.style.cssText=BTN+';font-size:'+(id==='sortorder'&&ri!==1?(24+it.v*6):38)+'px';
      b.onclick=function(){
       if(b.disabled)return;
-      if(it.v===expect){b.disabled=true;b.style.opacity='.35';slots.children[expect-1].textContent=it.t;slots.children[expect-1].style.borderStyle='solid';slots.children[expect-1].style.background='#dcfce7';expect++;feed('صح! أكمل يا بطل ⭐',true);
-       if(expect>items.length){score++;setTimeout(function(){ri++;if(ri<rounds.length)round();else finishFun(score,3,function(){playFunInner(id);});},900);}}
+      if(it.v===expect){b.disabled=true;b.style.opacity='.35';
+       var slotEl=slots.children[placed.length];
+       slotEl.textContent=it.t;slotEl.style.borderStyle='solid';slotEl.style.background='#dcfce7';
+       placed.push(it);expect=sortedVals[placed.length];feed('صح! أكمل يا بطل ⭐',true);
+       if(placed.length>=items.length){score++;setTimeout(function(){ri++;if(ri<rounds.length)round();else finishFun(score,3,function(){playFunInner(id);});},900);}}
       else feed('ليست القطعة التالية، فكّر وحاول 💪',false);
      };
      grid.appendChild(b);
@@ -3078,7 +3086,7 @@ document.addEventListener('click',function(e){
     var g=levels[li].map(function(r){return r.split('');}),px=0,py=0;
     g.forEach(function(r,y){r.forEach(function(c,x){if(c==='S'){px=x;py=y;}});});
     slot.innerHTML=funShell('🌀 المتاهة','المستوى '+(li+1)+' من 3 · ساعد الأرنب 🐰 يوصل للنجمة ⭐ '+score,
-     '<div id="agMaze" style="display:grid;grid-template-columns:repeat(5,56px);gap:6px;justify-content:center;margin-bottom:16px"></div>'
+     '<div id="agMaze" dir="ltr" style="display:grid;grid-template-columns:repeat(5,56px);gap:6px;justify-content:center;margin-bottom:16px"></div>'
      +'<div style="display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center">'
      +'<span></span><button type="button" data-mv="0,-1" style="'+BTN+'">⬆️</button><span></span>'
      +'<button type="button" data-mv="1,0" style="'+BTN+'">➡️</button><button type="button" data-mv="0,1" style="'+BTN+'">⬇️</button><button type="button" data-mv="-1,0" style="'+BTN+'">⬅️</button></div>');
@@ -3156,14 +3164,17 @@ document.addEventListener('click',function(e){
       {t:'🍎',pool:['🍌','🍌','🍌','🍎','🍌','🍌','🍌','🍌','🍌']},
       {t:'⭐',pool:['🌙','🌙','🌙','🌙','⭐','🌙','🌙','🌙','🌙']},
       {t:'🚗',pool:['✈️','✈️','🚗','✈️','✈️','✈️','✈️','✈️','✈️']},
-      {t:'🌸',pool:['🌸','🌸','🌸','🌸','🌸','🌻','🌸','🌸','🌸']},
+      {t:'🌻',pool:['🌸','🌸','🌸','🌸','🌸','🌻','🌸','🌸','🌸']},
       {t:'🐟',pool:['🐦','🐦','🐦','🐦','🐦','🐦','🐟','🐦','🐦']}];
    var ri=0,score=0;
    (function round(){
     var r=rounds[ri];
     var title=id==='huntletter'?'🎯 صيد الحروف':id==='huntnumber'?'🔢 صيد الأرقام':'👀 المختلف بينهم';
     var label=id==='oddone'?'ابحث عن الصورة المختلفة واضغطها':'اصطد كل «'+r.t+'» واضغطها';
-    var need=r.pool.filter(function(x){return x===r.t;}).length,got=0;
+    var target=r.t;
+    if(id==='oddone'){var cnt={};r.pool.forEach(function(x){cnt[x]=(cnt[x]||0)+1;});
+     target=r.pool.slice().sort(function(a,b){return cnt[a]-cnt[b];})[0];}
+    var need=r.pool.filter(function(x){return x===target;}).length,got=0;
     slot.innerHTML=funShell(title,'الجولة '+(ri+1)+' من '+rounds.length+' · '+label+' ⭐ '+score,
      '<div id="agGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:560px;margin:0 auto"></div>');
     var grid=document.getElementById('agGrid');
@@ -3171,7 +3182,7 @@ document.addEventListener('click',function(e){
      var b=document.createElement('button');b.type='button';b.textContent=x;b.style.cssText=BTN+';font-size:38px';
      b.onclick=function(){
       if(b.disabled)return;
-      if(x===r.t){b.disabled=true;b.style.background='#dcfce7';b.style.borderColor='#22c55e';got++;
+      if(x===target){b.disabled=true;b.style.background='#dcfce7';b.style.borderColor='#22c55e';got++;
        feed('أصبت! '+got+' من '+need+' 🎯',true);
        if(got===need){score++;setTimeout(function(){ri++;if(ri<rounds.length)round();else finishFun(score,rounds.length,function(){playFunInner(id);});},850);}}
       else{b.disabled=true;b.style.background='#fee2e2';b.style.borderColor='#ef4444';feed('ليست المطلوبة، ابحث جيدًا 👀',false);}
