@@ -3,13 +3,14 @@
 // the newest page downloads quietly in the background for the next open.
 // A versioned link (?v=..) always goes to the network first, so an explicit
 // fresh check never shows the old copy.
-const CACHE = 'dr-ali-platforms-v63';
+const CACHE = 'dr-ali-platforms-v64';
 const CORE = [
   '/',
   '/manifest.webmanifest',
   '/icon-192.png',
   '/assets/portrait-507beed5.svg',
-  '/assets/portrait-fc84d1e4.svg'
+  '/assets/portrait-fc84d1e4.svg',
+  '/assets/lesson-visuals.js?v=64'
 ];
 
 self.addEventListener('install', e => {
@@ -41,7 +42,7 @@ self.addEventListener('message', e => {
 function cacheable(req, res) {
   if (!res || !res.ok) return false;
   const type = res.headers.get('content-type') || '';
-  return req.mode === 'navigate' || /text\/html|manifest|image\//.test(type);
+  return req.mode === 'navigate' || /text\/html|manifest|image\/|javascript/.test(type);
 }
 
 self.addEventListener('fetch', e => {
