@@ -2206,8 +2206,34 @@ function attach(inputId,boxId,build,opts){
   }else if(e.key==='Escape'){input.value='';render();}
  });
  var downInfo=null,handledAt=0;
+
+ function drOpenSuggest(label){
+  var all=items(),n=norm(label),best=null,bestScore=-1;
+  all.forEach(function(it){
+   var t=norm(it.title),score=0;
+   if(t===n)score=100;else if(n&&t.indexOf(n)>-1)score=80;
+   (it.suggest||[]).forEach(function(s){
+    var sl=norm(typeof s==='string'?s:(s&&s.label)||'');
+    if(sl===n)score=Math.max(score,90);else if(n&&sl.indexOf(n)>-1)score=Math.max(score,70);
+   });
+   if(score>bestScore){bestScore=score;best=it;}
+  });
+  if(!best||bestScore<=0){var r=rank(all,label,1);best=r.results&&r.results[0];}
+  if(!best)return false;
+  input.value=label;try{input.blur();}catch(err){}
+  if(!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(best.title);return true;}
+  box.innerHTML='';current=[];if(opts.openClass)box.className=opts.baseClass||'';
+  if(best.open){best.open();}
+  else if(best.attrs){
+   var k=Object.keys(best.attrs)[0];
+   var tmp=document.createElement('button');tmp.type='button';tmp.setAttribute(k,best.attrs[k]);tmp.style.display='none';
+   document.body.appendChild(tmp);tmp.click();tmp.remove();
+  }
+  return true;
+ }
  function activateChip(chip){
   handledAt=Date.now();
+  if(drOpenSuggest(chip.getAttribute('data-ali-suggest')))return;
   input.value=chip.getAttribute('data-ali-suggest');render();
   try{input.focus();}catch(err){}
  }
@@ -2216,7 +2242,7 @@ function attach(inputId,boxId,build,opts){
   handledAt=Date.now();
   try{input.blur();}catch(err){}
   if(it&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}
-  else if(it&&it.open){it.open();}
+  else if(it&&it.open){box.innerHTML='';current=[];if(opts.openClass)box.className=opts.baseClass||'';it.open();}
   else{b.click();}
  }
  /* Phone tap fix: tapping a result while the keyboard is open blurs the
