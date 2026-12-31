@@ -640,8 +640,11 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   function drFull(){document.body.classList.remove('dr-closed');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
   try{
    var savedPw=localStorage.getItem('drSavedPw');
-   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
-   else if(new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
+   var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
+   var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
+   if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
+   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
    var el=document.getElementById(id);
@@ -1887,7 +1890,7 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v59</p></footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v60</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
