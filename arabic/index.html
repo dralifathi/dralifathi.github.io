@@ -418,7 +418,7 @@ header h1,header .brand b{text-align:center!important}
 .unified-nav-wrap nav a{display:inline-block;padding:9px 16px;border:1.5px solid #d8cfae;border-radius:999px;background:#fff;color:#0a2540;text-decoration:none;font-weight:800;font-size:14.5px}
 </style>
 <link rel="preload" as="image" href="/assets/portrait-507beed5.svg">
-<style id="dr-smooth-v72">html{scroll-behavior:auto!important}body{overscroll-behavior-y:none}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dr-lock-badge{animation:none!important}.dr-locked-card{filter:none!important;box-shadow:0 6px 16px rgba(217,164,65,.35)!important}[id$="View"],[id$="Host"],[id$="Modal"],[id$="Sheet"],#lessonOverlay,.view,.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto!important}.card,.cat,.subject-card,.subj-square{content-visibility:auto;contain-intrinsic-size:auto 170px}.ali-search-results,.ts-results,#searchResults,#topSearchResults{contain:layout paint}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style></head>
+<style id="dr-smooth-v73">html{scroll-behavior:auto!important}body{overscroll-behavior-y:none}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dr-lock-badge{animation:none!important}.dr-locked-card{filter:none!important;box-shadow:0 6px 16px rgba(217,164,65,.35)!important}[id$="View"],[id$="Host"],[id$="Modal"],[id$="Sheet"],#lessonOverlay,.view,.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto!important}.card,.cat,.subject-card,.subj-square{content-visibility:auto;contain-intrinsic-size:auto 170px}.ali-search-results,.ts-results,#searchResults,#topSearchResults{contain:layout paint}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style></head>
 <body>
 <script>
 /* __aliTTS: robust Arabic text-to-speech (same anti-cutting pattern as the English platform).
@@ -769,11 +769,12 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   var DR_VER='cb97f65378895d708b21abbaee4f04791886c1718b213624687f95840db3426e';
   function drFull(){drClearLocks();document.body.classList.remove('dr-closed');document.body.classList.remove('dr-sample');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
   try{
-   var savedPw=localStorage.getItem('drSavedPw');
+   function drPwVariants(raw){var base=String(raw||'').trim().replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g,'');var digits=base.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}).replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));});var arabicDigits=digits.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[Number(d)];});var letters=digits.replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/[ئى]/g,'ي').replace(/ة/g,'ه');var lettersBack=digits.replace(/ه/g,'ة').replace(/ي/g,'ى');var list=[base,digits,arabicDigits,letters,lettersBack,digits.replace(/\s+/g,''),base.toLowerCase(),base.toUpperCase()];return list.filter(function(v,i){return v&&list.indexOf(v)===i;});}
+var savedPw=localStorage.getItem('drSavedPw');
    var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
    var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
    if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
-   if(savedPw&&window.crypto&&crypto.subtle){crypto.subtle.digest('SHA-256',new TextEncoder().encode(savedPw)).then(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');if(hex===DR_VER){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
    else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
@@ -2024,7 +2025,7 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v72</p></footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v73</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
@@ -5117,7 +5118,7 @@ attach('topSearch','topSearchResults',function(){
  if(hg)hg.onclick=function(){var g=document.getElementById('allGamesBtn');if(g)g.click();};
 })();
 </script>
-<script src="../assets/lesson-visuals.js?v=72" defer></script>
-<script src="/assets/dr-smooth.js?v=72" defer></script>
+<script src="../assets/lesson-visuals.js?v=73" defer></script>
+<script src="/assets/dr-smooth.js?v=73" defer></script>
 </body>
 </html>
