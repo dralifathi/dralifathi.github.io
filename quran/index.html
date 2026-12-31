@@ -213,7 +213,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  /* dr-teaser-30: free = most attractive basics, about 30% in each group */
  window.drAttractScore=function(text){
   var t=String(text||'').toLowerCase(),s=0;
-  var hot=[['تأسيس',18],['أطفال',16],['طفل',12],['حروف',16],['أعداد',15],['أرقام',14],['جمع',13],['طرح',13],['ضرب',11],['قصة',14],['قصص',14],['لعبة',15],['ألعاب',15],['بالصور',14],['صور',8],['أساسيات',16],['مقدمة',12],['مدخل',12],['للمبتدئين',16],['مبتدئ',14],['بسيط',12],['سهل',12],['خطوة بخطوة',13],['كيف',9],['تدريب',10],['اختبار تحديد المستوى',16],['الفاتحة',20],['آية الكرسي',20],['الكهف',17],['يس',15],['الملك',16],['الإخلاص',16],['الفلق',15],['الناس',14],['البقرة',15],['الرحمن',15],['الواقعة',14],['أذكار الصباح',17],['أذكار المساء',17],['الوضوء',17],['الصلاة',16],['الصيام',14],['الزكاة',13],['التوبة',14],['قلق',16],['اكتئاب',15],['نوم',14],['توتر',14],['ثقة',13],['تنمر',13],['غضب',12],['سكري',16],['ضغط الدم',15],['إسعافات',17],['صداع',13],['حرارة',13],['أسنان',13],['معدة',12],['hello',16],['colors',16],['numbers',16],['family',14],['animals',14],['food',13],['school',13],['ielts',10],['ويندوز',15],['windows',15],['وورد',15],['word',14],['إكسل',15],['excel',15],['إنترنت',14],['أمان',13],['كلمات المرور',14],['spss',17],['استبيان',16],['عنوان البحث',16],['مراجع',14],['توثيق',13],['عينة',12],['قدرات',13],['تحصيلي',13],['لفظي',13],['تنوين',15],['همزة',13],['قراءة',12],['كتابة',12],['نحو',11],['مغناطيس',12],['نبات',12],['غذاء',12],['ساعة',12],['كسور',11],['مساحة',11],['محيط',11]];
+  var hot=[['تأسيس',18],['أطفال',16],['طفل',12],['حروف',16],['أعداد',15],['أرقام',14],['جمع',13],['طرح',13],['ضرب',11],['قصة',14],['قصص',14],['لعبة',15],['ألعاب',15],['بالصور',14],['صور',8],['أساسيات',16],['مقدمة',12],['مدخل',12],['للمبتدئين',16],['مبتدئ',14],['بسيط',12],['سهل',12],['خطوة بخطوة',13],['كيف',9],['تدريب',10],['اختبار تحديد المستوى',16],['مشاري العفاسي',34],['المنشاوي',32],['عبد الباسط',28],['الحصري',26],['الفاتحة',20],['آية الكرسي',20],['الكهف',17],['يس',15],['الملك',16],['الإخلاص',16],['الفلق',15],['الناس',14],['البقرة',15],['الرحمن',15],['الواقعة',14],['أذكار الصباح',17],['أذكار المساء',17],['الوضوء',17],['الصلاة',16],['الصيام',14],['الزكاة',13],['التوبة',14],['قلق',16],['اكتئاب',15],['نوم',14],['توتر',14],['ثقة',13],['تنمر',13],['غضب',12],['سكري',16],['ضغط الدم',15],['إسعافات',17],['صداع',13],['حرارة',13],['أسنان',13],['معدة',12],['hello',16],['colors',16],['numbers',16],['family',14],['animals',14],['food',13],['school',13],['ielts',10],['ويندوز',15],['windows',15],['وورد',15],['word',14],['إكسل',15],['excel',15],['إنترنت',14],['أمان',13],['كلمات المرور',14],['spss',17],['استبيان',16],['عنوان البحث',16],['مراجع',14],['توثيق',13],['عينة',12],['قدرات',13],['تحصيلي',13],['لفظي',13],['تنوين',15],['همزة',13],['قراءة',12],['كتابة',12],['نحو',11],['مغناطيس',12],['نبات',12],['غذاء',12],['ساعة',12],['كسور',11],['مساحة',11],['محيط',11]];
   hot.forEach(function(x){if(t.indexOf(x[0])>-1)s+=x[1];});
   var cold=[['متقدم',-16],['احترافي',-12],['متخصص',-10],['معقد',-14],['نادر',-12],['b2',-14],['c1',-16],['c2',-16],['advanced',-16],['professional',-10]];
   cold.forEach(function(x){if(t.indexOf(x[0])>-1)s+=x[1];});
@@ -236,6 +236,8 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
    });
    if(kids.length<4)return;
    var keep=window.drFreeKeep(kids.length);
+   if(box.id==='recitersGrid')keep=Math.min(2,kids.length);
+   if(box.id==='mushafGrid'||box.id==='tafsirGrid')keep=0;
    var ranked=kids.map(function(e,i){return {e:e,i:i,s:window.drAttractScore(e.textContent)};})
     .sort(function(a,b){return b.s-a.s||a.i-b.i;});
    var free={};ranked.slice(0,keep).forEach(function(x){free[x.i]=1;});
@@ -272,7 +274,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
    +'<div style="font-size:54px">🔐</div>'
    +'<h2 style="margin:4px 0 10px;font-size:26px">هذا في الجزء الخاص</h2>'
    +(title?'<p style="font-weight:900;line-height:1.9;margin:0 0 8px">«'+String(title).replace(/</g,'&lt;')+'»</p>':'')
-   +'<p style="line-height:2;font-size:17px;margin:0 0 14px">المجاني عندك أساسيات مختارة تشويقية، والمنصة كاملة بموسوعتها في الجزء الخاص.<br>تواصل مع دكتور علي ليعطيك الرقم السري وتفتح كل شيء.</p>'
+   +'<p style="line-height:2;font-size:17px;margin:0 0 14px">رجاءً ادخل كلمة السر.<br>تواصل مع الدكتور علي ليعطيك كلمة السر لتتمكن من فتح هذه الصفحة، والمنصة كاملة بموسوعتها في الجزء الخاص.</p>'
    +'<a style="'+btn+';background:#1faa55" target="_blank" rel="noopener" href="https://wa.me/201014311575?text='+msg+'">💬 واتساب مصر — اطلب كلمة السر</a>'
    +'<a style="'+btn+';background:#128c4a" target="_blank" rel="noopener" href="https://wa.me/966502432644?text='+msg+'">💬 واتساب السعودية — اطلب كلمة السر</a>'
    +'<a style="'+btn+';background:#006aff" target="_blank" rel="noopener" href="https://m.me/AliFathykhaled">💬 ماسنجر — اطلب كلمة السر</a>'
@@ -2120,6 +2122,7 @@ function closeSuggestions(items,query){
 function drGroup(it){
  var sub=String(it.sub||''),title=String(it.title||'');
  if(sub.indexOf('افتح القسم مباشرة')>-1)return null;
+ if(/الشيخ/.test(title)&&/المصحف المرتل/.test(sub))return 'quran-reciters';
  if(/سورة/.test(title)&&/السورة رقم/.test(sub))return 'quran-surah';
  if(/تفسير سورة/.test(title))return 'quran-tafsir';
  if(/للأطفال/.test(title)&&/سورة|آية الكرسي/.test(title))return 'quran-kids';
@@ -2141,6 +2144,8 @@ function drAssignLocked(items){
  });
  Object.keys(groups).forEach(function(g){
   var arr=groups[g],keep=window.drFreeKeep?window.drFreeKeep(arr.length):Math.max(1,Math.round(arr.length*0.3));
+  if(g==='quran-reciters')keep=Math.min(2,arr.length);
+  if(g==='quran-tafsir')keep=0;
   var ranked=arr.slice().sort(function(a,b){return b._drScore-a._drScore||a._drIdx-b._drIdx;});
   ranked.forEach(function(it,i){it.locked=i>=keep;});
  });
@@ -2175,7 +2180,7 @@ function attach(inputId,boxId,build,opts){
    html+=current.map(function(it,i){
     var attrs='';
     if(it.attrs)Object.keys(it.attrs).forEach(function(k){attrs+=' '+k+'="'+esc(it.attrs[k])+'"';});
-    var drLocked=it.locked&&!drIsFull();
+    var drLocked=!drIsFull();
     return '<button type="button" class="'+esc(opts.itemClass||'')+(drLocked?' dr-locked-result':'')+'" data-ali-idx="'+i+'"'+(drLocked?' data-dr-locked="1" aria-label="'+esc(it.title)+' — في الجزء الخاص، يحتاج كلمة سر"':'')+attrs+'><b>'+(drLocked?'🔐 ':'')+esc(it.title)+'</b>'
      +(it.sub?'<span class="ali-result-sub">'+esc(it.sub)+(drLocked?' — 🔐 في الجزء الخاص، اضغط لطلب كلمة السر':'')+'</span>':'')+'</button>';
    }).join('');
@@ -2195,7 +2200,7 @@ function attach(inputId,boxId,build,opts){
  input.addEventListener('keydown',function(e){
   if(e.key==='Enter'&&current.length){
    e.preventDefault();
-   if(current[0].locked&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
+   if(!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(current[0].title);}
    else if(current[0].open)current[0].open();
    else{var b=box.querySelector('[data-ali-idx="0"]');if(b)b.click();}
   }else if(e.key==='Escape'){input.value='';render();}
@@ -2210,7 +2215,7 @@ function attach(inputId,boxId,build,opts){
   var it=current[+b.getAttribute('data-ali-idx')];
   handledAt=Date.now();
   try{input.blur();}catch(err){}
-  if(it&&it.locked&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}
+  if(it&&!drIsFull()){if(window.drLockedTeaser)window.drLockedTeaser(it.title);}
   else if(it&&it.open){it.open();}
   else{b.click();}
  }
