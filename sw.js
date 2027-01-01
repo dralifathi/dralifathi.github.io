@@ -10,8 +10,8 @@ const CORE = [
   '/icon-192.png',
   '/assets/portrait-507beed5.svg',
   '/assets/portrait-fc84d1e4.svg',
-  '/assets/lesson-visuals.js?v=74',
-  '/assets/dr-smooth.js?v=74'
+  '/assets/lesson-visuals.js?v=75',
+  '/assets/dr-smooth.js?v=75'
 ];
 
 self.addEventListener('install', e => {

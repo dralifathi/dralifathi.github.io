@@ -150,4 +150,4 @@ document.getElementById('togglePw').addEventListener('click',function(){
 try{var _saved=localStorage.getItem('drSavedPw');var _savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);if(_saved&&_savedAt>0&&Date.now()>=_savedAt&&(Date.now()-_savedAt)<7*24*60*60*1000){unlock(_saved);}else if(_saved){localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');document.getElementById('err').textContent='انتهى أسبوع حفظ كلمة السر. اكتبها مرة ثانية، وهتتحفظ أسبوعًا جديدًا.';}}catch(e){}
 document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')unlock();});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
-</script><script src="/assets/dr-smooth.js?v=74" defer></script></body></html>
+</script><script src="/assets/dr-smooth.js?v=75" defer></script></body></html>
