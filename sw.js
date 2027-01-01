@@ -3,7 +3,7 @@
 // the newest page downloads quietly in the background for the next open.
 // A versioned link (?v=..) always goes to the network first, so an explicit
 // fresh check never shows the old copy.
-const CACHE = 'dr-ali-platforms-v74';
+const CACHE = 'dr-ali-platforms-v75';
 const CORE = [
   '/',
   '/manifest.webmanifest',
