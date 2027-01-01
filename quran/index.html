@@ -419,8 +419,8 @@ var savedPw=localStorage.getItem('drSavedPw');
    var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
    var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
    if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
-   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok||(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1')){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
-   else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
+   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
    var el=document.getElementById(id);
@@ -2519,8 +2519,8 @@ attach('search','searchResults',function(){
  <p style="margin:16px 0 0;font-size:13px"><a href="/privacy/" style="color:#5a6b7a;text-decoration:underline">سياسة الخصوصية</a></p>
 </section>
 <!-- /ali-share-v1 -->
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v75</p>
-<script src="../assets/lesson-visuals.js?v=75" defer></script>
-<script src="/assets/dr-smooth.js?v=75" defer></script>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:14px 0 90px">نسخة المنصة v76</p>
+<script src="../assets/lesson-visuals.js?v=76" defer></script>
+<script src="/assets/dr-smooth.js?v=76" defer></script>
 </body>
 </html>
