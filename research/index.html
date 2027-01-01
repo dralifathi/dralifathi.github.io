@@ -482,12 +482,64 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
   var DR_VER='cb97f65378895d708b21abbaee4f04791886c1718b213624687f95840db3426e';
   function drFull(){drClearLocks();document.body.classList.remove('dr-closed');document.body.classList.remove('dr-sample');banner(true);var ch=document.querySelector('.dr-choice');if(ch)ch.style.display='none';}
   try{
-   function drPwVariants(raw){var base=String(raw||'').trim().replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g,'');var digits=base.replace(/[٠-٩]/g,function(d){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));}).replace(/[۰-۹]/g,function(d){return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d));});var arabicDigits=digits.replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[Number(d)];});var letters=digits.replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/[ئى]/g,'ي').replace(/ة/g,'ه');var lettersBack=digits.replace(/ه/g,'ة').replace(/ي/g,'ى');var list=[base,digits,arabicDigits,letters,lettersBack,digits.replace(/\s+/g,''),base.toLowerCase(),base.toUpperCase()];return list.filter(function(v,i){return v&&list.indexOf(v)===i;});}
+   function drPwVariants(raw){
+ var exact=String(raw==null?'':raw);
+ var base=exact.trim().replace(/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/g,'');
+ var out=[],seen={},inOut={};
+ function add(v){if(v&&!inOut[v]&&out.length<128){inOut[v]=1;seen[v]=1;out.push(v);}}
+ add(exact);add(base);
+ var W='٠١٢٣٤٥٦٧٨٩',E='۰۱۲۳۴۵۶۷۸۹';
+ function west(s){return s.replace(/[٠-٩۰-۹０-９]/g,function(d){var i=W.indexOf(d);if(i<0)i=E.indexOf(d);if(i<0)i=d.charCodeAt(0)-0xFF10;return String(i);});}
+ function arab(s){return west(s).replace(/[0-9]/g,function(d){return W[Number(d)];});}
+ function east(s){return west(s).replace(/[0-9]/g,function(d){return E[Number(d)];});}
+ function norm(s){return s.replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/[ئى]/g,'ي').replace(/ة/g,'ه');}
+ function strip(s){return s.replace(/[\u064B-\u0652\u0670\u0640]/g,'');}
+ var T=[west,arab,east,norm,strip,
+  function(s){return s.replace(/ه/g,'ة');},function(s){return s.replace(/ة/g,'ه');},
+  function(s){return s.replace(/ي/g,'ى');},function(s){return s.replace(/ى/g,'ي');},
+  function(s){return s.replace(/ا/g,'أ');},function(s){return s.replace(/ا/g,'إ');},
+  function(s){return s.replace(/و/g,'ؤ');},function(s){return s.replace(/ي/g,'ئ');},
+  function(s){return s.replace(/\s+/g,'');},function(s){return s.replace(/\s+/g,' ');},
+  function(s){return s.toLowerCase();},function(s){return s.toUpperCase();},
+  function(s){return s.normalize('NFC');},function(s){return s.normalize('NFD');},
+  function(s){return s.replace(/\b\w/g,function(c){return c.toUpperCase();});},
+  function(s){return s.charAt(0).toUpperCase()+s.slice(1);}];
+ var seeds=[base,norm(base),west(base),arab(base),strip(base)];
+ seeds.forEach(add);
+ /* direct composites: digit form x letter form x spacing */
+ [west,arab,east].forEach(function(df){
+  [function(x){return x;},norm,
+   function(x){return x.replace(/ه/g,'ة');},
+   function(x){return x.replace(/ي/g,'ى');},
+   function(x){return x.replace(/ه/g,'ة').replace(/ي/g,'ى');},
+   function(x){return x.replace(/ة/g,'ه').replace(/ى/g,'ي');}
+  ].forEach(function(lf){
+   add(lf(df(base)));add(lf(df(base)).replace(/\s+/g,''));
+  });
+ });
+ /* combinations of whole-string transforms first (all letters at once) */
+ var frontier=seeds.slice(),rounds=[];
+ for(var round=0;round<3;round++){
+  var next=[];
+  for(var f=0;f<frontier.length;f++)for(var t=0;t<T.length;t++){
+   var v=T[t](frontier[f]);
+   if(v&&!seen[v]){seen[v]=1;next.push(v);}
+  }
+  rounds.push(next);frontier=next;
+ }
+ /* single-position substitutions: mixed spellings (one letter differs) */
+ var ALT={'ة':'ه','ه':'ة','ى':'ي','ي':'ىئ','أ':'ا','إ':'ا','آ':'ا','ا':'أإآ','ؤ':'و','و':'ؤ','ئ':'ي'};
+ out.slice(0,40).forEach(function(s){
+  for(var i=0;i<s.length;i++){var a=ALT[s[i]];if(a)for(var j=0;j<a.length;j++)add(s.slice(0,i)+a[j]+s.slice(i+1));}
+ });
+ rounds[0].forEach(add);rounds[1].forEach(add);rounds[2].forEach(add);
+ return out;
+}
 var savedPw=localStorage.getItem('drSavedPw');
    var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
    var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
    if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
-   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok||(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1')){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
    else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
@@ -643,7 +695,7 @@ html{overscroll-behavior-y:contain}
 </div>
 
 
-<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v74</span></footer>
+<footer>إعداد: دكتور علي فتحي<br>منصة مجانية للدراسات والأبحاث العلمية وخدمة الباحثين<br><span style="font-size:12px;opacity:.75">نسخة المنصة v75</span></footer>
 
 <section class="view" id="sectionView"><div class="wrap">
 <button class="back" data-back>→ العودة للأقسام الرئيسية</button>
