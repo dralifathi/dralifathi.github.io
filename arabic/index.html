@@ -826,8 +826,8 @@ var savedPw=localStorage.getItem('drSavedPw');
    var savedAt=parseInt(localStorage.getItem('drSavedPwAt')||'0',10);
    var savedFresh=savedAt>0&&Date.now()>=savedAt&&(Date.now()-savedAt)<7*24*60*60*1000;
    if(savedPw&&!savedFresh){try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}savedPw=null;}
-   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok||(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1')){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
-   else if(savedFresh&&new URLSearchParams(location.search).get('full')==='1'&&localStorage.getItem('drFullUnlocked')==='1'){drFull();}
+   if(savedPw&&window.crypto&&crypto.subtle){Promise.all(drPwVariants(savedPw).map(function(candidate){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(candidate));})).then(function(hashes){var ok=hashes.some(function(h){var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return b.toString(16).padStart(2,'0');}).join('');return hex===DR_VER;});if(ok){drFull();}else{document.documentElement.classList.remove('dr-early-unlock');document.body.classList.add('dr-closed');var _ch=document.querySelector('.dr-choice');if(_ch)_ch.style.display='';try{localStorage.removeItem('drSavedPw');localStorage.removeItem('drSavedPwAt');localStorage.removeItem('drFullUnlocked');}catch(e){}}}).catch(function(){});}
+   
   }catch(e){}
   ['searchResults','topSearchResults'].forEach(function(id){
    var el=document.getElementById(id);
@@ -2077,7 +2077,7 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v75</p></footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v76</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
@@ -5170,7 +5170,7 @@ attach('topSearch','topSearchResults',function(){
  if(hg)hg.onclick=function(){var g=document.getElementById('allGamesBtn');if(g)g.click();};
 })();
 </script>
-<script src="../assets/lesson-visuals.js?v=75" defer></script>
-<script src="/assets/dr-smooth.js?v=75" defer></script>
+<script src="../assets/lesson-visuals.js?v=76" defer></script>
+<script src="/assets/dr-smooth.js?v=76" defer></script>
 </body>
 </html>
