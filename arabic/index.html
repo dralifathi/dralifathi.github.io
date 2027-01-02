@@ -418,7 +418,7 @@ header h1,header .brand b{text-align:center!important}
 .unified-nav-wrap nav a{display:inline-block;padding:9px 16px;border:1.5px solid #d8cfae;border-radius:999px;background:#fff;color:#0a2540;text-decoration:none;font-weight:800;font-size:14.5px}
 </style>
 <link rel="preload" as="image" href="/assets/portrait-507beed5.svg">
-<style id="dr-smooth-v73">html{scroll-behavior:auto!important}body{overscroll-behavior-y:none}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dr-lock-badge{animation:none!important}.dr-locked-card{filter:none!important;box-shadow:0 6px 16px rgba(217,164,65,.35)!important}[id$="View"],[id$="Host"],[id$="Modal"],[id$="Sheet"],#lessonOverlay,.view,.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto!important}.card,.cat,.subject-card,.subj-square{content-visibility:auto;contain-intrinsic-size:auto 170px}.ali-search-results,.ts-results,#searchResults,#topSearchResults{contain:layout paint}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style></head>
+<style id="dr-smooth-v73">html{scroll-behavior:auto!important}body{overscroll-behavior-y:none}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dr-lock-badge{animation:none!important}.ag-card,#gamesGrid>*{content-visibility:auto;contain-intrinsic-size:auto 190px}@media(max-width:820px){.ag-card{box-shadow:0 4px 12px rgba(10,37,64,.14)}.abc,.sym{animation:none!important}*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}.dr-locked-card{filter:none!important;box-shadow:0 6px 16px rgba(217,164,65,.35)!important}[id$="View"],[id$="Host"],[id$="Modal"],[id$="Sheet"],#lessonOverlay,.view,.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto!important}.card,.cat,.subject-card,.subj-square{content-visibility:auto;contain-intrinsic-size:auto 170px}.ali-search-results,.ts-results,#searchResults,#topSearchResults{contain:layout paint}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}</style></head>
 <body>
 <script>
 /* __aliTTS: robust Arabic text-to-speech (same anti-cutting pattern as the English platform).
@@ -634,20 +634,20 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  }
  function drApplyLocks(){
   if(!document.body.classList.contains('dr-sample'))return;
-  document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});drClearLocks();
+  document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});/* v79: no drClearLocks() here — clearing every badge then rebuilding caused hundreds of DOM mutations and phone freezes on each interaction; per-box signature below skips unchanged boxes. */
   var sel='#recitersGrid,#surahsGrid,#pickerGrid,#mushafGrid,#tafsirGrid,#tajweedGrid,#scienceItemsGrid,#kidsGrid,#catGrid,#cardsGrid,#subjectLessons,#kidsItems,#lawTopics,#qudratLessons,#allGamesGrid,.agGrid,#sgGameGrid,#fgMenu,#itemsGrid,#sectionGrid,#studiesList,#authorList,#cards,#topicsGrid,#lessonsGrid,#gamesGrid,#adhkarGrid,#kidsOptions,#catCards,#qudratDrillsView .subj-square-grid';
   document.querySelectorAll(sel).forEach(function(box){
    var kids=Array.prototype.filter.call(box.children,function(e){
     return e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'&&!e.classList.contains('dr-lock-badge')&&(box.id!=='sectionGrid'||e.hasAttribute('data-item'))&&!e.hasAttribute('data-studies')&&!e.hasAttribute('data-cat')&&!e.hasAttribute('data-section')&&
      (e.tagName==='BUTTON'||e.tagName==='A'||e.tagName==='ARTICLE'||e.querySelector('button,a'));
    });
-   if(kids.length<4)return;
+   if(kids.length<4){kids.forEach(function(e){e.classList.remove('dr-locked-card');e.removeAttribute('data-dr-locked');var b=e.querySelector(':scope > .dr-lock-badge');if(b)b.remove();});return;}
    var keep=window.drFreeKeep(kids.length);
    if(box.id==='recitersGrid')keep=Math.min(2,kids.length);
    if(box.id==='mushafGrid'||box.id==='tafsirGrid')keep=0;
    if(['allGamesGrid','sgGameGrid','fgMenu','gamesGrid'].indexOf(box.id)>-1||box.classList.contains('agGrid'))keep=0;
    if(['allGamesGrid','sgGameGrid','fgMenu','gamesGrid'].indexOf(box.id)>-1||box.classList.contains('agGrid'))keep=0;
-   var _sig=kids.length+'|'+keep+'|'+kids.map(function(e){return (e.id||e.getAttribute('data-open')||e.getAttribute('data-cat')||'')+':'+String(e.textContent||'').slice(0,28);}).join('|');
+   var _sig=kids.length+'|'+keep+'|'+kids.map(function(e){return (e.id||e.getAttribute('data-open')||e.getAttribute('data-cat')||'')+':'+String(e.textContent||'').replace(/🔐 في الجزء الخاص — اضغط لفتحه ✨/g,'').slice(0,28);}).join('|');
    if(!window.__drLockSig)window.__drLockSig=new WeakMap();
    if(window.__drLockSig.get(box)===_sig)return;
    window.__drLockSig.set(box,_sig);
@@ -698,8 +698,8 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  }
  window.drApplySampleLocks=drApplyLocks;
  var drLockTimer=null;
- function drScheduleLocks(){clearTimeout(drLockTimer);drLockTimer=setTimeout(function(){window.__drApplyingLocks=1;try{drApplyLocks();}finally{setTimeout(function(){window.__drApplyingLocks=0;},0);}},160);}
- try{new MutationObserver(function(muts){if(window.__drApplyingLocks||!document.body.classList.contains('dr-sample'))return;var rel=false;for(var i=0;i<muts.length&&!rel;i++){var m=muts[i];if(m.target&&m.target.closest&&m.target.closest('#drLockedModal,#searchResults,#topSearchResults,.da-visual,.da-visual-map'))continue;var nodes=[].concat([].slice.call(m.addedNodes||[]),[].slice.call(m.removedNodes||[]));for(var j=0;j<nodes.length;j++){var nd=nodes[j];if(nd.nodeType===1&&!(nd.classList&&nd.classList.contains('dr-lock-badge'))){rel=true;break;}}}if(rel)drScheduleLocks();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+ function drScheduleLocks(){clearTimeout(drLockTimer);drLockTimer=setTimeout(function(){window.__drApplyingLocks=1;try{drApplyLocks();}finally{setTimeout(function(){window.__drApplyingLocks=0;},0);}},350);}
+ try{new MutationObserver(function(muts){if(window.__drApplyingLocks||!document.body.classList.contains('dr-sample'))return;var rel=false;for(var i=0;i<muts.length&&!rel;i++){var m=muts[i];if(m.target&&m.target.closest&&m.target.closest('#drLockedModal,#searchResults,#topSearchResults,.da-visual,.da-visual-map,#allGamesSlot,#gameBody,#fgPanel,#gameBox,#lessonOverlay,#reader,#uniqueHost,#listenBtn,#aliSupportBtn,#aliSupportMenu'))continue;var nodes=[].concat([].slice.call(m.addedNodes||[]),[].slice.call(m.removedNodes||[]));for(var j=0;j<nodes.length;j++){var nd=nodes[j];if(nd.nodeType===1&&!(nd.classList&&nd.classList.contains('dr-lock-badge'))){rel=true;break;}}}if(rel)drScheduleLocks();}).observe(document.body,{childList:true,subtree:true});}catch(e){}
  document.addEventListener('click',function(e){
   if(!document.body.classList.contains('dr-sample'))return;
   var card=e.target.closest?e.target.closest('.dr-locked-card,[data-dr-locked]'):null;
@@ -2077,7 +2077,7 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v78</p></footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v79</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
@@ -2822,25 +2822,28 @@ document.addEventListener("click",e=>{
   var speaking=false;
   function contentText(){
     var overlay=document.getElementById('lessonOverlay');
-    if(overlay&&(overlay.classList.contains('open')||overlay.style.display==='block'||getComputedStyle(overlay).display!=='none')&&(overlay.innerText||overlay.textContent||"").trim().length>80){
-      return overlay.innerText;
+    if(overlay&&(overlay.classList.contains('open')||overlay.style.display==='block'||getComputedStyle(overlay).display!=='none')&&(overlay.textContent||"").trim().length>80){
+      return overlay.textContent;
     }
     var subj=document.getElementById('subjectLessonView');
-    if(subj&&subj.style.display==='block'&&(subj.innerText||subj.textContent||"").trim().length>80){return subj.innerText;}
+    if(subj&&subj.style.display==='block'&&(subj.textContent||"").trim().length>80){return subj.textContent;}
     var extraIds=['kidsItemView','lawTopicView','uniqueHost'];
     for(var ei=0;ei<extraIds.length;ei++){var ev=document.getElementById(extraIds[ei]);
-      if(ev&&ev.style.display==='block'&&(ev.innerText||ev.textContent||"").trim().length>80)return ev.innerText;}
+      if(ev&&ev.style.display==='block'&&(ev.textContent||"").trim().length>80)return ev.textContent;}
     var reader=document.getElementById('readerCard');
     var readerSec=document.getElementById('reader');
-    if(reader&&readerSec&&readerSec.classList.contains('open')&&(reader.innerText||reader.textContent||"").trim().length>80){
-      return reader.innerText;
+    if(reader&&readerSec&&readerSec.classList.contains('open')&&(reader.textContent||"").trim().length>80){
+      return reader.textContent;
     }
     return '';
   }
   function updateLabel(){
-    btn.textContent=speaking?'⏹️ إيقاف الاستماع':(contentText()?'🎧 استمع للدرس':'🎧 افتح درسًا ثم استمع');
+    var lbl=speaking?'⏹️ إيقاف الاستماع':(contentText()?'🎧 استمع للدرس':'🎧 افتح درسًا ثم استمع');if(btn.textContent!==lbl)btn.textContent=lbl;
   }
-  setInterval(updateLabel,1200);updateLabel();
+  /* v79: was setInterval(updateLabel,1200) reading innerText (forced layout) — now event-driven. */
+  document.addEventListener('click',function(){setTimeout(updateLabel,80);});
+  window.addEventListener('popstate',function(){setTimeout(updateLabel,80);});
+  updateLabel();
   btn.onclick=function(){
     if(speaking){window.__aliStopSpeak&&window.__aliStopSpeak();speaking=false;updateLabel();return;}
     var text=contentText();
@@ -3141,7 +3144,7 @@ document.addEventListener('click',function(e){
    document.getElementById('allGamesSections').style.display='none';
    document.getElementById('allGamesSectionView').style.display='block';
    document.getElementById('allGamesSectionTitle').textContent=sec.icon+' '+sec.title+' ('+sectionCount(id)+' لعبة)';
-   Array.prototype.forEach.call(grid.children,function(el,i){el.style.display=cardCat(CARDS[i])===id?'':'none';});
+   Array.prototype.forEach.call(grid.children,function(el,i){var want=cardCat(CARDS[i])===id?'':'none';if(el.style.display!==want)el.style.display=want;});
    home.style.display='block';host.scrollTop=0;
    if(push!==false&&window.__musePush)window.__musePush('allGamesSection');
  }
@@ -5058,30 +5061,44 @@ attach('topSearch','topSearchResults',function(){
  menu.addEventListener('click',function(e){e.stopPropagation();if(e.target.closest('a'))close();});
  document.addEventListener('click',close);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
- function visible(el){return el&&getComputedStyle(el).display!=='none'&&el.getClientRects().length>0;}
+ function visible(el){return el&&el.style.display!=='none'&&getComputedStyle(el).display!=='none';}
  function target(){
   var pairs=[['lessonOverlay','.sheet'],['subjectLessonView','.wrap'],['kidsItemView','.wrap'],['lawTopicView','.wrap'],['issueView','#issueBody'],['uniqueView','#uniqueBody']];
   for(var i=0;i<pairs.length;i++){var v=document.getElementById(pairs[i][0]);if(visible(v)){var t=v.querySelector(pairs[i][1]);if(t)return t;}}
   var reader=document.getElementById('reader'),card=document.getElementById('readerCard');
-  if(reader&&card&&(reader.classList.contains('open')||visible(reader))&&(card.innerText||card.textContent||"").trim().length>80)return card;
-  var uh=document.getElementById('uniqueHost');if(visible(uh)&&(uh.innerText||uh.textContent||"").trim().length>80)return uh;
+  if(reader&&card&&(reader.classList.contains('open')||visible(reader))&&(card.textContent||"").trim().length>80)return card;
+  var uh=document.getElementById('uniqueHost');if(visible(uh)&&(uh.textContent||"").trim().length>80)return uh;
   return null;
  }
+ var lastBottom='',lastCss='';
  function place(){
+  if(document.hidden)return;
   var player=document.getElementById('player');
   var base=(player&&visible(player))?(player.offsetHeight+16):22;
-  btn.style.bottom=base+'px';menu.style.bottom=(base+64)+'px';
+  if(lastBottom!==base+'px'){lastBottom=base+'px';btn.style.bottom=base+'px';menu.style.bottom=(base+64)+'px';}
   var listen=document.getElementById('listenBtn');if(!listen)return;
   var t=target();
   if(t){
-   listen.style.cssText='position:static;display:block;margin:14px auto;padding:13px 24px;background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.2)';
+   var css='position:static;display:block;margin:14px auto;padding:13px 24px;background:linear-gradient(135deg,#0a2540,#0e5a6e);color:#fff;border:0;border-radius:999px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.2)';
+   if(lastCss!==css){lastCss=css;listen.style.cssText=css;}
    if(listen.parentNode!==t){if(t.children.length>1)t.insertBefore(listen,t.children[1]);else t.appendChild(listen);}
   }else{
-   listen.style.display='none';
+   if(listen.style.display!=='none')listen.style.display='none';
+   lastCss='';
    if(listen.parentNode!==document.body)document.body.appendChild(listen);
   }
  }
- setInterval(place,600);place();
+ /* v79: was setInterval(place,600) forcing layout (innerText/getClientRects)
+    and rewriting styles twice a second on every platform — a main cause of
+    phone stutter inside games/lessons. Now event-driven with cached writes. */
+ var placeQueued=false;
+ function schedulePlace(){if(placeQueued)return;placeQueued=true;requestAnimationFrame(function(){placeQueued=false;place();});}
+ document.addEventListener('click',function(){setTimeout(schedulePlace,60);});
+ window.addEventListener('popstate',function(){setTimeout(schedulePlace,60);});
+ window.addEventListener('hashchange',schedulePlace);
+ window.addEventListener('resize',schedulePlace);
+ setInterval(function(){if(!document.hidden)schedulePlace();},4000);
+ place();
 })();
 </script>
 <!-- /ali-support-v1 -->
@@ -5194,7 +5211,7 @@ attach('topSearch','topSearchResults',function(){
  if(hg)hg.onclick=function(){var g=document.getElementById('allGamesBtn');if(g)g.click();};
 })();
 </script>
-<script src="../assets/lesson-visuals.js?v=78" defer></script>
-<script src="/assets/dr-smooth.js?v=78" defer></script>
+<script src="../assets/lesson-visuals.js?v=79" defer></script>
+<script src="/assets/dr-smooth.js?v=79" defer></script>
 </body>
 </html>
