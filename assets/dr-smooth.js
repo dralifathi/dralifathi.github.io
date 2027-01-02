@@ -11,7 +11,7 @@
 
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
 
-  var SEL = '[id$="View"],[id$="Host"],[id$="Modal"],[id$="Sheet"],#lessonOverlay,#reader,.view,.sheet';
+  var SEL = '[id$="View"],[id$="Host"],[id$="Modal"],[id$="Sheet"],#lessonOverlay,#reader'; /* v80: dropped generic .view/.sheet — fewer getComputedStyle calls per tap */
   var counter = 500;
   var seen = new WeakMap();
   var queued = false;
@@ -20,6 +20,7 @@
     if (!el || el.nodeType !== 1) return false;
     if (el.id === 'aliSupportBtn' || el.id === 'aliSupportMenu' || el.id === 'drPtr' ||
         el.id === 'drUpdateToast' || el.id === 'drLockedModal') return false;
+    if (el.style && el.style.display === 'none') return false;
     var s = getComputedStyle(el);
     return s.position === 'fixed' && s.display !== 'none' && s.visibility !== 'hidden' &&
       s.top === '0px' && s.bottom === '0px' && s.left === '0px' && s.right === '0px';
