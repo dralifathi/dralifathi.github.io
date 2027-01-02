@@ -634,7 +634,7 @@ body.dr-closed>*:not(header):not(main):not(.dr-choice):not(.top-search):not(#ali
  }
  function drApplyLocks(){
   if(!document.body.classList.contains('dr-sample'))return;
-  document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});/* v79: no drClearLocks() here — clearing every badge then rebuilding caused hundreds of DOM mutations and phone freezes on each interaction; per-box signature below skips unchanged boxes. */
+  document.querySelectorAll('.dr-sample-hidden').forEach(function(e){e.classList.remove('dr-sample-hidden');});/* v80: no drClearLocks() here — clearing every badge then rebuilding caused hundreds of DOM mutations and phone freezes on each interaction; per-box signature below skips unchanged boxes. */
   var sel='#recitersGrid,#surahsGrid,#pickerGrid,#mushafGrid,#tafsirGrid,#tajweedGrid,#scienceItemsGrid,#kidsGrid,#catGrid,#cardsGrid,#subjectLessons,#kidsItems,#lawTopics,#qudratLessons,#allGamesGrid,.agGrid,#sgGameGrid,#fgMenu,#itemsGrid,#sectionGrid,#studiesList,#authorList,#cards,#topicsGrid,#lessonsGrid,#gamesGrid,#adhkarGrid,#kidsOptions,#catCards,#qudratDrillsView .subj-square-grid';
   document.querySelectorAll(sel).forEach(function(box){
    var kids=Array.prototype.filter.call(box.children,function(e){
@@ -2077,7 +2077,7 @@ document.getElementById('gameExit').onclick=function(){
       <p>إعداد: دكتور علي فتحي — اللغة العربية من التأسيس حتى الثانوي، والرياضيات والعلوم من الأول الابتدائي حتى الثالث الإعدادي، والفيزياء والكيمياء والأحياء والدراسات الاجتماعية من الأول حتى الثالث الثانوي.</p>
     </div>
   </div>
-<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v79</p></footer>
+<p style="text-align:center;color:#8a94a6;font-size:13px;margin:10px 0 0">نسخة المنصة v80</p></footer>
 
 <section id="homeStageView" class="subj-view" style="z-index:188"><div class="wrap">
  <button type="button" class="subj-back" data-home-stage-back>→ العودة للمراحل</button>
@@ -2840,7 +2840,7 @@ document.addEventListener("click",e=>{
   function updateLabel(){
     var lbl=speaking?'⏹️ إيقاف الاستماع':(contentText()?'🎧 استمع للدرس':'🎧 افتح درسًا ثم استمع');if(btn.textContent!==lbl)btn.textContent=lbl;
   }
-  /* v79: was setInterval(updateLabel,1200) reading innerText (forced layout) — now event-driven. */
+  /* v80: was setInterval(updateLabel,1200) reading innerText (forced layout) — now event-driven. */
   document.addEventListener('click',function(){setTimeout(updateLabel,80);});
   window.addEventListener('popstate',function(){setTimeout(updateLabel,80);});
   updateLabel();
@@ -5088,7 +5088,7 @@ attach('topSearch','topSearchResults',function(){
    if(listen.parentNode!==document.body)document.body.appendChild(listen);
   }
  }
- /* v79: was setInterval(place,600) forcing layout (innerText/getClientRects)
+ /* v80: was setInterval(place,600) forcing layout (innerText/getClientRects)
     and rewriting styles twice a second on every platform — a main cause of
     phone stutter inside games/lessons. Now event-driven with cached writes. */
  var placeQueued=false;
